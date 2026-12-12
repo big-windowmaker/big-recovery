@@ -473,6 +473,17 @@ sed -i '/ swap /d' "$mnt/@/etc/fstab"
 untop
 check "and so does the hibernate file of swap.conf" refuses_hibernated
 top
+swap_id=$(btrfs inspect-internal rootid "$mnt/@swap")
+sed -i "s/,subvol=@swap/,subvolid=$swap_id/" "$mnt/@/etc/fstab"
+untop
+check "found through a subvolume fstab names by id" refuses_hibernated
+top
+sed -i "s/,subvolid=$swap_id//" "$mnt/@/etc/fstab"
+btrfs subvolume set-default "$swap_id" "$mnt"
+untop
+check "or through the default subvolume" refuses_hibernated
+top
+btrfs subvolume set-default 5 "$mnt"
 rm "$mnt/@/etc/fstab" "$mnt/@/etc/systemd/swap.conf"
 btrfs -q subvolume delete "$mnt/@swap"
 untop

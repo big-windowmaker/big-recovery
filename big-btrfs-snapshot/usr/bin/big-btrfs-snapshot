@@ -137,7 +137,7 @@ mount_read_only() {
 # swap file: one its fstab names, one in its @swapfile, or the hibernate file
 # BigLinux keeps in swap.conf's swapfile_path with no swap line in fstab.
 hibernated() {
-	local top=$1 fstab conf hibernate=/swapfile/hibernate path kind swap file member
+	local top=$1 fstab conf hibernate=/swapfile/hibernate path kind swap file member subvolumes
 	local -a members=("$2") swaps files=("$top"/@swapfile/* "$top/@/swapfile")
 	# Each disk the btrfs spans, read from the kernel while it is mounted.
 	for member in /sys/fs/btrfs/"$(findmnt -no UUID "$top")"/devices/*; do
@@ -154,6 +154,9 @@ hibernated() {
 	fi
 	fstab=$(realpath -e "$top/@/etc/fstab" 2>/dev/null)
 	[[ $fstab == "$top/@/"* ]] || fstab=/dev/null
+	# Subvolume paths by id, for an fstab line naming its subvolume by id or
+	# not at all: the default one first, then each subvolume.
+	subvolumes=$(btrfs subvolume get-default "$top" && btrfs subvolume list "$top")
 	while read -r kind swap; do
 		# fstab writes a space in a path as \040.
 		printf -v swap '%b' "$swap"
@@ -164,10 +167,31 @@ hibernated() {
 		elif [[ $swap == *=* ]] && swap=$(findfs "$swap" 2>/dev/null); then
 			swaps+=("$swap")
 		fi
-	done < <(awk -v hibernate="$hibernate" '
+	done < <(subvolumes=$subvolumes awk -v hibernate="$hibernate" '
+		BEGIN {
+			lines = split(ENVIRON["subvolumes"], line, "\n")
+			for (i = 1; i <= lines; i++) {
+				split(line[i], field, " ")
+				if (i == 1)
+					default_id = field[2]
+				else if ((at = index(line[i], " path ")) > 0)
+					named[field[2]] = substr(line[i], at + 6)
+			}
+			named[5] = ""
+		}
 		$1 ~ /^#/ { next }
-		$3 == "btrfs" && match("," $4 ",", /,subvol=[^,]*,/) {
-			subvol = substr("," $4 ",", RSTART + 8, RLENGTH - 9)
+		$3 == "btrfs" {
+			options = "," $4 ","
+			if (match(options, /,subvol=[^,]*,/)) {
+				subvol = substr(options, RSTART + 8, RLENGTH - 9)
+			} else {
+				id = default_id
+				if (match(options, /,subvolid=[0-9]+,/))
+					id = substr(options, RSTART + 10, RLENGTH - 11)
+				if (!(id in named))
+					next
+				subvol = named[id]
+			}
 			sub(/^\//, "", subvol)
 			point = $2
 			if (point != "/")
