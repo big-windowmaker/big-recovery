@@ -184,7 +184,7 @@ hibernated() {
 	# Their disks: the roots of the inverse tree, whose PKNAME is a child.
 	mapfile -t swaps < <(lsblk -snrpo NAME,TYPE "${members[@]}" |
 		awk '($2 == "disk" || $2 == "loop") && !seen[$1]++ {print $1}')
-	path=$(swapfile_path "$top/@")
+	path=$(swapfile_path "$top/@") || fail 'Could not read %s.' "$2"
 	[[ $path == /* ]] && hibernate=$path/hibernate
 	fstab=$(realpath -e "$top/@/etc/fstab" 2>/dev/null)
 	[[ $fstab == "$top/@/"* ]] || fstab=/dev/null
