@@ -134,13 +134,14 @@ mount_read_only() {
 # The swapfile_path of the system whose root is $1, read as systemd-swap reads
 # it: its defaults, swap.conf, then each swap.conf.d drop-in by name, one in
 # /etc replacing one of the same name in /usr/lib. The last line wins and a
-# value ends at "#". A link out of that system would read another's settings.
+# value ends at "#"; variables in it are not expanded. A link out of that
+# system would read another's settings.
 swapfile_path() {
 	local root=$1 conf name
 	local -a confs=("$root/usr/share/systemd-swap/swap-default.conf" "$root/etc/systemd/swap.conf") names readable
 	local -A fragments
-	for conf in "$root"/usr/lib/systemd/swap.conf.d/*.conf "$root"/etc/systemd/swap.conf.d/*.conf; do
-		[[ -e $conf || -L $conf ]] && fragments[${conf##*/}]=$conf
+	for conf in "$root"/usr/lib/systemd/swap.conf.d/{,.}*.conf "$root"/etc/systemd/swap.conf.d/{,.}*.conf; do
+		[[ -f $conf || $(realpath -e "$conf" 2>/dev/null) == /dev/null ]] && fragments[${conf##*/}]=$conf
 	done
 	((${#fragments[@]})) && mapfile -t names < <(printf '%s\n' "${!fragments[@]}" | LC_ALL=C sort)
 	for name in "${names[@]}"; do
