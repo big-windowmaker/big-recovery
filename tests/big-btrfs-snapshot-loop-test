@@ -478,6 +478,32 @@ mkdir "$mnt/@/etc/systemd/swap.conf.d"
 printf 'swapfile_path = /var/swap # hibernation too\n' >"$mnt/@/etc/systemd/swap.conf.d/50-local.conf"
 untop
 check "or of a drop-in, read as systemd-swap reads it" refuses_hibernated
+# The drop-ins systemd-swap takes: /etc over /usr/lib by name, a link to
+# /dev/null as a mask, never a dangling link, hidden names too.
+dropins=$mnt/@/etc/systemd/swap.conf.d
+vendor=$mnt/@/usr/lib/systemd/swap.conf.d
+top
+mkdir -p "$vendor"
+printf 'swapfile_path=/elsewhere\n' >"$vendor/50-local.conf"
+untop
+check "a drop-in in /etc replaces its /usr/lib namesake" refuses_hibernated
+top
+printf 'swapfile_path=/var/swap\n' >"$vendor/50-local.conf"
+ln -sf nowhere "$dropins/50-local.conf"
+untop
+check "a dangling link replaces nothing" refuses_hibernated
+top
+printf 'swapfile_path=/elsewhere\n' >"$vendor/50-local.conf"
+ln -sf /dev/null "$dropins/50-local.conf"
+printf 'swapfile_path=/var/swap\n' >"$mnt/@/etc/systemd/swap.conf"
+untop
+check "a link to /dev/null masks its namesake" refuses_hibernated
+top
+printf 'swapfile_path=/elsewhere\n' >"$mnt/@/etc/systemd/swap.conf"
+rm -r "$vendor" "$dropins/50-local.conf"
+printf 'swapfile_path=/var/swap\n' >"$dropins/.60-hidden.conf"
+untop
+check "a hidden drop-in counts" refuses_hibernated
 top
 swap_id=$(btrfs inspect-internal rootid "$mnt/@swap")
 sed -i "s/,subvol=@swap/,subvolid=$swap_id/" "$mnt/@/etc/fstab"
