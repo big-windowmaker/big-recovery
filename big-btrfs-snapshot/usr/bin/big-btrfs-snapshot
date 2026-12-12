@@ -156,7 +156,8 @@ hibernated() {
 	[[ $fstab == "$top/@/"* ]] || fstab=/dev/null
 	# Subvolume paths by id, for an fstab line naming its subvolume by id or
 	# not at all: the default one first, then each subvolume.
-	subvolumes=$(btrfs subvolume get-default "$top" && btrfs subvolume list "$top")
+	subvolumes=$(btrfs subvolume get-default "$top" && btrfs subvolume list "$top") ||
+		fail 'Could not list the subvolumes of %s.' "$2"
 	while read -r kind swap; do
 		# fstab writes a space in a path as \040.
 		printf -v swap '%b' "$swap"
@@ -167,17 +168,14 @@ hibernated() {
 		elif [[ $swap == *=* ]] && swap=$(findfs "$swap" 2>/dev/null); then
 			swaps+=("$swap")
 		fi
-	done < <(subvolumes=$subvolumes awk -v hibernate="$hibernate" '
-		BEGIN {
-			lines = split(ENVIRON["subvolumes"], line, "\n")
-			for (i = 1; i <= lines; i++) {
-				split(line[i], field, " ")
-				if (i == 1)
-					default_id = field[2]
-				else if ((at = index(line[i], " path ")) > 0)
-					named[field[2]] = substr(line[i], at + 6)
-			}
-			named[5] = ""
+	done < <(awk -v hibernate="$hibernate" '
+		BEGIN { named[5] = "" }
+		FILENAME == "-" {
+			if (FNR == 1)
+				default_id = $2
+			else if ((at = index($0, " path ")) > 0)
+				named[$2] = substr($0, at + 6)
+			next
 		}
 		$1 ~ /^#/ { next }
 		$3 == "btrfs" {
@@ -186,8 +184,13 @@ hibernated() {
 				subvol = substr(options, RSTART + 8, RLENGTH - 9)
 			} else {
 				id = default_id
-				if (match(options, /,subvolid=[0-9]+,/))
-					id = substr(options, RSTART + 10, RLENGTH - 11)
+				# The kernel reads subvolid=0 as the top level.
+				if (match(options, /,subvolid=[0-9]+,/)) {
+					id = substr(options, RSTART + 10, RLENGTH - 11) + 0
+					if (id == 0)
+						id = 5
+				}
+				# No swap file lies in a subvolume that does not exist.
 				if (!(id in named))
 					next
 				subvol = named[id]
@@ -219,7 +222,7 @@ hibernated() {
 				else
 					print "file", mounted[point] substr(path, length(point) + 1)
 			}
-		}' "$fstab")
+		}' - "$fstab" <<<"$subvolumes")
 	# With no disk found, lsblk lists every one: refusing more is the safe side.
 	[[ $(lsblk -rnpo FSTYPE "${swaps[@]}") == *swsuspend* ]] && return 0
 	for file in "${files[@]}"; do
