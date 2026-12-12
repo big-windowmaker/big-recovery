@@ -47,7 +47,6 @@ swap_loop=
 cleanup() {
 	umount -R "$work/browse" 2>/dev/null
 	umount "$mnt" 2>/dev/null
-	umount /usr/bin/btrfs 2>/dev/null
 	losetup -d "$disk"
 	[[ -z $swap_loop ]] || losetup -d "$swap_loop"
 	rm -rf "$work"
@@ -499,13 +498,13 @@ untop
 cp /usr/bin/btrfs "$work/btrfs.real"
 printf '#!/bin/bash\n[[ $1 == subvolume && $2 == list ]] && exit 1\nexec %q "$@"\n' "$work/btrfs.real" >"$work/btrfs"
 chmod +x "$work/btrfs"
-mount --bind "$work/btrfs" /usr/bin/btrfs
+# The failing btrfs replaces the real one only in a mount namespace of its own.
 unlisted() {
-	! run restore "$first" --device "$loop" 2>"$work/restore.err" >/dev/null &&
+	! unshare -m bash -c 'mount --bind "$1" /usr/bin/btrfs && shift && exec "$@"' _ \
+		"$work/btrfs" "$copy" restore "$first" --device "$loop" 2>"$work/restore.err" >/dev/null &&
 		grep -q "Could not read $loop" "$work/restore.err"
 }
 check "subvolumes it cannot list stop a restore" unlisted
-umount /usr/bin/btrfs
 top
 mv "$mnt/@swap/hibernate" "$mnt/hibernate"
 sed -i "s/subvolid=$swap_id/subvolid=0/" "$mnt/@/etc/fstab"

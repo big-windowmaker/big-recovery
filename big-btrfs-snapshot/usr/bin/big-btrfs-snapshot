@@ -137,7 +137,7 @@ mount_read_only() {
 # swap file: one its fstab names, one in its @swapfile, or the hibernate file
 # BigLinux keeps in swap.conf's swapfile_path with no swap line in fstab.
 hibernated() {
-	local top=$1 fstab conf hibernate=/swapfile/hibernate path kind swap file member subvolumes ended
+	local top=$1 fstab conf hibernate=/swapfile/hibernate path kind swap file member subvolumes ended signature
 	local -a members=("$2") swaps files=("$top"/@swapfile/* "$top/@/swapfile")
 	# Each disk the btrfs spans, read from the kernel while it is mounted.
 	for member in /sys/fs/btrfs/"$(findmnt -no UUID "$top")"/devices/*; do
@@ -233,7 +233,8 @@ hibernated() {
 	for file in "${files[@]}"; do
 		file=$(realpath -e "$file" 2>/dev/null) || continue
 		[[ $file == "$top/"* && -f $file ]] || continue
-		[[ $(dd if="$file" bs=1 skip=4086 count=9 status=none 2>/dev/null) == @(S1SUSPEND|ULSUSPEND) ]] && return 0
+		signature=$(dd if="$file" bs=1 skip=4086 count=9 status=none) || fail 'Could not read %s.' "$2"
+		[[ $signature == @(S1SUSPEND|ULSUSPEND) ]] && return 0
 	done
 	return 1
 }
