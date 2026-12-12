@@ -110,6 +110,11 @@ usage() {
 # system has: the link is only read, never followed, and its name is checked.
 zone_of() {
 	local zone
+	# With no link at all the system keeps UTC.
+	if [[ ! -e $1/etc/localtime && ! -L $1/etc/localtime ]]; then
+		printf 'UTC\n'
+		return
+	fi
 	zone=$(readlink "$1/etc/localtime") || return 1
 	zone=${zone##*/zoneinfo/}
 	[[ $zone =~ ^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$ && -f /usr/share/zoneinfo/$zone ]] || return 1
@@ -119,11 +124,153 @@ zone_of() {
 # Mounts a btrfs read-only at $2, without setuid or device files, and without
 # replaying the log a crash or a hibernation left, which would write. Programs
 # keep their execute bit, which the settings of the system there are read by.
-# A filesystem already mounted elsewhere refuses the rescue option, so it is
-# mounted without it.
+# A filesystem already mounted elsewhere refuses the rescue option and has no
+# log left to replay, so only that one is mounted without it.
 mount_read_only() {
 	mount -o ro,nosuid,nodev,rescue=nologreplay,subvolid=5 "$1" "$2" 2>/dev/null ||
-		mount -o ro,nosuid,nodev,subvolid=5 "$1" "$2"
+		{ findmnt -rn --source "$1" >/dev/null && mount -o ro,nosuid,nodev,subvolid=5 "$1" "$2"; }
+}
+
+# The swapfile_path of the system whose root is $1, read as systemd-swap reads
+# it: its defaults, swap.conf, then each swap.conf.d drop-in by name, one in
+# /etc replacing one of the same name in /usr/lib. The last line wins and a
+# value ends at "#"; variables in it are not expanded. A link out of that
+# system would read another's settings.
+swapfile_path() {
+	local root=$1 conf name
+	local -a confs=("$root/usr/share/systemd-swap/swap-default.conf" "$root/etc/systemd/swap.conf") names readable
+	local -A fragments
+	for conf in "$root"/usr/lib/systemd/swap.conf.d/{,.}*.conf "$root"/etc/systemd/swap.conf.d/{,.}*.conf; do
+		[[ -f $conf || $(realpath -e "$conf" 2>/dev/null) == /dev/null ]] && fragments[${conf##*/}]=$conf
+	done
+	((${#fragments[@]})) && mapfile -t names < <(printf '%s\n' "${!fragments[@]}" | LC_ALL=C sort)
+	for name in "${names[@]}"; do
+		confs+=("${fragments[$name]}")
+	done
+	for conf in "${confs[@]}"; do
+		conf=$(realpath -e "$conf" 2>/dev/null) || continue
+		[[ $conf == "$root/"* && -f $conf ]] && readable+=("$conf")
+	done
+	awk '
+		{
+			line = $0
+			gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+			at = index(line, "=")
+			if (line ~ /^#/ || at == 0)
+				next
+			key = substr(line, 1, at - 1)
+			sub(/[[:space:]]+$/, "", key)
+			if (key != "swapfile_path")
+				next
+			path = substr(line, at + 1)
+			sub(/#.*/, "", path)
+			gsub(/^[[:space:]]+|[[:space:]]+$/, "", path)
+		}
+		END { print path }' "${readable[@]}" </dev/null
+}
+
+# Whether the system on device $2, its btrfs mounted at $1, is hibernated: its
+# next start would resume over whatever a restore changed. The hibernation
+# image is in a swap partition on its disks or named in its fstab, or in a
+# swap file: one its fstab names, one in its @swapfile, or the hibernate file
+# BigLinux keeps in swap.conf's swapfile_path with no swap line in fstab.
+hibernated() {
+	local top=$1 fstab hibernate=/swapfile/hibernate path kind swap file member subvolumes ended signature
+	local -a members=("$2") swaps files=("$top"/@swapfile/* "$top/@/swapfile")
+	# Each disk the btrfs spans, read from the kernel while it is mounted.
+	for member in /sys/fs/btrfs/"$(findmnt -no UUID "$top")"/devices/*; do
+		[[ -e $member ]] && members+=("/dev/${member##*/}")
+	done
+	# Their disks: the roots of the inverse tree, whose PKNAME is a child.
+	mapfile -t swaps < <(lsblk -snrpo NAME,TYPE "${members[@]}" |
+		awk '($2 == "disk" || $2 == "loop") && !seen[$1]++ {print $1}')
+	path=$(swapfile_path "$top/@") || fail 'Could not read %s.' "$2"
+	[[ $path == /* ]] && hibernate=$path/hibernate
+	fstab=$(realpath -e "$top/@/etc/fstab" 2>/dev/null)
+	[[ $fstab == "$top/@/"* ]] || fstab=/dev/null
+	# Subvolume paths by id, for an fstab line naming its subvolume by id or
+	# not at all: the default one first, then each subvolume.
+	subvolumes=$(btrfs subvolume get-default "$top" && btrfs subvolume list "$top") ||
+		fail 'Could not read %s.' "$2"
+	while read -r kind swap; do
+		# fstab writes a space in a path as \040.
+		printf -v swap '%b' "$swap"
+		if [[ $kind == end ]]; then
+			ended=yes
+		elif [[ $kind == file ]]; then
+			files+=("$top/$swap")
+		elif [[ $swap == /dev/* ]]; then
+			[[ -b $swap ]] && swaps+=("$swap")
+		elif [[ $swap == *=* ]] && swap=$(findfs "$swap" 2>/dev/null); then
+			swaps+=("$swap")
+		fi
+	done < <(awk -v hibernate="$hibernate" '
+		BEGIN { named[5] = "" }
+		FILENAME == "-" {
+			if (FNR == 1)
+				default_id = $2
+			else if ((at = index($0, " path ")) > 0)
+				named[$2] = substr($0, at + 6)
+			next
+		}
+		$1 ~ /^#/ { next }
+		$3 == "btrfs" {
+			options = "," $4 ","
+			if (match(options, /,subvol=[^,]*,/)) {
+				subvol = substr(options, RSTART + 8, RLENGTH - 9)
+			} else {
+				id = default_id
+				# The kernel reads subvolid=0 as the top level.
+				if (match(options, /,subvolid=[0-9]+,/)) {
+					id = substr(options, RSTART + 10, RLENGTH - 11) + 0
+					if (id == 0)
+						id = 5
+				}
+				# No swap file lies in a subvolume that does not exist.
+				if (!(id in named))
+					next
+				subvol = named[id]
+			}
+			sub(/^\//, "", subvol)
+			point = $2
+			if (point != "/")
+				sub(/\/+$/, "", point)
+			mounted[point] = subvol
+		}
+		$3 == "swap" { swap[++count] = $1 }
+		END {
+			swap[++count] = hibernate
+			for (i = 1; i <= count; i++) {
+				path = swap[i]
+				if (path !~ /^\// || path ~ /^\/dev\//) {
+					print "device", path
+					continue
+				}
+				# A swap file lies in the subvolume of the deepest mount point holding it.
+				point = ""
+				for (m in mounted)
+					if ((m == "/" || index(path, m "/") == 1) && length(m) > length(point))
+						point = m
+				if (point == "")
+					print "file", "@" path
+				else if (point == "/")
+					print "file", mounted[point] path
+				else
+					print "file", mounted[point] substr(path, length(point) + 1)
+			}
+			print "end"
+		}' - "$fstab" <<<"$subvolumes")
+	# A process substitution hides its status: only the last line shows awk ran.
+	[[ $ended == yes ]] || fail 'Could not read %s.' "$2"
+	# With no disk found, lsblk lists every one: refusing more is the safe side.
+	[[ $(lsblk -rnpo FSTYPE "${swaps[@]}") == *swsuspend* ]] && return 0
+	for file in "${files[@]}"; do
+		file=$(realpath -e "$file" 2>/dev/null) || continue
+		[[ $file == "$top/"* && -f $file ]] || continue
+		signature=$(dd if="$file" bs=1 skip=4086 count=9 status=none) || fail 'Could not read %s.' "$2"
+		[[ $signature == @(S1SUSPEND|ULSUSPEND) ]] && return 0
+	done
+	return 1
 }
 
 # One line of JSON for each installed system on a btrfs disk other than the
@@ -154,10 +301,11 @@ found_systems() {
 				hostname=$(head -c 255 "$probe/@/etc/hostname" | head -n 1)
 			for release in "$probe/@/etc/os-release" "$probe/@/usr/lib/os-release"; do
 				[[ -f $release && ! -L $release ]] || continue
-				name=$(head -c 4096 "$release" | sed -n 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p')
+				name=$(head -c 4096 "$release" | sed -n 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p; T; q')
 				break
 			done
-			home_option "$probe/@" && restore_home=true
+			# Its complaints about that system's settings are not this one's.
+			home_option "$probe/@" 2>/dev/null && restore_home=true
 			# The zone the window shows its times in.
 			zone=$(zone_of "$probe/@") || zone=''
 		fi
@@ -308,8 +456,15 @@ load_config() {
 # brings /home back too. ROOT is where the system's settings are, empty for
 # the running one. Settings it cannot read leave /home as it is.
 home_option() {
-	local root=$1
+	local root=$1 inside
 	local CONFIG=$root$CONFIG TIMESHIFT=$root$TIMESHIFT TIMESHIFT_CONFIG=$root$TIMESHIFT_CONFIG
+	# Another system's links resolve on this one: a file they lead out of
+	# that system to is not its settings, and is left unread.
+	if [[ -n $root ]]; then
+		inside=$(realpath -e "$root") || return 1
+		[[ ! -e $CONFIG || $(realpath -e "$CONFIG") == "$inside"/* ]] || CONFIG=
+		[[ ! -e $TIMESHIFT_CONFIG || $(realpath -e "$TIMESHIFT_CONFIG") == "$inside"/* ]] || TIMESHIFT_CONFIG=
+	fi
 	# A subshell, so a settings file load_config refuses does not end the restore.
 	(
 		load_config
@@ -371,9 +526,14 @@ mount_top() {
 	trap unmount_top EXIT
 	top=$top_parent/top
 	mkdir "$top" || fail 'Could not create a mount point under /run.'
-	# Listing another system's disk writes nothing to it.
-	if [[ $command == list && -n $device ]]; then
-		mount_read_only "$device" "$top"
+	# Listing another system's disk writes nothing to it, and restoring it
+	# writes nothing while that system is hibernated.
+	if [[ -n $1 && $command == @(list|restore) ]]; then
+		mount_read_only "$device" "$top" || fail 'Could not mount %s.' "$device"
+		if [[ $command == restore ]]; then
+			hibernated "$top" "$device" && fail 'The system on %s is hibernated: start it from its disk and shut it down, then restore it.' "$device"
+			umount "$top" && mount -o subvolid=5 "$device" "$top"
+		fi
 	else
 		mount -o subvolid=5 "$device" "$top"
 	fi || fail 'Could not mount %s.' "$device"
@@ -468,7 +628,8 @@ load_snapshots() {
 			warn 'Skipping %s: its info.json cannot be read.' "$name"
 			continue
 		fi
-		if ! [[ ${created[$name]} =~ ^[0-9]+$ ]]; then
+		# Up to the end of year 9999, the last one a date can show.
+		if ! [[ ${created[$name]} =~ ^[0-9]{1,12}$ ]] || ((10#${created[$name]} > 253402300799)); then
 			created[$name]=$(name_time "$name") || continue
 		fi
 		pamac[$name]=
