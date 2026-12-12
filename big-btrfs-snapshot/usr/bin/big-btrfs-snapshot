@@ -137,7 +137,7 @@ mount_read_only() {
 # swap file: one its fstab names, one in its @swapfile, or the hibernate file
 # BigLinux keeps in swap.conf's swapfile_path with no swap line in fstab.
 hibernated() {
-	local top=$1 fstab conf hibernate=/swapfile/hibernate path kind swap file member subvolumes
+	local top=$1 fstab conf hibernate=/swapfile/hibernate path kind swap file member subvolumes ended
 	local -a members=("$2") swaps files=("$top"/@swapfile/* "$top/@/swapfile")
 	# Each disk the btrfs spans, read from the kernel while it is mounted.
 	for member in /sys/fs/btrfs/"$(findmnt -no UUID "$top")"/devices/*; do
@@ -157,11 +157,13 @@ hibernated() {
 	# Subvolume paths by id, for an fstab line naming its subvolume by id or
 	# not at all: the default one first, then each subvolume.
 	subvolumes=$(btrfs subvolume get-default "$top" && btrfs subvolume list "$top") ||
-		fail 'Could not list the subvolumes of %s.' "$2"
+		fail 'Could not read %s.' "$2"
 	while read -r kind swap; do
 		# fstab writes a space in a path as \040.
 		printf -v swap '%b' "$swap"
-		if [[ $kind == file ]]; then
+		if [[ $kind == end ]]; then
+			ended=yes
+		elif [[ $kind == file ]]; then
 			files+=("$top/$swap")
 		elif [[ $swap == /dev/* ]]; then
 			[[ -b $swap ]] && swaps+=("$swap")
@@ -222,7 +224,10 @@ hibernated() {
 				else
 					print "file", mounted[point] substr(path, length(point) + 1)
 			}
+			print "end"
 		}' - "$fstab" <<<"$subvolumes")
+	# A process substitution hides its status: only the last line shows awk ran.
+	[[ $ended == yes ]] || fail 'Could not read %s.' "$2"
 	# With no disk found, lsblk lists every one: refusing more is the safe side.
 	[[ $(lsblk -rnpo FSTYPE "${swaps[@]}") == *swsuspend* ]] && return 0
 	for file in "${files[@]}"; do

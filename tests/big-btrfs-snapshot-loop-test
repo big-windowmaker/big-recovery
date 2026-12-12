@@ -47,6 +47,7 @@ swap_loop=
 cleanup() {
 	umount -R "$work/browse" 2>/dev/null
 	umount "$mnt" 2>/dev/null
+	umount /usr/bin/btrfs 2>/dev/null
 	losetup -d "$disk"
 	[[ -z $swap_loop ]] || losetup -d "$swap_loop"
 	rm -rf "$work"
@@ -501,7 +502,7 @@ chmod +x "$work/btrfs"
 mount --bind "$work/btrfs" /usr/bin/btrfs
 unlisted() {
 	! run restore "$first" --device "$loop" 2>"$work/restore.err" >/dev/null &&
-		grep -q 'Could not list the subvolumes' "$work/restore.err"
+		grep -q "Could not read $loop" "$work/restore.err"
 }
 check "subvolumes it cannot list stop a restore" unlisted
 umount /usr/bin/btrfs
