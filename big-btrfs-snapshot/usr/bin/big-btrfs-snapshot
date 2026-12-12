@@ -131,13 +131,50 @@ mount_read_only() {
 		{ findmnt -rn --source "$1" >/dev/null && mount -o ro,nosuid,nodev,subvolid=5 "$1" "$2"; }
 }
 
+# The swapfile_path of the system whose root is $1, read as systemd-swap reads
+# it: its defaults, swap.conf, then each swap.conf.d drop-in by name, one in
+# /etc replacing one of the same name in /usr/lib. The last line wins and a
+# value ends at "#". A link out of that system would read another's settings.
+swapfile_path() {
+	local root=$1 conf name
+	local -a confs=("$root/usr/share/systemd-swap/swap-default.conf" "$root/etc/systemd/swap.conf") names readable
+	local -A fragments
+	for conf in "$root"/usr/lib/systemd/swap.conf.d/*.conf "$root"/etc/systemd/swap.conf.d/*.conf; do
+		[[ -e $conf || -L $conf ]] && fragments[${conf##*/}]=$conf
+	done
+	((${#fragments[@]})) && mapfile -t names < <(printf '%s\n' "${!fragments[@]}" | LC_ALL=C sort)
+	for name in "${names[@]}"; do
+		confs+=("${fragments[$name]}")
+	done
+	for conf in "${confs[@]}"; do
+		conf=$(realpath -e "$conf" 2>/dev/null) || continue
+		[[ $conf == "$root/"* && -f $conf ]] && readable+=("$conf")
+	done
+	awk '
+		{
+			line = $0
+			gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+			at = index(line, "=")
+			if (line ~ /^#/ || at == 0)
+				next
+			key = substr(line, 1, at - 1)
+			sub(/[[:space:]]+$/, "", key)
+			if (key != "swapfile_path")
+				next
+			path = substr(line, at + 1)
+			sub(/#.*/, "", path)
+			gsub(/^[[:space:]]+|[[:space:]]+$/, "", path)
+		}
+		END { print path }' "${readable[@]}" </dev/null
+}
+
 # Whether the system on device $2, its btrfs mounted at $1, is hibernated: its
 # next start would resume over whatever a restore changed. The hibernation
 # image is in a swap partition on its disks or named in its fstab, or in a
 # swap file: one its fstab names, one in its @swapfile, or the hibernate file
 # BigLinux keeps in swap.conf's swapfile_path with no swap line in fstab.
 hibernated() {
-	local top=$1 fstab conf hibernate=/swapfile/hibernate path kind swap file member subvolumes ended signature
+	local top=$1 fstab hibernate=/swapfile/hibernate path kind swap file member subvolumes ended signature
 	local -a members=("$2") swaps files=("$top"/@swapfile/* "$top/@/swapfile")
 	# Each disk the btrfs spans, read from the kernel while it is mounted.
 	for member in /sys/fs/btrfs/"$(findmnt -no UUID "$top")"/devices/*; do
@@ -146,12 +183,8 @@ hibernated() {
 	# Their disks: the roots of the inverse tree, whose PKNAME is a child.
 	mapfile -t swaps < <(lsblk -snrpo NAME,TYPE "${members[@]}" |
 		awk '($2 == "disk" || $2 == "loop") && !seen[$1]++ {print $1}')
-	# A link from its settings out of the system would read this one's.
-	conf=$(realpath -e "$top/@/etc/systemd/swap.conf" 2>/dev/null)
-	if [[ $conf == "$top/@/"* ]]; then
-		path=$(awk -F= '$1 == "swapfile_path" {path = $2} END {gsub(/["\047]/, "", path); print path}' "$conf")
-		[[ $path == /* ]] && hibernate=$path/hibernate
-	fi
+	path=$(swapfile_path "$top/@")
+	[[ $path == /* ]] && hibernate=$path/hibernate
 	fstab=$(realpath -e "$top/@/etc/fstab" 2>/dev/null)
 	[[ $fstab == "$top/@/"* ]] || fstab=/dev/null
 	# Subvolume paths by id, for an fstab line naming its subvolume by id or
