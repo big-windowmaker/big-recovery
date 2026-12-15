@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:09-0300\n"
+"POT-Creation-Date: 2026-12-15 04:11-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -943,17 +943,17 @@ msgstr ""
 "--device anger disken för ett installerat system, från ett live-system."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not read %s."
+msgstr "Kunde inte läsa %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not list the disks."
 msgstr "Kunde inte lista diskarna."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not create a mount point under /run."
 msgstr "Kunde inte skapa en monteringspunkt under /run."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not read %s."
-msgstr "Kunde inte läsa %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1066,6 +1066,14 @@ msgstr ""
 #, sh-printf-format
 msgid "Could not create a folder under %s."
 msgstr "Kunde inte skapa en mapp under %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"A swap file in use is inside the system, which btrfs cannot copy. Restart "
+"the computer and try again."
+msgstr ""
+"Systemet innehåller en växlingsfil som används, och den kan btrfs inte "
+"kopiera. Starta om datorn och försök igen."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of the system."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:09-0300\n"
+"POT-Creation-Date: 2026-12-15 04:11-0300\n"
 "PO-Revision-Date: 2026-11-27 22:20-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -934,17 +934,17 @@ msgstr ""
 "--device indica o disco de um sistema instalado, a partir de um sistema live."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not read %s."
+msgstr "Não foi possível ler %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not list the disks."
 msgstr "Não foi possível listar os discos."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not create a mount point under /run."
 msgstr "Não foi possível criar um ponto de montagem em /run."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not read %s."
-msgstr "Não foi possível ler %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1056,6 +1056,14 @@ msgstr ""
 #, sh-printf-format
 msgid "Could not create a folder under %s."
 msgstr "Não foi possível criar uma pasta em %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"A swap file in use is inside the system, which btrfs cannot copy. Restart "
+"the computer and try again."
+msgstr ""
+"Há um arquivo de swap em uso dentro do sistema, que o btrfs não consegue "
+"copiar. Reinicie o computador e tente novamente."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of the system."

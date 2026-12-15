@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:09-0300\n"
+"POT-Creation-Date: 2026-12-15 04:11-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -963,17 +963,17 @@ msgstr ""
 "--device указывает диск установленной системы при работе из Live-системы."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not read %s."
+msgstr "Не удалось прочитать %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not list the disks."
 msgstr "Не удалось получить список дисков."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not create a mount point under /run."
 msgstr "Не удалось создать точку монтирования в /run."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not read %s."
-msgstr "Не удалось прочитать %s."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1085,6 +1085,14 @@ msgstr "На диске свободно меньше 1 ГБ; точке вос�
 #, sh-printf-format
 msgid "Could not create a folder under %s."
 msgstr "Не удалось создать папку в %s."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"A swap file in use is inside the system, which btrfs cannot copy. Restart "
+"the computer and try again."
+msgstr ""
+"Внутри системы есть используемый файл подкачки, который btrfs не может "
+"скопировать. Перезагрузите компьютер и повторите попытку."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of the system."

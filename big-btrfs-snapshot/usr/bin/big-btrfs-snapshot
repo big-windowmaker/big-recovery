@@ -760,14 +760,18 @@ reserve_name() {
 }
 
 create_snapshot() {
-	local kinds=$1 comment=$2 name dir free
+	local kinds=$1 comment=$2 name dir free error
 	free=$(df --output=avail -B1 "$top" | tail -n1)
 	((free >= MIN_FREE)) ||
 		fail 'Less than 1 GB is free on the disk; a restore point needs at least that.'
 	name=$(reserve_name) || fail 'Could not create a folder under %s.' "$snapshots"
 	dir=$snapshots/$name
-	if ! btrfs subvolume snapshot "$top/@" "$dir/@" >/dev/null; then
+	if ! error=$(btrfs subvolume snapshot "$top/@" "$dir/@" 2>&1 >/dev/null); then
 		rmdir "$dir"
+		printf '%s\n' "$error" >&2
+		# btrfs refuses a subvolume that holds an active swap file.
+		[[ $error != *'Text file busy'* ]] ||
+			fail 'A swap file in use is inside the system, which btrfs cannot copy. Restart the computer and try again.'
 		fail 'Could not take the restore point of the system.'
 	fi
 	if [[ $include_home == yes && -d $top/@home ]] &&
