@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:09-0300\n"
+"POT-Creation-Date: 2026-12-15 04:11-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -900,17 +900,17 @@ msgstr ""
 "--device는 라이브 시스템에서 설치된 시스템의 디스크를 지정합니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not read %s."
+msgstr "%s을(를) 읽지 못했습니다."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not list the disks."
 msgstr "디스크 목록을 가져오지 못했습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not create a mount point under /run."
 msgstr "/run 아래에 마운트 지점을 만들지 못했습니다."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not read %s."
-msgstr "%s을(를) 읽지 못했습니다."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1018,6 +1018,14 @@ msgstr ""
 #, sh-printf-format
 msgid "Could not create a folder under %s."
 msgstr "%s 아래에 폴더를 만들지 못했습니다."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"A swap file in use is inside the system, which btrfs cannot copy. Restart "
+"the computer and try again."
+msgstr ""
+"시스템 안에 사용 중인 스왑 파일이 있어 btrfs가 복사할 수 없습니다. 컴퓨터를 "
+"다시 시작한 후 다시 시도하십시오."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of the system."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:09-0300\n"
+"POT-Creation-Date: 2026-12-15 04:11-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -922,17 +922,17 @@ msgstr ""
 "指定します。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not read %s."
+msgstr "%s を読み込めませんでした。"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not list the disks."
 msgstr "ディスクの一覧を取得できませんでした。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not create a mount point under /run."
 msgstr "/run にマウントポイントを作成できませんでした。"
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not read %s."
-msgstr "%s を読み込めませんでした。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1046,6 +1046,14 @@ msgstr ""
 #, sh-printf-format
 msgid "Could not create a folder under %s."
 msgstr "%s にフォルダーを作成できませんでした。"
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"A swap file in use is inside the system, which btrfs cannot copy. Restart "
+"the computer and try again."
+msgstr ""
+"システム内に使用中のスワップファイルがあり、btrfs はこれをコピーできません。"
+"コンピューターを再起動してから、もう一度お試しください。"
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of the system."

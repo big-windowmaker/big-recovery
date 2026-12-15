@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-btrfs-snapshot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:09-0300\n"
+"POT-Creation-Date: 2026-12-15 04:11-0300\n"
 "PO-Revision-Date: 2026-11-27 23:23-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -927,17 +927,17 @@ msgstr ""
 "--device määrab paigaldatud süsteemi ketta, kui töötad live-süsteemist."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+#, sh-printf-format
+msgid "Could not read %s."
+msgstr "%s lugemine ebaõnnestus."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not list the disks."
 msgstr "Ketaste loetlemine ebaõnnestus."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not create a mount point under /run."
 msgstr "Haakepunkti loomine kausta /run ebaõnnestus."
-
-#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
-#, sh-printf-format
-msgid "Could not read %s."
-msgstr "%s lugemine ebaõnnestus."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 #, sh-printf-format
@@ -1041,6 +1041,14 @@ msgstr "Kettal on vaba vähem kui 1 GB; taastepunkt vajab vähemalt nii palju."
 #, sh-printf-format
 msgid "Could not create a folder under %s."
 msgstr "Kausta loomine asukohta %s ebaõnnestus."
+
+#: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
+msgid ""
+"A swap file in use is inside the system, which btrfs cannot copy. Restart "
+"the computer and try again."
+msgstr ""
+"Süsteemis on kasutusel olev saalefail, mida btrfs ei saa kopeerida. "
+"Taaskäivita arvuti ja proovi uuesti."
 
 #: big-btrfs-snapshot/usr/bin/big-btrfs-snapshot
 msgid "Could not take the restore point of the system."
