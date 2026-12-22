@@ -1,0 +1,17 @@
+# Window frames with Window Maker's graphite title bar and gray relief.
+border.width: 1
+window.active.border.color: #000000
+window.inactive.border.color: #515551
+window.titlebar.padding.height: 3
+window.active.title.bg: solid
+window.active.title.bg.color: #2b2b30
+window.inactive.title.bg: solid
+window.inactive.title.bg.color: #aeaaae
+window.active.label.text.color: #ffffff
+window.inactive.label.text.color: #000000
+window.active.button.unpressed.image.color: #ffffff
+window.inactive.button.unpressed.image.color: #000000
+window.label.text.justify: center
+osd.bg.color: #aeaaae
+osd.border.color: #000000
+osd.label.text.color: #000000

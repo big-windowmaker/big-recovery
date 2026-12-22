@@ -3,252 +3,111 @@
 from __future__ import annotations
 
 import gettext
+import os
 import shutil
-import threading
+import signal
+import subprocess
+import time
 from collections.abc import Callable
+from concurrent.futures import Future, ThreadPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 
-from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango
 from gi.repository import Gtk4LayerShell as LayerShell
 
-from big_recovery import actions, checks, desktop, wifi_agent, windows
+from big_recovery import actions, backups, checks, desktop, tools, wifi_agent, windows
+from big_recovery.widgets import (
+    CheckRow,
+    choice,
+    describe,
+    details,
+    label,
+    module,
+    named_button,
+    page,
+    qr_code,
+    result_mark,
+    scroller,
+    set_only_child,
+    symptom,
+)
 
 _ = gettext.gettext
 ngettext = gettext.ngettext
 
-STYLE = Path(__file__).with_name("style.css")
-FORUM = "https://forum.biglinux.com.br"
-QR_BYTES = 600
-
-ART = Path(__file__).parent.parent / "art"
+APP_ID = "br.com.biglinux.Recovery"
 # The checks in the order their fixes come: an update needs room and a
 # connection; the video driver comes last.
 FIX_ORDER = ("disk", "network", "update", "video")
-Step = Callable[[Callable[[bool], None], Callable[[str], None]], None]
+# A second click while a program opens is the same click, not a second copy.
+OPENING_SECONDS = 4
+Step = Callable[[Callable[[bool | None], None], Callable[[str], None]], None]
 
 
-def label(
-    text: str, *classes: str, wrap: bool = True, chars: int | None = None, **props
-) -> Gtk.Label:
-    widget = Gtk.Label(
-        label=text, xalign=0, wrap=wrap, css_classes=list(classes), **props
-    )
-    if chars:
-        widget.set_max_width_chars(chars)
-    return widget
+def headline(findings: list[checks.Finding], unknown: int, live: bool) -> str:
+    """What to do next, named by what it lets the person do after."""
+    kinds = {finding.kind: finding.detail for finding in findings}
+    update = kinds.get("update")
+    if update and update["running"]:
+        return _("Another program is changing the system. Wait for it to finish.")
+    if "disk" in kinds:
+        if update:
+            return _("Free up space to finish the update")
+        return _("Free up space: the disk is almost full")
+    if update:
+        if "network" in kinds:
+            return _("Connect to the internet to finish the update")
+        return _("Finish the update that stopped halfway")
+    if "network" in kinds:
+        return _("This computer is not connected to the internet")
+    if "video" in kinds:
+        return _("The video card is not being used")
+    if unknown:
+        return _("Some checks could not be made")
+    if live:
+        return _("Started from the install media: the installed system was not checked")
+    return _("The check found no problems.")
 
 
-def pairs(widgets: list[Gtk.Widget]) -> tuple[Gtk.Box, list[Gtk.Box]]:
-    """Four widgets in one row of equal columns, built as two pairs so a
-    breakpoint can stack the pairs (2x2) or everything (one column)."""
-    outer = Gtk.Box(spacing=16, homogeneous=True)
-    inners = []
-    for first, second in (widgets[:2], widgets[2:]):
-        inner = Gtk.Box(spacing=16, homogeneous=True)
-        inner.append(first)
-        inner.append(second)
-        outer.append(inner)
-        inners.append(inner)
-    return outer, inners
+def program_image(icon: Gio.Icon | None) -> Gtk.Image:
+    """The icon of an open program, or the theme's generic one."""
+    # The icon theme draws no XPM, which WPrefs' menu entry names by its path.
+    if isinstance(icon, Gio.FileIcon):
+        try:
+            return Gtk.Image(paintable=Gdk.Texture.new_from_file(icon.get_file()))
+        except GLib.Error:
+            icon = None
+    theme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default())
+    if icon is None or not theme.has_gicon(icon):
+        icon = Gio.ThemedIcon.new("application-x-executable")
+    return Gtk.Image(gicon=icon)
 
 
-def art_card(art: str, title: str, text: str, run: Callable[[], None]) -> Gtk.Button:
-    """A large card with an illustration of the situation it is for; the
-    longer text is its tooltip and accessible description."""
-    button = Gtk.Button(
-        css_classes=["art-card"],
-        overflow=Gtk.Overflow.HIDDEN,
-        hexpand=True,
-        tooltip_text=text,
-    )
-    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-    field = Gtk.Box(css_classes=["art-field"], height_request=136)
-    image = Gtk.Image.new_from_file(str(ART / f"{art}.svg"))
-    image.set_pixel_size(128)
-    image.set_hexpand(True)
-    image.set_accessible_role(Gtk.AccessibleRole.PRESENTATION)
-    field.append(image)
-    box.append(field)
-    box.append(
-        label(
-            title,
-            "art-title",
-            margin_top=12,
-            margin_bottom=14,
-            margin_start=16,
-            margin_end=16,
-        )
-    )
-    button.set_child(box)
-    button.update_property([Gtk.AccessibleProperty.LABEL], [title])
-    button.update_property([Gtk.AccessibleProperty.DESCRIPTION], [text])
-    button.connect("clicked", lambda *_: run())
-    return button
-
-
-def chip(icon: str, color: str) -> Gtk.Box:
-    box = Gtk.Box(
-        css_classes=["chip", color], halign=Gtk.Align.START, valign=Gtk.Align.CENTER
-    )
-    box.set_size_request(40, 40)
-    box.append(
-        Gtk.Image(
-            icon_name=icon,
-            pixel_size=20,
-            hexpand=True,
-            valign=Gtk.Align.CENTER,
-            accessible_role=Gtk.AccessibleRole.PRESENTATION,
-        )
-    )
-    return box
-
-
-def option_tile(
-    icon: str, color: str, title: str, text: str, on_click: Callable[[], None]
-) -> Gtk.Button:
-    button = Gtk.Button(css_classes=["tile"], hexpand=True)
-    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-    box.append(chip(icon, color))
-    box.append(label(title, "tile-title"))
-    box.append(label(text, "tile-text", chars=24))
-    button.set_child(box)
-    button.update_property(
-        [Gtk.AccessibleProperty.LABEL, Gtk.AccessibleProperty.DESCRIPTION],
-        [title, text],
-    )
-    button.connect("clicked", lambda *_: on_click())
-    return button
-
-
-def tile_grid(tiles: list[Gtk.Widget], columns: int = 4) -> Gtk.Grid:
-    grid = Gtk.Grid(column_spacing=16, row_spacing=16, column_homogeneous=True)
-    for index, tile in enumerate(tiles):
-        grid.attach(tile, index % columns, index // columns, 1, 1)
-    return grid
-
-
-def page(
-    title: str, *children: Gtk.Widget, breakpoints: tuple[Adw.Breakpoint, ...] = ()
-) -> Adw.NavigationPage:
-    column = Gtk.Box(
-        orientation=Gtk.Orientation.VERTICAL,
-        spacing=16,
-        margin_top=12,
-        margin_bottom=24,
-        margin_start=32,
-        margin_end=32,
-    )
-    for child in children:
-        column.append(child)
-    scroller = Gtk.ScrolledWindow(
-        hscrollbar_policy=Gtk.PolicyType.NEVER,
-        vexpand=True,
-        child=Adw.Clamp(maximum_size=1120, child=column),
-    )
-    view = Adw.ToolbarView(content=scroller)
-    header = Adw.HeaderBar(
-        show_end_title_buttons=False,
-        show_start_title_buttons=False,
-        show_back_button=False,
-    )
-    back = Gtk.Button(
-        child=Adw.ButtonContent(icon_name="go-previous-symbolic", label=_("Back")),
-        action_name="navigation.pop",
-    )
-    header.pack_start(back)
-    view.add_top_bar(header)
-    if breakpoints:
-        adaptive = Adw.BreakpointBin(child=view, width_request=360, height_request=300)
-        for breakpoint in breakpoints:
-            adaptive.add_breakpoint(breakpoint)
-        result = Adw.NavigationPage(title=title, child=adaptive)
-    else:
-        result = Adw.NavigationPage(title=title, child=view)
-    result.bind_property("can-pop", back, "visible", GObject.BindingFlags.SYNC_CREATE)
-    return result
-
-
-def choice(
-    title: str,
-    consequence: str,
-    button_label: str | None,
-    on_click: Callable[[], None] | None,
-    primary: bool = False,
-) -> Gtk.Box:
-    """One way to fix: what it is, what it does to the computer, and its
-    button; without one, the card only informs."""
-    box = Gtk.Box(spacing=16, css_classes=["tile", "choice"])
-    if primary:
-        box.add_css_class("current")
-    text = Gtk.Box(
-        orientation=Gtk.Orientation.VERTICAL,
-        spacing=4,
-        hexpand=True,
-        valign=Gtk.Align.CENTER,
-    )
-    text.append(label(title, "tile-title"))
-    text.append(label(consequence, "tile-text"))
-    box.append(text)
-    if button_label is None or on_click is None:
-        return box
-    button = named_button(
-        button_label, f"{button_label}: {title}", "primary" if primary else "ghost"
-    )
-    button.set_valign(Gtk.Align.CENTER)
-    button.update_property([Gtk.AccessibleProperty.DESCRIPTION], [consequence])
-    button.connect("clicked", lambda *_: on_click())
-    box.append(button)
-    return box
-
-
-def named_button(text: str, name: str, *classes: str) -> Gtk.Button:
-    """A button showing a short text whose accessible name says what it acts
-    on. GTK names a button after its label property even over an accessible
-    label, so the text goes in a child label."""
-    button = Gtk.Button(child=Gtk.Label(label=text), css_classes=list(classes))
-    button.update_property([Gtk.AccessibleProperty.LABEL], [name])
-    return button
-
-
-def qr_code(text: str) -> Gtk.Widget | None:
-    """The start of the summary as a QR code for a phone camera, drawn from
-    its module matrix; None without python-qrcode. The whole summary is
-    shown and saved below it: past QR_BYTES a phone camera reads the squares
-    poorly from a screen."""
+def stop_report(process: Gio.Subprocess) -> None:
+    """End the report program and the programs it started: setsid gave them a
+    process group of their own, and curl would go on sending without it."""
+    pid = process.get_identifier()
+    if pid is None:
+        return
     try:
-        import qrcode
-    except ImportError:
-        return None
-    code = qrcode.QRCode(border=4, error_correction=qrcode.constants.ERROR_CORRECT_L)
-    code.add_data(text.encode("utf-8")[:QR_BYTES])
-    code.make(fit=True)
-    matrix = code.get_matrix()
-    module = 4
+        os.killpg(int(pid), signal.SIGKILL)
+    except ProcessLookupError:
+        process.force_exit()  # before setsid ran
 
-    def draw(_area: Gtk.DrawingArea, cr, _width: int, _height: int) -> None:
-        cr.set_source_rgb(1, 1, 1)
-        cr.paint()
-        cr.set_source_rgb(0, 0, 0)
-        for y, row in enumerate(matrix):
-            for x, dark in enumerate(row):
-                if dark:
-                    cr.rectangle(x * module, y * module, module, module)
-        cr.fill()
 
-    side = len(matrix) * module
-    area = Gtk.DrawingArea(
-        content_width=side,
-        content_height=side,
-        halign=Gtk.Align.START,
-        valign=Gtk.Align.START,
-        accessible_role=Gtk.AccessibleRole.IMG,
-    )
-    area.set_draw_func(draw)
-    area.update_property(
-        [Gtk.AccessibleProperty.LABEL],
-        [_("Square code with the summary, for a phone camera")],
-    )
-    return area
+def reason(error: Exception) -> str:
+    """The error's own words, without the domain and code GLib puts around them."""
+    text = error.message if isinstance(error, GLib.Error) else str(error)
+    return tools.printable(text)[:160]
+
+
+@dataclass(eq=False)
+class Click:
+    """One click whose window has not appeared yet."""
+
+    program: str
+    active: set[int]  # the windows already in front
 
 
 class RecoveryWindow(Adw.ApplicationWindow):
@@ -258,40 +117,72 @@ class RecoveryWindow(Adw.ApplicationWindow):
             title=_("System Recovery"),
             width_request=360,
             height_request=360,
+            default_width=1000,
+            default_height=600,
         )
-        provider = Gtk.CssProvider()
-        provider.load_from_path(str(STYLE))
-        Gtk.StyleContext.add_provider_for_display(
-            Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
-        )
-        self.desktop = desktop.last_desktop()
-        self.findings: list[checks.Finding] = []
-        self.nav = Adw.NavigationView()
-        self.toasts = Adw.ToastOverlay(child=self.nav, vexpand=True)
-        self.network_label = Gtk.Label()
-        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, css_classes=["page"])
-        root.append(self.toasts)
+        self.target = desktop.current_target()
+        self.workers = ThreadPoolExecutor(max_workers=4)
         self.busy = False
+        self.leaving = False
+        self.dialog: Adw.AlertDialog | None = None
+        self.opening: dict[str, float] = {}
+        self.notice_options: Callable[[], None] | None = None
+        # The last program opened, while its window has not appeared.
+        self.waited: Click | None = None
+        # The open windows that came with a click, and the program clicked.
+        self.came_from: dict[int, str] = {}
+        self.nav = Adw.NavigationView(vexpand=True)
+        self.notice = Adw.Banner()
+        self.notice.connect("button-clicked", lambda *_args: self.notice_answered())
+        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        root.append(self.title_bar())
+        root.append(self.notice)
+        root.append(self.nav)
         self.dock_box = self.dock()
         # A panel of its own keeps maximized windows above it; Mutter offers
         # no such panels, and there the dock stays at the bottom of the window.
-        self.panel = self.panel_window(app) if LayerShell.is_supported() else None
+        self.panel = (
+            self.panel_window(app)
+            if desktop.in_recovery_session() and LayerShell.is_supported()
+            else None
+        )
         if self.panel is None:
             root.append(self.dock_box)
-        narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 700sp"))
-        for text in self.session_labels:
-            narrow.add_setter(text, "visible", False)
-        self.add_breakpoint(narrow)
         self.set_content(root)
+        self.kwin = windows.kwin_running()
+        self.open_windows = None if self.kwin else self.watch_windows()
         self.connect("close-request", self.on_close_request)
+        self.network_changed = False
+        self.nav.connect("popped", lambda *_args: self.refresh_if_home())
+        self.nav.connect("notify::visible-page", self.page_shown)
         self.refresh()
+        self.system_bus: Gio.DBusConnection | None = None
+        Gio.bus_get(Gio.BusType.SYSTEM, None, self.system_bus_ready)
+
+    def in_background(
+        self, work: Callable, done: Callable[[object, Exception | None], None]
+    ) -> None:
+        """Run work off the main loop; done gets its result or its error, always."""
+
+        def hand_over(future: Future) -> None:
+            error = future.exception()
+            result = None if error else future.result()
+            GLib.idle_add(lambda: done(result, error))
+
+        self.workers.submit(work).add_done_callback(hand_over)
+
+    def system_bus_ready(self, _source: object, result: Gio.AsyncResult) -> None:
+        try:
+            # GIO keeps the shared connection only while someone holds it;
+            # losing it would drop the subscription.
+            self.system_bus = Gio.bus_get_finish(result)
+        except GLib.Error as error:
+            self.say(
+                _("The system services do not answer: %s") % error.message, lasting=True
+            )
+            return
         # The home page and the dock show the connection, so they follow
         # NetworkManager: the person may connect from the network window.
-        self.network_changed = False
-        self.nav.connect("popped", lambda *_: self.refresh_if_home())
-        # GIO keeps the shared connection only while someone holds it; losing
-        # it would close the connection and drop the subscription.
-        self.system_bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
         self.system_bus.signal_subscribe(
             "org.freedesktop.NetworkManager",
             "org.freedesktop.NetworkManager",
@@ -303,26 +194,169 @@ class RecoveryWindow(Adw.ApplicationWindow):
         )
         self.wifi_agent_watch = wifi_agent.register(self.system_bus, self)
 
+    # Frame -----------------------------------------------------------------
+
+    def title_bar(self) -> Gtk.Widget:
+        self.back = Gtk.Button(
+            child=Adw.ButtonContent(icon_name="go-previous-symbolic", label=_("Back")),
+            visible=False,
+        )
+        self.back.connect("clicked", lambda *_args: self.nav.pop())
+        self.target_label = Gtk.Label(css_classes=["target"])
+        self.target_button = Gtk.MenuButton(
+            child=self.target_label, valign=Gtk.Align.CENTER
+        )
+        self.show_target()
+        self.recheck = Gtk.Button(icon_name="view-refresh-symbolic")
+        describe(
+            self.recheck,
+            _("Check again"),
+            _("Looks for problems in the computer again."),
+        )
+        self.recheck.connect("clicked", lambda *_args: self.refresh())
+        end = Gtk.Box(spacing=6)
+        end.append(self.target_button)
+        end.append(self.recheck)
+        if not desktop.in_recovery_session():
+            end.append(Gtk.WindowControls(side=Gtk.PackType.END))
+        bar = Gtk.CenterBox(
+            css_classes=["titlebar-graphite"],
+            start_widget=self.back,
+            center_widget=Gtk.Label(
+                label=_("System Recovery"),
+                css_classes=["title"],
+                margin_start=8,
+                margin_end=8,
+                ellipsize=Pango.EllipsizeMode.END,
+            ),
+            end_widget=end,
+            height_request=36,
+        )
+        return Gtk.WindowHandle(child=bar)
+
+    def show_target(self) -> None:
+        name = self.target.desktop.title
+        if not self.target.certain:
+            name = _("%s (not confirmed)") % name
+        self.target_label.set_label(name)
+        describe(
+            self.target_button,
+            _("Desktop to repair: %s") % name,
+            _("The desktop these repairs are for. Click to choose another."),
+        )
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        popover = Gtk.Popover(child=box)
+        box.append(label(_("Desktop to repair"), "heading"))
+        first = None
+        for option in desktop.installed_desktops() or [self.target.desktop]:
+            radio = Gtk.CheckButton(
+                label=option.title, active=option == self.target.desktop, group=first
+            )
+            first = first or radio
+            radio.connect("toggled", self.target_chosen, option, popover)
+            box.append(radio)
+        self.target_button.set_popover(popover)
+
+    def target_chosen(
+        self, radio: Gtk.CheckButton, option: desktop.Desktop, popover: Gtk.Popover
+    ) -> None:
+        if radio.get_active():
+            popover.popdown()
+            self.target = desktop.Target(option, True)
+            self.show_target()
+            self.refresh()
+
+    def with_target(self, run: Callable[[], None]) -> None:
+        """Before a change to a desktop's settings: when no record says which
+        desktop it was, the person does."""
+        options = desktop.installed_desktops()
+        if self.target.certain or not options:
+            run()
+            return
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        radios = []
+        for option in options:
+            radio = Gtk.CheckButton(
+                label=option.title, group=radios[0] if radios else None
+            )
+            radios.append(radio)
+            box.append(radio)
+        dialog = Adw.AlertDialog(
+            heading=_("Which desktop is having the problem?"),
+            body=_("No record of the last login was found on this computer."),
+            extra_child=box,
+        )
+        dialog.add_response("cancel", _("Cancel"))
+        dialog.add_response("go", _("Continue"))
+        dialog.set_response_enabled("go", False)
+        dialog.set_close_response("cancel")
+        for radio in radios:
+            radio.connect(
+                "toggled", lambda *_args: dialog.set_response_enabled("go", True)
+            )
+
+        def answered(response: str) -> None:
+            if response != "go":
+                return
+            chosen = next(i for i, radio in enumerate(radios) if radio.get_active())
+            self.target = desktop.Target(options[chosen], True)
+            self.show_target()
+            run()
+
+        self.ask(dialog, answered)
+
+    def page_shown(self, *_args) -> None:
+        shown = self.nav.get_visible_page()
+        previous = shown and self.nav.get_previous_page(shown)
+        self.back.set_visible(bool(previous) and shown.get_can_pop())
+
+    def say(
+        self,
+        text: str,
+        lasting: bool = False,
+        options: Callable[[], None] | None = None,
+    ) -> None:
+        """A message that stays until closed, or until what it waits for ends.
+        options: what its button shows, instead of closing it."""
+        self.notice.set_title(GLib.markup_escape_text(text))
+        button = _("See options") if options else _("Close")
+        self.notice.set_button_label(button if lasting or options else None)
+        self.notice_options = options
+        self.notice.set_revealed(True)
+        self.announce(text, Gtk.AccessibleAnnouncementPriority.MEDIUM)
+
+    def notice_answered(self) -> None:
+        self.notice.set_revealed(False)
+        if self.notice_options:
+            self.notice_options()
+
+    def ask(self, dialog: Adw.AlertDialog, answered: Callable[[str], None]) -> None:
+        """Show one question at a time: a repeated click asks nothing new."""
+        if self.dialog is not None:
+            return
+        self.dialog = dialog
+
+        def response(_dialog: Adw.AlertDialog, chosen: str) -> None:
+            self.dialog = None
+            answered(chosen)
+
+        dialog.connect("response", response)
+        dialog.present(self)
+
     # Home ------------------------------------------------------------------
 
     def refresh(self) -> None:
         """Run the checks again and show the home page with what they found."""
+        if self.busy:
+            return
         self.home = self.home_page()
         self.nav.replace([self.home])
         self.run_checks()
 
-    def on_network_state(
-        self,
-        _bus: Gio.DBusConnection,
-        _sender: str,
-        _path: str,
-        _interface: str,
-        _signal: str,
-        parameters: GLib.Variant,
-    ) -> None:
-        self.update_network_icon()
+    def on_network_state(self, *_args) -> None:
         self.network_changed = True
         self.refresh_if_home()
+        self.in_background(checks.connection_type, self.show_connection)
 
     def refresh_if_home(self) -> None:
         if (
@@ -331,44 +365,30 @@ class RecoveryWindow(Adw.ApplicationWindow):
             and self.nav.get_visible_page() is self.home
         ):
             self.network_changed = False
-            self.refresh()
+            self.run_checks()
 
     def home_page(self) -> Adw.NavigationPage:
-        """The checks as cards that fill in as each one finishes, the four
-        ways to look for help, and the tools; everything usable at once."""
-        self.findings = []
-        self.check_cards: dict[str, Gtk.Box] = {}
+        """The diagnosis as rows that fill in as each check finishes, the four
+        symptoms, and the tools; everything usable at once."""
         column = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL,
-            margin_top=24,
-            margin_bottom=24,
-            margin_start=56,
-            margin_end=56,
+            spacing=10,
+            margin_top=12,
+            margin_bottom=12,
+            margin_start=16,
+            margin_end=16,
             valign=Gtk.Align.CENTER,
         )
-        self.home_title = label(_("Checking the computer…"), "home-title")
-        self.home_subtitle = label("", "home-subtitle")
-        self.home_subtitle.set_visible(False)
-        column.append(self.home_title)
-        column.append(self.home_subtitle)
-        checks_row = []
-        for kind, icon, name in (
-            ("disk", "drive-harddisk-symbolic", _("Disk space")),
-            ("update", "software-update-available-symbolic", _("Update")),
-            ("network", "network-wired-symbolic", _("Internet")),
-            ("video", "video-display-symbolic", _("Video card")),
-        ):
-            card = self.check_card(kind, icon, name)
-            self.check_cards[kind] = card
-            checks_row.append(card)
-        checks_outer, checks_inners = pairs(checks_row)
-        checks_outer.set_margin_top(12)
-        column.append(checks_outer)
-        self.cards_heading = label(_("What is happening?"), "home-heading")
-        self.cards_heading.set_margin_top(28)
-        self.cards_heading.set_margin_bottom(12)
-        column.append(self.cards_heading)
-        art_cards = []
+        column.append(self.diagnosis())
+        column.append(label(_("What is happening?"), "heading"))
+        symptoms = Gtk.FlowBox(
+            selection_mode=Gtk.SelectionMode.NONE,
+            homogeneous=True,
+            min_children_per_line=2,
+            max_children_per_line=4,
+            column_spacing=8,
+            row_spacing=8,
+        )
         for art, title, text, run in (
             (
                 "screen",
@@ -380,7 +400,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 "desktop",
                 _("Desktop problem"),
                 _("It freezes, or the panel and the icons are gone or out of place."),
-                lambda: self.nav.push(self.desktop_page()),
+                lambda: self.with_target(lambda: self.nav.push(self.desktop_page())),
             ),
             (
                 "restore",
@@ -395,140 +415,136 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 lambda: self.nav.push(self.help_page()),
             ),
         ):
-            art_cards.append(art_card(art, title, text, run))
-        cards_outer, cards_inners = pairs(art_cards)
-        column.append(cards_outer)
-        tools = label(_("Tools"), "home-tools", wrap=False)
-        tools.set_margin_top(28)
-        tools.set_margin_bottom(6)
-        column.append(tools)
-        tools_box, tool_rows = self.tools()
-        column.append(tools_box)
-        scroller = Gtk.ScrolledWindow(
-            hscrollbar_policy=Gtk.PolicyType.NEVER,
-            child=Adw.Clamp(maximum_size=1280, tightening_threshold=1280, child=column),
-        )
-        # The person may be here because the screen is too small or too big.
-        adaptive = Adw.BreakpointBin(
-            child=scroller, width_request=360, height_request=300
-        )
-        medium = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 1000sp"))
-        narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 720sp"))
-        for outer in (checks_outer, cards_outer):
-            medium.add_setter(outer, "orientation", Gtk.Orientation.VERTICAL)
-            narrow.add_setter(outer, "orientation", Gtk.Orientation.VERTICAL)
-        for box in (*checks_inners, *cards_inners, *tool_rows):
-            narrow.add_setter(box, "orientation", Gtk.Orientation.VERTICAL)
-        for side in ("margin-start", "margin-end"):
-            narrow.add_setter(column, side, 20)
-        adaptive.add_breakpoint(medium)
-        adaptive.add_breakpoint(narrow)
+            symptoms.append(symptom(art, title, text, run))
+        column.append(symptoms)
+        column.append(label(_("Tools"), "heading"))
+        column.append(self.tool_modules())
+        for box in (symptoms, column.get_last_child()):
+            child = box.get_first_child()
+            while child:
+                # The button inside is what takes the keyboard.
+                child.set_focusable(False)
+                child = child.get_next_sibling()
         return Adw.NavigationPage(
-            title=_("System Recovery"), child=adaptive, tag="home"
+            title=_("System Recovery"), child=scroller(column), tag="home"
         )
 
-    def check_card(self, kind: str, icon: str, name: str) -> Gtk.Box:
-        card = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL, spacing=8, css_classes=["check"]
+    def diagnosis(self) -> Gtk.Box:
+        box = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=4,
+            css_classes=["sunken", "diagnosis"],
         )
-        top = Gtk.Box(spacing=8)
-        top.append(Gtk.Image(icon_name=icon, css_classes=["check-kind"]))
-        top.append(label(name, "check-name", wrap=False))
-        top.append(Gtk.Box(hexpand=True))
-        top.append(Adw.Spinner(width_request=16, height_request=16))
-        card.append(top)
-        card.append(label(_("Checking…"), "check-result"))
-        return card
+        top = Gtk.Box(spacing=12, margin_bottom=6)
+        self.headline = label(_("Checking the computer…"), "headline", hexpand=True)
+        self.headline.props.accessible_role = Gtk.AccessibleRole.HEADING
+        self.next_action = Gtk.Box(valign=Gtk.Align.CENTER)
+        top.append(self.headline)
+        top.append(self.next_action)
+        box.append(top)
+        self.check_rows = {
+            "disk": CheckRow(_("Disk space")),
+            "network": CheckRow(_("Internet")),
+            "update": CheckRow(_("Update")),
+            "video": CheckRow(_("Video card")),
+        }
+        for row in self.check_rows.values():
+            box.append(row)
+        return box
 
     def run_checks(self) -> None:
-        """Each check on its own thread; the cards fill in as they finish and
-        the findings stay in fix order."""
-        measures = {
+        """Each check in the background; the rows fill in as they finish and
+        the findings stay in fix order. Results of an earlier round, or of a
+        home page since rebuilt, are dropped."""
+        work = {
             "disk": lambda: (checks.disk(), shutil.disk_usage("/")),
             "update": lambda: (checks.update(), None),
             "network": lambda: (checks.network(), checks.connection_type()),
             "video": lambda: (checks.video(), checks.video_driver()),
         }
-        self.pending_checks = len(measures)
-        home = self.home
-        for kind, measure in measures.items():
-            threading.Thread(
-                target=lambda k=kind, m=measure: GLib.idle_add(
-                    self.check_done, home, k, *m()
+        self.findings: list[checks.Finding] = []
+        self.unknown: dict[str, Exception] = {}
+        self.pending = set(work)
+        self.round = current = object()
+        self.headline.set_label(_("Checking the computer…"))
+        for kind, measure in work.items():
+            self.check_rows[kind].fill(
+                "waiting", "content-loading-symbolic", _("Checking…")
+            )
+            self.in_background(
+                measure,
+                lambda result, error, k=kind: self.check_done(
+                    current, k, result, error
                 ),
-                daemon=True,
-            ).start()
+            )
 
     def check_done(
-        self, home: Adw.NavigationPage, kind: str, finding: checks.Finding | None, fact
+        self, current: object, kind: str, result: tuple | None, error: Exception | None
     ) -> None:
-        if home is not self.home:
-            return  # the home page was rebuilt since this check started
-        if finding:
-            self.findings.append(finding)
-            self.findings.sort(key=lambda f: FIX_ORDER.index(f.kind))
-        self.pending_checks -= 1
-        self.fill_check(kind, finding, fact)
-        # Problem numbers and what waits for what change with each finding.
-        for other in FIX_ORDER:
-            if other != kind and self.has(other):
-                self.fill_check(
-                    other, next(f for f in self.findings if f.kind == other), None
-                )
-        if self.pending_checks == 0:
-            count = len(self.findings)
-            if count:
-                self.home_title.set_label(
-                    ngettext("%d problem found", "%d problems found", count) % count
-                )
-                if self.has("disk") and self.has("update"):
-                    self.home_subtitle.set_label(
-                        _(
-                            "Fix them in the order of the numbers: without free space, the update cannot finish."
-                        )
-                    )
-                    self.home_subtitle.set_visible(True)
-                self.cards_heading.set_label(_("Is something else happening?"))
-            else:
-                self.home_title.set_label(_("The check found no problems."))
-
-    def fill_check(self, kind: str, finding: checks.Finding | None, fact) -> None:
-        card = self.check_cards[kind]
-        top, result = card.get_first_child(), card.get_first_child().get_next_sibling()
-        while result.get_next_sibling():
-            card.remove(result.get_next_sibling())
-        top.remove(top.get_last_child())
-        if finding is None:
-            card.remove_css_class("found")
-            top.append(
-                Gtk.Image(icon_name="emblem-ok-symbolic", css_classes=["check-ok"])
-            )
-            result.set_label(self.check_fact(kind, fact))
+        if current is not self.round:
             return
-        card.add_css_class("found")
-        number = self.findings.index(finding) + 1
-        top.append(Gtk.Label(label=str(number), css_classes=["check-number"]))
-        text, action_text, run = self.check_problem(finding, fact)
-        result.set_label(text)
-        action = named_button(action_text, f"{action_text}: {text}", "primary")
-        action.set_halign(Gtk.Align.START)
-        action.connect("clicked", lambda *_: run())
-        # An update needs room and a connection: it waits for them.
-        if finding.kind == "update" and (self.has("disk") or self.has("network")):
-            action.set_sensitive(False)
-            result.set_label(
-                text
-                + "\n"
-                + (
-                    _("Free space before continuing.")
-                    if self.has("disk")
-                    else _("Connect to the internet first.")
-                )
+        self.pending.discard(kind)
+        if error is not None:
+            self.unknown[kind] = error
+            self.check_rows[kind].fill(
+                "unknown",
+                "dialog-question-symbolic",
+                _("Could not check: %s") % reason(error),
             )
-        card.append(action)
+        else:
+            finding, fact = result
+            if finding is None:
+                skipped = kind in ("disk", "update") and checks.live()
+                self.check_rows[kind].fill(
+                    "unknown" if skipped else "good",
+                    "dialog-question-symbolic" if skipped else "object-select-symbolic",
+                    self.check_fact(kind, fact),
+                )
+            else:
+                self.findings.append(finding)
+                self.findings.sort(key=lambda f: FIX_ORDER.index(f.kind))
+        if kind == "network":
+            self.show_connection(result and result[1], error)
+        # Problem numbers and what waits for what change with each finding.
+        for number, finding in enumerate(self.findings, start=1):
+            self.fill_problem(number, finding)
+        if self.pending:
+            return
+        self.headline.set_label(
+            headline(self.findings, len(self.unknown), checks.live())
+        )
+        if self.findings:
+            _text, action_text, run = self.check_problem(self.findings[0])
+            action = named_button(action_text, action_text, "primary")
+            action.connect("clicked", lambda *_args: run())
+        elif self.unknown:
+            action = named_button(_("Check again"), _("Check again"))
+            action.connect("clicked", lambda *_args: self.refresh())
+        else:
+            action = None
+        set_only_child(self.next_action, action)
+        self.announce(
+            self.headline.get_label(), Gtk.AccessibleAnnouncementPriority.MEDIUM
+        )
+
+    def fill_problem(self, number: int, finding: checks.Finding) -> None:
+        text, action_text, run = self.check_problem(finding)
+        if finding.kind == "update" and not finding.detail["running"]:
+            if self.has("disk"):
+                text += "\n" + _("Free space before continuing.")
+            elif self.has("network"):
+                text += "\n" + _("Connect to the internet first.")
+        action = None
+        # The first one's action is the button beside the headline.
+        if number > 1:
+            action = named_button(action_text, f"{action_text}: {text}")
+            action.connect("clicked", lambda *_args: run())
+        self.check_rows[finding.kind].fill("found", number, text, action)
 
     def check_fact(self, kind: str, fact) -> str:
-        if kind == "disk" and fact is not None:
+        if kind in ("disk", "update") and checks.live():
+            return _("Not checked: started from the install media")
+        if kind == "disk":
             return _("%(free)s free of %(total)s") % {
                 "free": GLib.format_size(fact.free),
                 "total": GLib.format_size(fact.total),
@@ -540,12 +556,14 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 "802-3-ethernet": _("Connected by cable"),
                 "802-11-wireless": _("Connected to Wi-Fi"),
             }.get(fact, _("Connected"))
+        if kind == "video" and checks.video_off_by_choice():
+            return _("Without its driver in this start, as chosen")
         if kind == "video" and fact:
             return _("Driver in use: %s") % fact
         return _("No problem seen")
 
     def check_problem(
-        self, finding: checks.Finding, fact
+        self, finding: checks.Finding
     ) -> tuple[str, str, Callable[[], None]]:
         detail = finding.detail
         if finding.kind == "disk":
@@ -556,14 +574,18 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     "total": GLib.format_size(detail["total"]),
                 },
                 _("Free space"),
-                lambda: self.launch(
-                    (("big-free-space-gtk",),), _("Free Up Space is not installed.")
-                ),
+                lambda: self.open_tool("space"),
             )
         if finding.kind == "network":
-            return _("No connection"), _("Connect"), self.open_network
+            return _("No connection"), _("Connect"), lambda: self.open_tool("network")
         if finding.kind == "update":
-            started = detail.get("started")
+            if detail["running"]:
+                return (
+                    _("Another program is installing or updating."),
+                    _("Check again"),
+                    self.refresh,
+                )
+            started = detail["started"]
             text = (
                 _("Stopped halfway on %s") % started.to_local().format("%x %H:%M")
                 if detail["interrupted"] and started
@@ -580,226 +602,262 @@ class RecoveryWindow(Adw.ApplicationWindow):
             text = _("The video card driver did not start")
         return text, _("See options"), lambda: self.nav.push(self.video_page())
 
-    def tools(self) -> tuple[Gtk.Box, list[Gtk.Box]]:
-        """The tools in two rows of four; the rows, which a breakpoint can
-        stack into one column."""
-        d = self.desktop
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        rows = [Gtk.Box(spacing=16, homogeneous=True) for _row in range(2)]
-        for row in rows:
-            box.append(row)
-        for index, (icon, title, text, run) in enumerate(
-            (
-                (
-                    "folder-symbolic",
-                    _("My files"),
-                    _("Copy, view or delete files."),
-                    self.open_files,
-                ),
-                (
-                    "drive-harddisk-symbolic",
-                    _("Free up space"),
-                    _("See what takes the disk."),
-                    lambda: self.launch(
-                        (("big-free-space-gtk",),), _("Free Up Space is not installed.")
-                    ),
-                ),
-                (
-                    "system-software-install-symbolic",
-                    _("Programs"),
-                    _("Install or remove programs."),
-                    lambda: self.launch(
-                        (("pamac-manager",),), _("Pamac is not installed.")
-                    ),
-                ),
-                (
-                    "video-display-symbolic",
-                    _("Drivers"),
-                    _("Video, Wi-Fi and printer."),
-                    lambda: self.launch(
-                        (("big-driver-manager",),),
-                        _("The Driver Manager is not installed."),
-                    ),
-                ),
-                (
-                    "computer-symbolic",
-                    _("Computer information"),
-                    _("To show whoever is helping."),
-                    lambda: self.launch(
-                        (("big-hardware-info",),),
-                        _("Big Hardware Info is not installed."),
-                    ),
-                ),
-                (
-                    "emblem-system-symbolic",
-                    _("Control Center"),
-                    _("All the settings."),
-                    lambda: self.launch(
-                        (("bigcontrolcenter",),) + desktop.tools(d, "settings"),
-                        _("No settings program is installed."),
-                    ),
-                ),
-                (
-                    "utilities-terminal-symbolic",
-                    _("Terminal"),
-                    _("For those who use commands."),
-                    lambda: self.launch(
-                        desktop.tools(d, "terminal"), _("No terminal is installed.")
-                    ),
-                ),
-            )
-        ):
-            button = Gtk.Button(css_classes=["flat", "tool"], tooltip_text=text)
-            content = Gtk.Box(spacing=12)
-            content.append(Gtk.Image(icon_name=icon, css_classes=["tool-icon"]))
-            content.append(label(title, "tool-title"))
-            button.set_child(content)
-            button.update_property([Gtk.AccessibleProperty.LABEL], [title])
-            button.update_property([Gtk.AccessibleProperty.DESCRIPTION], [text])
-            button.connect("clicked", lambda *_, r=run: r())
-            rows[index // 4].append(button)
-        # The free place keeps the second row's columns as wide as the first's.
-        rows[1].append(Gtk.Box())
-        return box, rows
-
     def has(self, kind: str) -> bool:
-        return any(f.kind == kind for f in self.findings)
+        return any(finding.kind == kind for finding in self.findings)
+
+    def tool_modules(self) -> Gtk.FlowBox:
+        box = Gtk.FlowBox(
+            selection_mode=Gtk.SelectionMode.NONE,
+            homogeneous=True,
+            min_children_per_line=3,
+            max_children_per_line=8,
+            column_spacing=4,
+            row_spacing=4,
+        )
+        settings = tools.tool("settings", self.target.desktop).title
+        for icon, title, text, key in (
+            (
+                "folder-symbolic",
+                _("My files"),
+                _("Copy, view or delete files."),
+                "files",
+            ),
+            (
+                "drive-harddisk-symbolic",
+                _("Free up space"),
+                _("See what takes the disk."),
+                "space",
+            ),
+            (
+                "system-software-install-symbolic",
+                _("Programs"),
+                _("Install or remove programs."),
+                "programs",
+            ),
+            (
+                "video-display-symbolic",
+                _("Drivers"),
+                _("Video, Wi-Fi and printer."),
+                "drivers",
+            ),
+            (
+                "computer-symbolic",
+                _("Computer information"),
+                _("To show whoever is helping."),
+                "information",
+            ),
+            (
+                "preferences-system-symbolic",
+                settings,
+                _("All the settings."),
+                "settings",
+            ),
+            (
+                "utilities-terminal-symbolic",
+                _("Terminal"),
+                _("For those who use commands."),
+                "terminal",
+            ),
+            (
+                "preferences-desktop-accessibility-symbolic",
+                _("Screen reader"),
+                _("Turns the screen reader on or off."),
+                "screen-reader",
+            ),
+        ):
+            run = (
+                self.toggle_screen_reader
+                if key == "screen-reader"
+                else lambda k=key: self.open_tool(k)
+            )
+            box.append(
+                module(
+                    Gtk.Image(icon_name=icon), Gtk.Label(label=title), title, text, run
+                )
+            )
+        return box
+
+    # Dock ------------------------------------------------------------------
 
     def dock(self) -> Gtk.Box:
-        dock = Gtk.Box(spacing=6, css_classes=["panel"])
-        self.session_labels: list[Gtk.Label] = []
+        dock = Gtk.Box(spacing=2, css_classes=["dock"])
 
-        def button(
-            icon: Gtk.Widget,
-            text: str | Gtk.Label,
-            on_click: Callable[[], None],
-            *classes,
+        def add(
+            icon: Gtk.Image, name: Gtk.Label, text: str, run: Callable[[], None]
         ) -> Gtk.Button:
-            box = Gtk.Box(spacing=8)
-            box.append(icon)
-            box.append(text if isinstance(text, Gtk.Label) else Gtk.Label(label=text))
-            widget = Gtk.Button(child=box, css_classes=["flat", *classes])
-
-            def clicked(*_args) -> None:
+            def clicked() -> None:
                 # Its dialogs open on the window, which needs the keyboard back.
                 self.leave_panel()
-                on_click()
+                run()
 
-            widget.connect("clicked", clicked)
-            return widget
-
-        def session_button(
-            icon_name: str, text: str, on_click: Callable[[], None]
-        ) -> Gtk.Button:
-            """Named and with a tooltip, since a narrow screen shows the icon only."""
-            name = Gtk.Label(label=text)
-            self.session_labels.append(name)
-            widget = button(Gtk.Image(icon_name=icon_name), name, on_click)
-            widget.set_tooltip_text(text)
-            widget.update_property([Gtk.AccessibleProperty.LABEL], [text])
-            return widget
+            button = module(icon, name, name.get_label(), text, clicked)
+            dock.append(button)
+            return button
 
         # BigLinux's logo; distributions built on it without that icon get a home.
         logo = Gtk.Image(
-            gicon=Gio.ThemedIcon.new_from_names(["big-logo", "go-home-symbolic"]),
-            pixel_size=20,
+            gicon=Gio.ThemedIcon.new_from_names(["big-logo", "go-home-symbolic"])
         )
-        dock.append(button(logo, _("Recovery"), self.go_home, "home"))
+        add(
+            logo,
+            Gtk.Label(label=_("Recovery")),
+            _("Goes back to the recovery screen."),
+            self.go_home,
+        )
+        self.network_icon = Gtk.Image(icon_name="network-idle-symbolic")
+        self.network_label = Gtk.Label(label=_("Network"))
+        self.network_button = add(
+            self.network_icon,
+            self.network_label,
+            _("Opens the network settings."),
+            lambda: self.open_tool("network"),
+        )
         # Programs opened from this screen, to bring them back to the front.
-        self.running = Gtk.Box(spacing=6)
-        self.running_buttons: dict[int, Gtk.Button] = {}
-        dock.append(self.running)
-        dock.append(Gtk.Box(hexpand=True))
-        self.network_icon = Gtk.Image()
-        self.update_network_icon()
-        dock.append(button(self.network_icon, self.network_label, self.open_network))
-        dock.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
+        self.running = Gtk.Box(spacing=2)
+        self.running_buttons: dict[int, tuple[Gtk.Button, Gtk.Label]] = {}
         dock.append(
-            session_button(
-                "system-log-out-symbolic",
-                _("Back to login"),
-                lambda: self.confirm(
-                    _("Go back to the login screen?"), _("Back to login"), self.close
-                ),
+            Gtk.ScrolledWindow(
+                child=self.running,
+                hexpand=True,
+                vscrollbar_policy=Gtk.PolicyType.NEVER,
             )
         )
-        dock.append(
-            session_button(
-                "system-reboot-symbolic",
-                _("Restart"),
-                lambda: self.confirm(
-                    _("Restart the computer?"),
+        leave = (
+            _("Back to login") if desktop.in_recovery_session() else _("Close Recovery")
+        )
+        for index, (icon, name, question, run) in enumerate(
+            (
+                (
+                    "system-log-out-symbolic",
+                    leave,
+                    _("Go back to the login screen?"),
+                    self.leave,
+                ),
+                (
+                    "system-reboot-symbolic",
                     _("Restart"),
+                    _("Restart the computer?"),
                     lambda: self.power("Reboot"),
                 ),
-            )
-        )
-        dock.append(
-            session_button(
-                "system-shutdown-symbolic",
-                _("Shut down"),
-                lambda: self.confirm(
-                    _("Shut down the computer?"),
+                (
+                    "system-shutdown-symbolic",
                     _("Shut down"),
+                    _("Shut down the computer?"),
                     lambda: self.power("PowerOff"),
                 ),
             )
-        )
+        ):
+            if index == 1:
+                dock.append(
+                    Gtk.Separator(
+                        orientation=Gtk.Orientation.VERTICAL,
+                        margin_start=6,
+                        margin_end=6,
+                    )
+                )
+            add(
+                Gtk.Image(icon_name=icon),
+                Gtk.Label(label=name),
+                question,
+                (lambda q=question, n=name, r=run: self.confirm(q, n, r))
+                if index > 0
+                else self.close,
+            )
         return dock
 
-    def program_started(self, pid: int, argv: tuple[str, ...]) -> None:
-        if not windows.kwin_running():
-            return
-        name = argv[0].rsplit("/", 1)[-1]
-        image = Gtk.Image(icon_name="application-x-executable-symbolic")
-        if info := desktop.app_info(argv):
-            name = info.get_name()
-            if icon := info.get_icon():
-                image.set_from_gicon(icon)
-        box = Gtk.Box(spacing=8)
-        box.append(image)
-        box.append(Gtk.Label(label=name))
-        widget = Gtk.Button(
-            child=box, css_classes=["flat", "running"], tooltip_text=name
-        )
+    def watch_windows(self) -> windows.OpenWindows | None:
+        if not desktop.in_recovery_session() or "WAYLAND_DISPLAY" not in os.environ:
+            return None
+        try:
+            return windows.OpenWindows(self.windows_changed)
+        except OSError:
+            return None  # the dock stays without the open programs
 
-        def clicked(*_args) -> None:
-            # Only KWin raises windows for us, and KWin always gives the panel.
+    def windows_changed(self) -> None:
+        others = {
+            number: window
+            for number, window in self.open_windows.windows.items()
+            if window.app_id != APP_ID
+        }
+        if waited := self.waited:
+            new = set(others) - set(self.running_buttons)
+            self.came_from.update(dict.fromkeys(new, waited.program))
+            # A program already open brings its window forward instead of a new
+            # one.
+            front = self.in_front()
+            if new or front - waited.active:
+                self.end_wait()
+            waited.active &= front
+        for number in set(self.running_buttons) - set(others):
+            self.running.remove(self.running_buttons.pop(number)[0])
+            self.came_from.pop(number, None)
+        for number, window in others.items():
+            if number in self.running_buttons:
+                button, name = self.running_buttons[number]
+                name.set_label(window.title or window.app_id)
+                describe(button, window.title, window.title)
+                continue
+            # Thunar's window says "Thunar" and its entry is thunar.desktop.
+            wanted = f"{window.app_id}.desktop".casefold()
+            info = Gio.AppInfo.get_all()
+            entry = next((i for i in info if i.get_id().casefold() == wanted), None)
+            self.add_running(
+                number,
+                window.title or window.app_id,
+                entry and entry.get_icon(),
+                lambda n=number: self.open_windows.activate(n),
+            )
+
+    def in_front(self) -> set[int]:
+        return {
+            number
+            for number, window in self.open_windows.windows.items()
+            if window.active and window.app_id != APP_ID
+        }
+
+    def end_wait(self) -> None:
+        self.waited = None
+        self.notice.set_revealed(False)
+
+    def add_running(
+        self, number: int, name: str, icon: Gio.Icon | None, run: Callable[[], None]
+    ) -> None:
+        image = program_image(icon)
+        text = Gtk.Label(label=name)
+        button = module(image, text, name, name, run)
+        self.running_buttons[number] = button, text
+        self.running.append(button)
+
+    def program_started(self, pid: int, argv: desktop.Command) -> None:
+        if not self.kwin:
+            return
+        info = tools.app_info(argv)
+
+        def bring() -> None:
             LayerShell.set_keyboard_mode(self.panel, LayerShell.KeyboardMode.ON_DEMAND)
             windows.raise_kwin(pid)
 
-        widget.connect("clicked", clicked)
-        self.running_buttons[pid] = widget
-        self.running.append(widget)
-
-    def program_ended(self, pid: int) -> None:
-        widget = self.running_buttons.pop(pid, None)
-        if widget:
-            self.running.remove(widget)
+        self.add_running(
+            pid,
+            info.get_name() if info else argv[0].rsplit("/", 1)[-1],
+            info and info.get_icon(),
+            bring,
+        )
 
     def go_home(self) -> None:
         self.nav.pop_to_tag("home")
 
-    def update_network_icon(self) -> None:
-        kind = checks.connection_type()
-        self.network_icon.set_from_icon_name(
-            {
-                "802-3-ethernet": "network-wired-symbolic",
-                "802-11-wireless": "network-wireless-symbolic",
-            }.get(
-                kind,
-                "network-offline-symbolic"
-                if not kind
-                else "network-transmit-receive-symbolic",
-            )
-        )
-        self.network_label.set_label(
-            {
-                "802-3-ethernet": _("Internet by cable"),
-                "802-11-wireless": _("Wi-Fi"),
-                "": _("No internet"),
-            }.get(kind, _("Connected"))
-        )
+    def show_connection(self, kind: str | None, error: Exception | None) -> None:
+        icon, text = {
+            "802-3-ethernet": ("network-wired-symbolic", _("Internet by cable")),
+            "802-11-wireless": ("network-wireless-symbolic", _("Wi-Fi")),
+            "": ("network-offline-symbolic", _("No internet")),
+        }.get(kind or "", ("network-transmit-receive-symbolic", _("Connected")))
+        if error is not None:
+            icon, text = "network-error-symbolic", _("Network")
+        self.network_icon.set_from_icon_name(icon)
+        self.network_label.set_label(text)
+        self.network_button.update_property([Gtk.AccessibleProperty.LABEL], [text])
 
     def confirm(self, heading: str, action: str, run: Callable[[], None]) -> None:
         """Ask before leaving: programs opened here close with the session,
@@ -810,69 +868,24 @@ class RecoveryWindow(Adw.ApplicationWindow):
         )
         dialog.add_response("cancel", _("Cancel"))
         dialog.add_response("go", action)
-        dialog.set_response_appearance("go", Adw.ResponseAppearance.SUGGESTED)
         dialog.set_default_response("cancel")
         dialog.set_close_response("cancel")
-        dialog.connect("response", lambda _d, r: r == "go" and run())
-        dialog.present(self)
-
-    # Launchers -------------------------------------------------------------
-
-    def toast(self, text: str) -> None:
-        self.toasts.add_toast(Adw.Toast(title=text, timeout=5))
-
-    def launch(self, commands: tuple[tuple[str, ...], ...], missing: str) -> None:
-        if not desktop.launch(commands, self.program_started, self.program_ended):
-            self.toast(missing)
-
-    def open_network(self) -> None:
-        if not desktop.open_network(
-            self.desktop, self.program_started, self.program_ended
-        ):
-            self.toast(_("No network settings program is installed."))
-
-    def open_files(self) -> None:
-        self.launch(
-            desktop.tools(self.desktop, "files"), _("No file manager is installed.")
-        )
-
-    def toggle_screen_reader(self) -> None:
-        if shutil.which("orca") is None:
-            self.toast(_("The screen reader (Orca) is not installed."))
-            return
-        settings = Gio.Settings.new("org.gnome.desktop.a11y.applications")
-        enabled = not settings.get_boolean("screen-reader-enabled")
-        settings.set_boolean("screen-reader-enabled", enabled)
-        if enabled:
-            desktop.launch((("orca", "--replace"),))
-            return
-        # Nothing watches the key outside GNOME Shell, so Orca is asked to quit.
-        Gio.bus_get_sync(Gio.BusType.SESSION).call(
-            "org.gnome.Orca1.Service",
-            "/org/gnome/Orca1/Service",
-            "org.gnome.Orca1.Service",
-            "Quit",
-            None,
-            None,
-            Gio.DBusCallFlags.NO_AUTO_START,
-            -1,
-            None,
-            self._screen_reader_quit_done,
-        )
-
-    def _screen_reader_quit_done(
-        self, bus: Gio.DBusConnection, result: Gio.AsyncResult
-    ) -> None:
-        try:
-            bus.call_finish(result)
-        except GLib.Error as error:
-            # Orca not running is the state asked for.
-            if not error.matches(Gio.DBusError.quark(), Gio.DBusError.SERVICE_UNKNOWN):
-                self.toast(_("The screen reader did not stop: %s") % error.message)
+        self.ask(dialog, lambda response: response == "go" and run())
 
     def power(self, method: str) -> None:
-        bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
-        bus.call(
+        def called(bus: Gio.DBusConnection, result: Gio.AsyncResult) -> None:
+            try:
+                bus.call_finish(result)
+            except GLib.Error as error:
+                self.say(
+                    _("The computer refused: %s") % tools.printable(error.message),
+                    lasting=True,
+                )
+
+        if self.system_bus is None:
+            self.say(_("The system services do not answer."), lasting=True)
+            return
+        self.system_bus.call(
             "org.freedesktop.login1",
             "/org/freedesktop/login1",
             "org.freedesktop.login1.Manager",
@@ -882,64 +895,379 @@ class RecoveryWindow(Adw.ApplicationWindow):
             Gio.DBusCallFlags.NONE,
             -1,
             None,
-            self._power_done,
+            called,
         )
 
-    def _power_done(self, bus: Gio.DBusConnection, result: Gio.AsyncResult) -> None:
+    # Programs --------------------------------------------------------------
+
+    def open_tool(self, key: str, skip: int = 0) -> None:
+        """Open the first installed command after the skipped ones, and tell
+        why when none works."""
+        if time.monotonic() - self.opening.get(key, -OPENING_SECONDS) < OPENING_SECONDS:
+            return
+        tool = tools.tool(key, self.target.desktop)
+        found = tools.resolve(tool.commands[skip:])
+        if found is None:
+            self.explain_missing(key, tool, lambda: self.open_tool(key))
+            return
+        used = tool.commands.index((*found[0], *found[1])) + 1
+
+        def ended(pid: int, reason: str | None) -> None:
+            self.opening.pop(key, None)
+            if self.kwin and pid in self.running_buttons:
+                self.running.remove(self.running_buttons.pop(pid)[0])
+            if reason:
+                self.explain_failure(key, tool, reason, used)
+            elif self.open_windows is None and not self.notice.get_button_label():
+                self.notice.set_revealed(False)
+            elif waited and waited is self.waited:
+                # It handed the click to its copy already open, which may have
+                # left its window behind this one.
+                for number, program in self.came_from.items():
+                    if program == waited.program:
+                        self.open_windows.activate(number)
+                        self.end_wait()
+
+        # Orca has no window.
+        has_window = self.open_windows and key != "screen-reader"
+        waited = Click(found[1][0], self.in_front()) if has_window else None
         try:
-            bus.call_finish(result)
+            tools.launch(found, self.program_started, ended)
         except GLib.Error as error:
-            self.toast(_("The computer refused: %s") % error.message)
+            self.explain_failure(key, tool, error.message, used)
+            return
+        self.opening[key] = time.monotonic()
+        self.say(_("Opening: %s…") % tool.title)
+        self.waited = waited
+
+        def late() -> bool:
+            if waited and waited is self.waited:
+                self.say(
+                    _("No window appeared yet: %s") % tool.title,
+                    options=lambda: self.explain_failure(
+                        key,
+                        tool,
+                        _("It showed no window after %d seconds.")
+                        % tools.START_SECONDS,
+                        used,
+                    ),
+                )
+            elif not self.waited and not self.notice.get_button_label():
+                self.notice.set_revealed(False)
+            return GLib.SOURCE_REMOVE
+
+        GLib.timeout_add_seconds(tools.START_SECONDS, late)
+
+    def explain_failure(
+        self, key: str, tool: tools.Tool, reason: str, used: int
+    ) -> None:
+        self.waited = None
+        self.notice.set_revealed(False)
+        dialog = Adw.AlertDialog(heading=_("%s did not open") % tool.title, body=reason)
+        dialog.add_response("close", _("Close"))
+        dialog.add_response("again", _("Try again"))
+        if tools.resolve(tool.commands[used:]):
+            dialog.add_response("other", _("Open another program"))
+            dialog.set_default_response("other")
+        dialog.set_close_response("close")
+
+        def answered(response: str) -> None:
+            if response == "again":
+                self.open_tool(key)
+            elif response == "other":
+                self.open_tool(key, used)
+            elif response == "install":
+                self.prepare_install(key, tool)
+
+        def checked(present: bool | None, _error: Exception | None) -> None:
+            # A desktop's own opener is there even when what it opens is not.
+            if present is False:
+                dialog.add_response("install", _("Install…"))
+            self.ask(dialog, answered)
+
+        self.in_background(
+            lambda: not tool.package or tools.installed(tool.package), checked
+        )
+
+    def explain_missing(
+        self, key: str, tool: tools.Tool, again: Callable[[], None]
+    ) -> None:
+        if tool.package:
+            body = _(
+                "The program for this is not installed. It can be installed now, "
+                "from this computer's repositories."
+            )
+        else:
+            body = _(
+                "The program for this is not installed. It comes with the system: "
+                "finish the update, or go back to an earlier day."
+            )
+        dialog = Adw.AlertDialog(heading=_("Not installed: %s") % tool.title, body=body)
+        dialog.add_response("close", _("Close"))
+        dialog.add_response("again", _("Check again"))
+        if tool.package:
+            dialog.add_response("install", _("Install…"))
+            dialog.set_default_response("install")
+        dialog.set_close_response("close")
+
+        def answered(response: str) -> None:
+            if response == "again":
+                again()
+            elif response == "install":
+                self.prepare_install(key, tool)
+
+        self.ask(dialog, answered)
+
+    def prepare_install(self, key: str, tool: tools.Tool, failed: bool = False) -> None:
+        """failed: the last try did not work. The package lists may name a
+        version the repositories dropped, which only an update renews."""
+        self.say(_("Checking what the installation needs…"))
+
+        def answered(response: str) -> None:
+            match response:
+                case "again":
+                    self.prepare_install(key, tool, failed)
+                case "update":
+                    self.finish_update()
+                case "install":
+                    self.run_steps(
+                        _("Installing: %s") % tool.package,
+                        [self.root_step(["install-package", tool.package])],
+                        _("Installed. It is ready to open."),
+                        lambda: self.prepare_install(key, tool, failed=True),
+                        then=(_("Open"), lambda: self.open_tool(key)),
+                    )
+
+        def planned(plan: tools.InstallPlan | None, error: Exception | None) -> None:
+            self.notice.set_revealed(False)
+            if error is not None:
+                dialog = Adw.AlertDialog(
+                    heading=_("It cannot be installed now"), body=str(error)
+                )
+                dialog.add_response("close", _("Close"))
+                dialog.add_response("again", _("Check again"))
+                if isinstance(error, tools.UpdateFirst):
+                    dialog.add_response("update", _("Update the system"))
+                dialog.set_close_response("close")
+                self.ask(dialog, answered)
+                return
+            count = len(plan.packages)
+            dialog = Adw.AlertDialog(
+                heading=_("Install %s?") % tool.package,
+                body=ngettext(
+                    "%(count)d package from %(source)s, %(size)s to download. "
+                    "Nothing is removed.",
+                    "%(count)d packages from %(source)s, %(size)s to download. "
+                    "Nothing is removed.",
+                    count,
+                )
+                % {
+                    "count": count,
+                    "source": ", ".join(plan.repositories),
+                    "size": GLib.format_size(plan.size),
+                },
+                extra_child=label(", ".join(plan.packages[:40])),
+            )
+            dialog.add_response("cancel", _("Cancel"))
+            if failed:
+                dialog.add_response("update", _("Update the system"))
+            dialog.add_response("install", _("Install"))
+            dialog.set_default_response("cancel")
+            dialog.set_close_response("cancel")
+            self.ask(dialog, answered)
+
+        self.in_background(lambda: tools.install_plan(tool.package), planned)
+
+    def toggle_screen_reader(self) -> None:
+        source = Gio.SettingsSchemaSource.get_default()
+        schema = "org.gnome.desktop.a11y.applications"
+        # Gio.Settings ends the program over a schema that is not installed.
+        settings = (
+            Gio.Settings.new(schema) if source and source.lookup(schema, True) else None
+        )
+
+        def start() -> None:
+            self.open_tool("screen-reader")
+            if settings and shutil.which("orca"):
+                settings.set_boolean("screen-reader-enabled", True)
+
+        if not (settings and settings.get_boolean("screen-reader-enabled")):
+            start()
+            return
+        settings.set_boolean("screen-reader-enabled", False)
+
+        def stopped(bus: Gio.DBusConnection, result: Gio.AsyncResult) -> None:
+            try:
+                bus.call_finish(result)
+            except GLib.Error as error:
+                # The key was on without Orca running: the person hears nothing,
+                # so the click asks for it to speak.
+                if error.matches(
+                    Gio.DBusError.quark(), Gio.DBusError.SERVICE_UNKNOWN
+                ) or error.matches(
+                    Gio.DBusError.quark(), Gio.DBusError.NAME_HAS_NO_OWNER
+                ):
+                    start()
+                    return
+                self.say(
+                    _("The screen reader did not stop: %s") % error.message,
+                    lasting=True,
+                )
+
+        # Nothing watches the key outside GNOME Shell, so Orca is asked to quit.
+        self.get_application().get_dbus_connection().call(
+            "org.gnome.Orca1.Service",
+            "/org/gnome/Orca1/Service",
+            "org.gnome.Orca1.Service",
+            "Quit",
+            None,
+            None,
+            Gio.DBusCallFlags.NO_AUTO_START,
+            -1,
+            None,
+            stopped,
+        )
 
     # Progress and result ---------------------------------------------------
 
     def run_steps(
-        self, title: str, steps: list[Step], success: str, restart: bool = False
+        self,
+        title: str,
+        steps: list[Step],
+        success: str,
+        again: Callable[[], None],
+        then: tuple[str, Callable[[], None]] | None = None,
     ) -> None:
         """Run the steps one after the other on a page that cannot be left,
-        with the dock and the window's closing held, then show the result. A
-        step reports True, False when it failed, or None when the person
-        cancelled the password dialog."""
-        spinner = Adw.Spinner(
-            width_request=40, height_request=40, halign=Gtk.Align.START
+        with the dock and the window's closing held, then show the result, with
+        again as the way to try once more. A step reports True, False when it
+        failed, or None when the person cancelled the password dialog."""
+        if self.busy:
+            return
+        self.set_busy(True)
+        bar = Gtk.ProgressBar()
+        current = label(_("Starting…"), ellipsize=Pango.EllipsizeMode.END, wrap=False)
+        log = Gtk.TextBuffer()
+        progress = page(
+            title,
+            bar,
+            current,
+            label(_("Do not turn off the computer."), "choice-title"),
+            details(log),
         )
-        current = label(_("Starting…"), "tile-text")
-        log = Gtk.TextView(
-            editable=False,
-            monospace=True,
-            css_classes=["log"],
-            wrap_mode=Gtk.WrapMode.WORD_CHAR,
-        )
-        details = Gtk.Expander(
-            label=_("Show details"),
-            child=Gtk.ScrolledWindow(child=log, min_content_height=240),
-        )
-        warning = label(_("Do not turn off the computer."), "tile-title")
-        progress = page(title, spinner, current, warning, details)
         progress.set_can_pop(False)
         self.nav.push(progress)
-        self.set_busy(True)
+        packages = actions.PackageProgress()
+        pulse = GLib.timeout_add(500, lambda: bar.pulse() or GLib.SOURCE_CONTINUE)
 
         def add(line: str) -> None:
-            buffer = log.get_buffer()
-            buffer.insert(buffer.get_end_iter(), line + "\n")
-            current.set_label(line[:120])
+            nonlocal pulse
+            line = tools.printable(line)
+            log.insert(log.get_end_iter(), line + "\n")
+            current.set_label(line)
+            fraction = packages.feed(line)
+            if fraction is not None:
+                if pulse:
+                    GLib.source_remove(pulse)
+                    pulse = 0
+                bar.set_fraction(fraction)
 
         def run(index: int, ok: bool | None) -> None:
+            if ok and index < len(steps):
+                steps[index](lambda result: run(index + 1, result), add)
+                return
+            if pulse:
+                GLib.source_remove(pulse)
+            self.set_busy(False)
             if ok is None:
-                self.set_busy(False)
                 progress.set_can_pop(True)
                 self.nav.pop()
+                self.say(_("Cancelled. Nothing was changed."), lasting=True)
                 return
-            if not ok or index == len(steps):
-                self.set_busy(False)
-                self.show_result(
-                    ok, success, log.get_buffer().get_property("text"), restart
-                )
-                return
-            steps[index](lambda result: run(index + 1, result), add)
+            if ok:
+                self.show_result(success, then)
+            else:
+                self.show_failure(log, again)
 
         run(0, True)
+
+    def set_busy(self, busy: bool) -> None:
+        self.busy = busy
+        for widget in (self.dock_box, self.recheck, self.target_button):
+            widget.set_sensitive(not busy)
+
+    def show_result(
+        self, text: str, then: tuple[str, Callable[[], None]] | None = None
+    ) -> None:
+        action, run = then or (_("Back to start"), self.go_home)
+        self.end_with(
+            page(
+                _("Done"),
+                result_mark(True),
+                choice(text, "", action, run, primary=True),
+            )
+        )
+
+    def show_failure(self, log: Gtk.TextBuffer, again: Callable[[], None]) -> None:
+        self.end_with(
+            page(
+                _("It did not work"),
+                result_mark(False),
+                choice(
+                    _("What the system answered"),
+                    tools.error_line(log.props.text),
+                    _("Try again"),
+                    again,
+                    primary=True,
+                ),
+                choice(
+                    _("Show this screen to someone who can help"),
+                    _("The details below say what was tried."),
+                    _("Ask for help"),
+                    lambda: self.nav.push(self.help_page()),
+                ),
+                details(log, expanded=True),
+            )
+        )
+
+    def end_with(self, result: Adw.NavigationPage) -> None:
+        self.home = self.home_page()
+        self.nav.replace([self.home, result])
+        self.page_shown()
+        self.run_checks()
+
+    def root_step(self, args: list[str]) -> Step:
+        def step(
+            done: Callable[[bool | None], None], line: Callable[[str], None]
+        ) -> None:
+            def finished(status: int) -> None:
+                if status == actions.PKEXEC_DISMISSED:
+                    done(None)
+                    return
+                if status == actions.PKEXEC_NOT_AUTHORIZED:
+                    line(
+                        _(
+                            "This needs the password of an administrator of this computer."
+                        )
+                    )
+                done(status == 0)
+
+            actions.run_root(args, line, finished)
+
+        return step
+
+    def restart_after(self) -> tuple[str, Callable[[], None]]:
+        def restart() -> None:
+            if self.running_buttons:
+                self.confirm(
+                    _("Restart now?"), _("Restart"), lambda: self.power("Reboot")
+                )
+            else:
+                self.power("Reboot")
+
+        return _("Restart now"), restart
+
+    # Panel -----------------------------------------------------------------
 
     def panel_window(self, app: Adw.Application) -> Gtk.Window:
         """The dock as a panel along the bottom edge that windows leave free.
@@ -957,32 +1285,39 @@ class RecoveryWindow(Adw.ApplicationWindow):
             LayerShell.set_anchor(panel, edge, True)
         LayerShell.auto_exclusive_zone_enable(panel)
         LayerShell.set_keyboard_mode(panel, LayerShell.KeyboardMode.ON_DEMAND)
-        keys = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
-        keys.add_shortcut(
-            Gtk.Shortcut(
-                trigger=Gtk.ShortcutTrigger.parse_string("F6"),
-                action=Gtk.CallbackAction.new(self.focus_panel),
+        for window, keys, run in (
+            (self, "F6", self.focus_panel),
+            (panel, "F6|Escape", self.leave_panel),
+        ):
+            controller = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
+            controller.add_shortcut(
+                Gtk.Shortcut(
+                    trigger=Gtk.ShortcutTrigger.parse_string(keys),
+                    action=Gtk.CallbackAction.new(run),
+                )
             )
-        )
-        self.add_controller(keys)
-        panel_keys = Gtk.ShortcutController(scope=Gtk.ShortcutScope.GLOBAL)
-        panel_keys.add_shortcut(
-            Gtk.Shortcut(
-                trigger=Gtk.ShortcutTrigger.parse_string("F6|Escape"),
-                action=Gtk.CallbackAction.new(self.leave_panel),
-            )
-        )
-        panel.add_controller(panel_keys)
+            window.add_controller(controller)
         panel.present()
         return panel
+
+    def leave(self) -> None:
+        self.leaving = True
+        self.close()
 
     def on_close_request(self, *_args) -> bool:
         # Leaving now would end the session in the middle of a change.
         if self.busy:
             return True
+        # Closing the window, a key press away, also ends the session.
+        if desktop.in_recovery_session() and not self.leaving:
+            self.confirm(
+                _("Go back to the login screen?"), _("Back to login"), self.leave
+            )
+            return True
         # The application, and with it the session, ends with its last window.
         if self.panel is not None:
             self.panel.destroy()
+        self.workers.shutdown(wait=False, cancel_futures=True)
         return False
 
     def focus_panel(self, *_args) -> bool:
@@ -1002,97 +1337,24 @@ class RecoveryWindow(Adw.ApplicationWindow):
             context = self.panel.get_display().get_app_launch_context()
             self.set_startup_id(context.get_startup_notify_id(None, []))
             LayerShell.set_keyboard_mode(self.panel, LayerShell.KeyboardMode.ON_DEMAND)
-            self.present()
+        self.present()
+        if self.open_windows is not None:
+            for number, window in self.open_windows.windows.items():
+                if window.app_id == APP_ID:
+                    self.open_windows.activate(number)
         return True
-
-    def set_busy(self, busy: bool) -> None:
-        self.busy = busy
-        self.dock_box.set_sensitive(not busy)
-
-    def show_result(
-        self, ok: bool, success: str, details: str, restart: bool = False
-    ) -> None:
-        if ok and restart:
-            result = page(
-                _("Done"),
-                chip("emblem-ok-symbolic", "green"),
-                choice(
-                    _("Done"),
-                    success,
-                    _("Restart now"),
-                    lambda: self.power("Reboot"),
-                    primary=True,
-                ),
-            )
-        elif ok:
-            result = page(
-                _("Done"),
-                chip("emblem-ok-symbolic", "green"),
-                choice(
-                    _("Done"), success, _("Back to start"), self.refresh, primary=True
-                ),
-            )
-        else:
-            log = label(details[-1500:], "log")
-            log.set_selectable(True)
-            result = page(
-                _("It did not work"),
-                chip("dialog-warning-symbolic", "red"),
-                choice(
-                    _("It did not work"),
-                    _("Show this screen to someone who can help, or try again."),
-                    _("Ask for help"),
-                    lambda: self.nav.push(self.help_page()),
-                    primary=True,
-                ),
-                Gtk.Expander(label=_("Show details"), child=log),
-            )
-        self.home = self.home_page()
-        self.nav.replace([self.home, result])
-        self.run_checks()
-
-    def root_step(self, args: list[str]) -> Step:
-        def step(done: Callable[[bool], None], line: Callable[[str], None]) -> None:
-            def finished(status: int) -> None:
-                if status == actions.PKEXEC_DISMISSED:
-                    done(None)
-                    return
-                if status == actions.PKEXEC_NOT_AUTHORIZED:
-                    line(
-                        _(
-                            "This needs the password of an administrator of this computer."
-                        )
-                    )
-                done(status == 0)
-
-            actions.run_root(args, line, finished)
-
-        return step
 
     # Pages -----------------------------------------------------------------
 
     def update_page(self) -> Adw.NavigationPage:
-        waiting = self.has("network")
-        children = [
+        return page(
+            _("The update stopped halfway"),
             label(
                 _(
                     "When an update stops in the middle, some programs are left half "
                     "replaced and the computer may not start the desktop."
-                ),
-                "tile-text",
-            ),
-        ]
-        if waiting:
-            children.append(
-                choice(
-                    _("Connect to the internet first"),
-                    _("Wi-Fi, a network cable or a phone over USB."),
-                    _("Connect"),
-                    self.open_network,
-                    primary=True,
                 )
-            )
-        children.append(
+            ),
             choice(
                 _("Finish the update"),
                 _(
@@ -1100,25 +1362,85 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     "internet."
                 ),
                 _("Finish update"),
-                lambda: self.run_steps(
+                self.finish_update,
+                primary=True,
+            ),
+        )
+
+    def finish_update(self) -> None:
+        """Check again what the update needs: the home page's answer is as old
+        as the page."""
+        if self.busy or self.dialog:
+            return
+        self.say(_("Checking space and connection…"))
+
+        def needs() -> tuple[str, str, str] | None:
+            if checks.live():
+                return (
+                    _("This is the live system"),
+                    _(
+                        "It runs from the installation media and is not updated. "
+                        "Start the installed system to finish its update."
+                    ),
+                    "",
+                )
+            if checks.package_manager_running():
+                return (
+                    _("Another program is changing the system"),
+                    _("Wait for it to finish, then try again."),
+                    "",
+                )
+            if checks.disk() is not None:
+                return (
+                    _("Free up space first"),
+                    _("Without free space, the update cannot finish."),
+                    "space",
+                )
+            if checks.network() is not None:
+                return (
+                    _("Connect to the internet first"),
+                    _("Wi-Fi, a network cable or a phone over USB."),
+                    "network",
+                )
+            return None
+
+        def checked(missing: tuple | None, error: Exception | None) -> None:
+            self.notice.set_revealed(False)
+            if error is not None:
+                missing = (
+                    _("The computer could not be checked"),
+                    tools.printable(str(error)),
+                    "",
+                )
+            if missing is None:
+                self.run_steps(
                     _("Finishing the update"),
                     [self.root_step(["finish-update"])],
                     _("The update is finished. Restart the computer to use it."),
-                    restart=True,
-                ),
-                primary=not waiting,
-            )
-        )
-        return page(_("The update stopped halfway"), *children)
+                    self.finish_update,
+                    then=self.restart_after(),
+                )
+                return
+            heading, body, key = missing
+            dialog = Adw.AlertDialog(heading=heading, body=body)
+            dialog.add_response("close", _("Close"))
+            dialog.set_close_response("close")
+            if key:
+                dialog.add_response(
+                    "fix", _("Free space") if key == "space" else _("Connect")
+                )
+                dialog.set_default_response("fix")
+            self.ask(dialog, lambda response: response == "fix" and self.open_tool(key))
+
+        self.in_background(needs, checked)
 
     def video_page(self) -> Adw.NavigationPage:
         children = [
             label(
                 _(
-                    "The program that makes the video card show the image did not "
-                    "start. Choose one way, in this order."
-                ),
-                "tile-text",
+                    "When the screen goes black, the program that makes the video card "
+                    "show the image may have failed. Try these in order."
+                )
             ),
             choice(
                 _("Install the video card program again"),
@@ -1127,17 +1449,16 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     "Needs internet."
                 ),
                 _("Open"),
-                lambda: self.launch(
-                    (("big-driver-manager", "--page", "video"),),
-                    _("The Driver Manager is not installed."),
-                ),
+                lambda: self.open_tool("video-driver"),
                 primary=True,
             ),
         ]
-        if actions.safe_graphics_available():
+        live, grub = checks.live(), shutil.which("grub-reboot") is not None
+        safe = _("Start once without the video card")
+        if grub and not live:
             children.append(
                 choice(
-                    _("Start once without the video card"),
+                    safe,
                     _(
                         "The image is slower, for this one start only. Restarts the computer."
                     ),
@@ -1146,32 +1467,56 @@ class RecoveryWindow(Adw.ApplicationWindow):
                         _("Preparing the next start"),
                         [self.root_step(["next-boot-safe-graphics"])],
                         _("The next start uses the screen without the video card."),
-                        restart=True,
+                        lambda: self.nav.push(self.video_page()),
+                        then=self.restart_after(),
                     ),
                 )
             )
-        if any(not running for _name, running in actions.kernels()):
+        else:
+            children.append(choice(safe, self.no_next_boot(live, grub)))
+        earlier = _("Start with an earlier version of the system")
+        others = [name for name, running in actions.kernels() if not running]
+        if others and grub and not live:
             children.append(
                 choice(
-                    _("Start with an earlier version of the system"),
+                    earlier,
                     _("Uses the system core from before the update, for one start."),
                     _("Choose"),
                     lambda: self.nav.push(self.kernel_page()),
                 )
             )
+        else:
+            children.append(
+                choice(
+                    earlier,
+                    self.no_next_boot(live, grub)
+                    or _(
+                        "Only one system core is installed. Going back to an earlier day "
+                        "also brings the earlier core."
+                    ),
+                    _("Go back to an earlier day"),
+                    lambda: self.nav.push(self.restore_page()),
+                )
+            )
         return page(_("Video card"), *children)
+
+    @staticmethod
+    def no_next_boot(live: bool, grub: bool) -> str:
+        """Why the next start cannot be chosen from here; "" when it can."""
+        if live:
+            return _(
+                "This is the live system: choose it in the menu of its next start."
+            )
+        if not grub:
+            return _("This computer does not start through GRUB.")
+        return ""
 
     def kernel_page(self) -> Adw.NavigationPage:
         children = []
         for name, running in actions.kernels():
             if running:
                 children.append(
-                    choice(
-                        _("System core %s") % name,
-                        _("The version in use now."),
-                        None,
-                        None,
-                    )
+                    choice(_("System core %s") % name, _("The version in use now."))
                 )
                 continue
             children.append(
@@ -1183,68 +1528,180 @@ class RecoveryWindow(Adw.ApplicationWindow):
                         _("Preparing the next start"),
                         [self.root_step(["next-boot-kernel", k])],
                         _("The next start uses this version."),
-                        restart=True,
+                        lambda: self.nav.push(self.kernel_page()),
+                        then=self.restart_after(),
                     ),
                 )
             )
         return page(_("Earlier versions of the system"), *children)
 
-    def display_page(self) -> Adw.NavigationPage:
-        def reset() -> None:
-            try:
-                actions.reset_display(self.desktop)
-            except (OSError, GLib.Error) as error:
-                self.show_result(False, "", str(error))
-                return
+    def change_settings(
+        self, change: Callable[[], backups.Backup | bool | None], success: str
+    ) -> None:
+        try:
+            backup = change()
+        except (OSError, subprocess.SubprocessError) as error:
+            log = Gtk.TextBuffer()
+            log.set_text(str(error))
+            self.show_failure(log, lambda: self.change_settings(change, success))
+            return
+        if backup is None:
             self.show_result(
-                True,
-                _("The screen returns to the recommended size at the next login."),
-                "",
+                _("There was nothing to change: the settings are the original ones.")
             )
+            return
+        self.show_result(success)
 
-        title = _("The image is too big, too small or turned")
+    def undo_choice(self, kind: str) -> list[Gtk.Widget]:
+        """The way back from the last change of this kind, when there is one."""
+        target = self.target.desktop
+        backup = backups.last(kind, target.name)
+        if backup is None:
+            return []
+
+        def undo() -> backups.Backup:
+            backups.restore(backup)
+            return backup
+
+        when = GLib.DateTime.new_from_unix_local(int(backup.when)).format("%x %H:%M")
+        return [
+            choice(
+                _("Undo the last change"),
+                _("Puts back the settings saved on %s.") % when,
+                _("Undo"),
+                lambda: self.change_settings(
+                    undo,
+                    _("The saved settings are back at the next login."),
+                ),
+            )
+        ]
+
+    def display_page(self) -> Adw.NavigationPage:
+        target = self.target.desktop
+        # GNOME keeps the zoom in dconf, which only the reset reads, and which
+        # the undo does not bring back.
+        gnome = target is desktop.GNOME
+        saved = gnome or actions.display_settings(target)
+        if saved:
+            effect = (
+                _(
+                    "Removes the saved resolution, scale, rotation and zoom of %s. "
+                    "The rest of the desktop stays."
+                )
+                % target.title
+            )
+            if not gnome:
+                effect += " " + _("A copy is kept, and this page can undo it.")
+        else:
+            effect = (
+                _(
+                    "%s has no saved screen settings: it already uses the recommended size."
+                )
+                % target.title
+            )
         return page(
-            title,
+            _("The image is too big, too small or turned"),
             choice(
                 _("Return the screen to the recommended size"),
-                _(
-                    "Removes the saved resolution, scale, rotation and zoom of your "
-                    "desktop."
+                effect,
+                _("Return to recommended") if saved else None,
+                lambda: self.change_settings(
+                    lambda: actions.reset_display(target),
+                    _("The screen returns to the recommended size at the next login."),
                 ),
-                _("Return to recommended"),
-                reset,
-                primary=True,
+                primary=bool(saved),
             ),
+            *self.undo_choice("display"),
         )
 
     def desktop_page(self) -> Adw.NavigationPage:
+        target = self.target.desktop
         children = []
-        has_layouts = desktop.installed(self.desktop.layouts) is not None
-        if has_layouts:
+        if tools.resolve(target.layouts):
             children.append(
                 choice(
                     _("Choose a desktop layout"),
                     _("One click puts the panel, the menu and the icons in place."),
                     _("Choose"),
-                    lambda: self.launch(
-                        self.desktop.layouts,
-                        _("The desktop layouts are not installed."),
-                    ),
+                    lambda: self.open_tool("layouts"),
                     primary=True,
                 )
             )
+        elif target in actions.DESKTOP_PARTS:
+            children.append(self.desktop_parts())
         children.append(
             choice(
                 _("Restore a program's settings"),
                 _("Returns the settings of the programs you choose to the original."),
                 _("Open"),
-                lambda: self.launch(
-                    (("biglinux-config",),), _("BigLinux Config is not installed.")
-                ),
-                primary=not has_layouts,
+                lambda: self.open_tool("program-settings"),
+                primary=not children,
             )
         )
+        children += self.undo_choice("desktop")
         return page(_("The desktop freezes or looks messy"), *children)
+
+    def desktop_parts(self) -> Gtk.Box:
+        """Which parts of Big WindowMaker's desktop start over."""
+        target = self.target.desktop
+        names = {
+            "dock": _("Dock, Clip, drawers and workspaces"),
+            "menu": _("Desktop menu"),
+            "preferences": _("Preferences and keyboard shortcuts"),
+            "windows": _("Window rules and their icons"),
+        }
+        box = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=6,
+            css_classes=["choice", "raised", "first"],
+        )
+        box.append(label(_("Return the desktop to the original"), "choice-title"))
+        if not desktop.in_recovery_session():
+            box.append(
+                label(
+                    _(
+                        "Log out and open System Recovery from the login screen: a "
+                        "desktop in use writes its settings again when it closes."
+                    )
+                )
+            )
+            return box
+        box.append(
+            label(
+                _("Only what you choose changes, at the next login.")
+                + " "
+                + _("A copy is kept, and this page can undo it.")
+            )
+        )
+        chosen = {
+            part: Gtk.CheckButton(label=names[part])
+            for part in actions.DESKTOP_PARTS[target]
+        }
+        restore = named_button(
+            _("Restore"),
+            f"{_('Restore')}: {_('Return the desktop to the original')}",
+            "primary",
+        )
+        restore.set_halign(Gtk.Align.END)
+        restore.set_sensitive(False)
+
+        def picked() -> list[str]:
+            return [part for part, check in chosen.items() if check.get_active()]
+
+        for check in chosen.values():
+            check.connect(
+                "toggled", lambda *_args: restore.set_sensitive(bool(picked()))
+            )
+            box.append(check)
+        restore.connect(
+            "clicked",
+            lambda *_args: self.change_settings(
+                lambda: actions.reset_desktop(target, picked()),
+                _("The chosen parts are the original ones at the next login."),
+            ),
+        )
+        box.append(restore)
+        return box
 
     def screen_page(self) -> Adw.NavigationPage:
         return page(
@@ -1262,16 +1719,47 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 _("Too big, too small, rotated or zoomed in"),
                 _("Puts resolution, scale, zoom and rotation back to the defaults."),
                 _("See options"),
-                lambda: self.nav.push(self.display_page()),
+                lambda: self.with_target(lambda: self.nav.push(self.display_page())),
             ),
         )
+
+    def restore_page(self) -> Adw.NavigationPage:
+        return page(
+            _("Go back to an earlier day"),
+            label(
+                _(
+                    "A restore point brings the system back to how it was on that day. "
+                    "Programs and updates installed after it are undone."
+                )
+            ),
+            choice(
+                _("Choose a restore point"),
+                _("Opens the restore points of this computer."),
+                _("Open"),
+                lambda: self.open_tool("snapshots"),
+                primary=True,
+            ),
+            label(
+                _(
+                    "Restore points also appear in the menu shown when the "
+                    "computer starts."
+                )
+            ),
+        )
+
+    # Help ------------------------------------------------------------------
 
     def help_page(self) -> Adw.NavigationPage:
         """The forum and the Telegram group as codes for a phone, which works
         when this computer's browser and password wallet do not, and the
         computer's report as a link to send them."""
-        cards = Gtk.Box(spacing=16, homogeneous=True)
-        help_cards = []
+        cards = Gtk.FlowBox(
+            selection_mode=Gtk.SelectionMode.NONE,
+            homogeneous=True,
+            max_children_per_line=2,
+            column_spacing=8,
+            row_spacing=8,
+        )
         for title, url, note in (
             (
                 _("BigLinux forum"),
@@ -1284,12 +1772,17 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 _("Talk with the community in real time. Good for quick questions."),
             ),
         ):
-            help_cards.append(self.help_card(title, url, note))
-            cards.append(help_cards[-1])
+            cards.append(
+                Gtk.FlowBoxChild(
+                    child=self.help_card(title, url, note), focusable=False
+                )
+            )
         tell = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL, spacing=6, css_classes=["help-box"]
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=4,
+            css_classes=["choice", "raised"],
         )
-        tell.append(label(_("What to tell"), "help-box-title"))
+        tell.append(label(_("What to tell"), "choice-title"))
         for line in (
             _(
                 "1. What you did before the problem (for example: updated and turned off)."
@@ -1297,77 +1790,136 @@ class RecoveryWindow(Adw.ApplicationWindow):
             _("2. What appears on the screen after you log in."),
             _("3. The link to the computer's report."),
         ):
-            tell.append(label(line, "help-box-text"))
-        report = Gtk.Box(spacing=16, css_classes=["help-box"])
-        texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, hexpand=True)
-        texts.append(label(_("Computer report"), "help-box-title"))
-        texts.append(
+            tell.append(label(line))
+        return page(
+            _("Ask for help"),
             label(
-                _("Without serial numbers, MAC or IP addresses."),
-                "help-box-text",
-                chars=40,
-            )
+                _(
+                    "Use your phone: it does not depend on this computer and works even if this one has no internet."
+                )
+            ),
+            cards,
+            tell,
+            self.report_panel(),
         )
-        link = label("", "help-url", wrap=False)
+
+    def help_card(self, title: str, url: str, note: str) -> Gtk.Box:
+        card = Gtk.Box(spacing=12, css_classes=["choice", "raised"])
+        qr = qr_code(url)
+        if qr:
+            card.append(qr)
+        texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, hexpand=True)
+        texts.append(label(title, "choice-title"))
+        texts.append(label(_("Point the phone's camera, or type:")))
+        texts.append(label(url.removeprefix("https://"), "help-url", wrap=False))
+        texts.append(label(note))
+        browser = named_button(
+            _("Open in this computer's browser"),
+            f"{_("Open in this computer's browser")}: {title}",
+        )
+        browser.set_halign(Gtk.Align.START)
+        browser.connect(
+            "clicked", lambda *_args: self.open_with(Gtk.UriLauncher.new(url))
+        )
+        texts.append(browser)
+        card.append(texts)
+        return card
+
+    def open_with(self, launcher: Gtk.UriLauncher | Gtk.FileLauncher) -> None:
+        def opened(source, result: Gio.AsyncResult) -> None:
+            try:
+                source.launch_finish(result)
+            except GLib.Error as error:
+                if not error.matches(
+                    Gtk.DialogError.quark(), Gtk.DialogError.DISMISSED
+                ):
+                    self.say(
+                        _("The browser did not open: %s")
+                        % tools.printable(error.message),
+                        lasting=True,
+                    )
+
+        launcher.launch(self, None, opened)
+
+    def report_panel(self) -> Gtk.Box:
+        box = Gtk.Box(spacing=16, css_classes=["choice", "raised"])
+        texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, hexpand=True)
+        texts.append(label(_("Computer report"), "choice-title"))
+        texts.append(label(_("Without serial numbers, MAC or IP addresses.")))
+        status = label("", visible=False)
+        link = label("", "help-url", wrap=False, visible=False)
         link.set_selectable(True)
-        link.set_visible(False)
+        texts.append(status)
         texts.append(link)
         buttons = Gtk.Box(spacing=8)
         create = named_button(
             _("Create the report link"), _("Create the report link"), "primary"
         )
-        save = named_button(
-            _("Save to a file"), _("Save the report to a file"), "ghost"
-        )
-        waiting = Adw.Spinner(width_request=20, height_request=20, visible=False)
-        buttons.append(create)
-        buttons.append(save)
-        buttons.append(waiting)
+        show = named_button(_("Only show it"), _("Only show it"))
+        save = named_button(_("Save to a file"), _("Save the report to a file"))
+        cancel = named_button(_("Cancel"), _("Cancel"))
+        cancel.set_visible(False)
+        for button in (create, show, save, cancel):
+            buttons.append(button)
         texts.append(buttons)
-        report.append(texts)
-        code_box = Gtk.Box(valign=Gtk.Align.CENTER)
-        report.append(code_box)
+        box.append(texts)
+        code = Gtk.Box(valign=Gtk.Align.CENTER)
+        box.append(code)
+        running: list[Gio.Subprocess] = []
+        program = tools.tool("information", self.target.desktop)
 
-        def uploaded(process: Gio.Subprocess, result: Gio.AsyncResult) -> None:
-            ok, out, err = process.communicate_utf8_finish(result)
-            create.set_sensitive(True)
-            waiting.set_visible(False)
-            if not (ok and process.get_successful() and out.strip()):
-                self.toast(err.strip() or _("The report could not be sent."))
+        def tell(text: str) -> None:
+            status.set_label(text)
+            status.set_visible(bool(text))
+            if text:
+                self.announce(text, Gtk.AccessibleAnnouncementPriority.MEDIUM)
+
+        def make(args: list[str], waiting: str, done: Callable[[str], None]) -> None:
+            """Run the report program; every way out brings the buttons back."""
+
+            def finished(output: str, problem: str) -> None:
+                running.clear()
+                for button in (create, show, save):
+                    button.set_sensitive(True)
+                cancel.set_visible(False)
+                tell(problem)
+                if not problem:
+                    done(output)
+
+            link.set_visible(False)
+            set_only_child(code, None)
+            if tools.resolve(program.commands) is None:
+                tell("")
+                self.explain_missing(
+                    "information", program, lambda: make(args, waiting, done)
+                )
                 return
-            url = out.strip()
+            for button in (create, show, save):
+                button.set_sensitive(False)
+            cancel.set_visible(True)
+            tell(waiting)
+            running.extend(self.run_report(args, finished))
+
+        def sent(output: str) -> None:
+            url = output.strip()
             link.set_label(url.removeprefix("https://"))
             link.set_visible(True)
-            child = code_box.get_first_child()
-            if child:
-                code_box.remove(child)
-            qr = qr_code(url)
-            if qr:
-                qr.add_css_class("help-qr")
-                code_box.append(qr)
+            set_only_child(code, qr_code(url))
+            tell(_("The report was sent. This is its address:"))
 
-        def upload() -> None:
-            create.set_sensitive(False)
-            waiting.set_visible(True)
-            self.run_report(["--upload-report"], uploaded)
-
-        def show() -> None:
+        def show_it() -> None:
             folder = Path(GLib.get_user_cache_dir()) / "big-recovery"
-            folder.mkdir(exist_ok=True)
-            path = folder / "big-hardware-info.html"
+            folder.mkdir(parents=True, exist_ok=True)
+            path = str(folder / "big-hardware-info.html")
+            make(
+                ["--save-report", path],
+                _("Preparing the report…"),
+                lambda _output: self.open_with(
+                    Gtk.FileLauncher.new(Gio.File.new_for_path(path))
+                ),
+            )
 
-            def saved(process: Gio.Subprocess, result: Gio.AsyncResult) -> None:
-                ok, _out, err = process.communicate_utf8_finish(result)
-                if not (ok and process.get_successful()):
-                    self.toast(err.strip() or _("The report could not be made."))
-                    return
-                Gtk.FileLauncher.new(Gio.File.new_for_path(str(path))).launch(
-                    self, None, None
-                )
-
-            self.run_report(["--save-report", str(path)], saved)
-
-        def create_link() -> None:
+        def ask_to_send() -> None:
             # The report goes to a service on the internet: only once the
             # person knows where and for how long.
             dialog = Adw.AlertDialog(
@@ -1379,128 +1931,81 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 ),
             )
             dialog.add_response("cancel", _("Cancel"))
-            dialog.add_response("show", _("Only show it"))
             dialog.add_response("send", _("Send"))
-            dialog.set_response_appearance("send", Adw.ResponseAppearance.SUGGESTED)
+            dialog.set_default_response("cancel")
             dialog.set_close_response("cancel")
-
-            def answered(_dialog: Adw.AlertDialog, response: str) -> None:
-                if response == "send":
-                    upload()
-                elif response == "show":
-                    show()
-
-            dialog.connect("response", answered)
-            dialog.present(self)
+            self.ask(
+                dialog,
+                lambda response: (
+                    response == "send"
+                    and make(["--upload-report"], _("Sending the report…"), sent)
+                ),
+            )
 
         def save_file() -> None:
             def chosen(dialog: Gtk.FileDialog, result: Gio.AsyncResult) -> None:
                 try:
                     path = dialog.save_finish(result).get_path()
-                except GLib.Error:
-                    return  # the person cancelled the dialog
-                self.run_report(
+                except GLib.Error as error:
+                    if not error.matches(
+                        Gtk.DialogError.quark(), Gtk.DialogError.DISMISSED
+                    ):
+                        tell(tools.printable(error.message))
+                    return
+                make(
                     ["--save-report", path],
-                    lambda p, r: self.toast(
-                        _("Report saved.")
-                        if p.communicate_utf8_finish(r)[0] and p.get_successful()
-                        else _("The report could not be saved.")
-                    ),
+                    _("Preparing the report…"),
+                    lambda _output: tell(_("Report saved: %s") % path),
                 )
 
             Gtk.FileDialog(initial_name="big-hardware-info.html").save(
                 self, None, chosen
             )
 
-        create.connect("clicked", lambda *_: create_link())
-        save.connect("clicked", lambda *_: save_file())
-        bottom = Gtk.Box(spacing=16, homogeneous=True)
-        bottom.append(tell)
-        bottom.append(report)
-        medium = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 1000sp"))
-        narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 720sp"))
-        for box in (cards, bottom):
-            medium.add_setter(box, "orientation", Gtk.Orientation.VERTICAL)
-            narrow.add_setter(box, "orientation", Gtk.Orientation.VERTICAL)
-        for box in (*help_cards, report):
-            narrow.add_setter(box, "orientation", Gtk.Orientation.VERTICAL)
-        return page(
-            _("Ask for help"),
-            label(
-                _(
-                    "Use your phone: it does not depend on this computer and works even if this one has no internet."
-                ),
-                "tile-text",
-            ),
-            cards,
-            bottom,
-            breakpoints=(medium, narrow),
-        )
+        create.connect("clicked", lambda *_args: ask_to_send())
+        show.connect("clicked", lambda *_args: show_it())
+        save.connect("clicked", lambda *_args: save_file())
+        cancel.connect("clicked", lambda *_args: [stop_report(p) for p in running])
+        return box
 
-    def help_card(self, title: str, url: str, note: str) -> Gtk.Box:
-        card = Gtk.Box(spacing=20, css_classes=["help-box", "help-card"], hexpand=True)
-        qr = qr_code(url)
-        if qr:
-            qr.add_css_class("help-qr")
-            card.append(qr)
-        texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, hexpand=True)
-        texts.append(label(title, "help-box-title"))
-        texts.append(label(_("Point the phone's camera, or type:"), "help-box-text"))
-        texts.append(label(url.removeprefix("https://"), "help-url", wrap=False))
-        texts.append(label(note, "help-box-text", chars=30))
-        browser = named_button(
-            _("Open in this computer's browser"),
-            f"{_("Open in this computer's browser")}: {title}",
-            "ghost",
-        )
-        browser.set_halign(Gtk.Align.START)
-        browser.set_margin_top(6)
-        browser.connect(
-            "clicked", lambda *_: Gtk.UriLauncher.new(url).launch(self, None, None)
-        )
-        texts.append(browser)
-        card.append(texts)
-        return card
-
-    def run_report(self, args: list[str], done) -> None:
-        if not shutil.which("big-hardware-info"):
-            self.toast(_("Big Hardware Info is not installed."))
-            return
-        process = Gio.Subprocess.new(
-            ["big-hardware-info", *args],
-            Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE,
-        )
-        process.communicate_utf8_async(None, None, done)
-
-    def restore_page(self) -> Adw.NavigationPage:
-        children = [
-            label(
-                _(
-                    "A restore point brings the system back to how it was on that day. "
-                    "Programs and updates installed after it are undone."
-                ),
-                "tile-text",
-            ),
-        ]
-        children.append(
-            choice(
-                _("Choose a restore point"),
-                _("Opens the restore points of this computer."),
-                _("Open"),
-                lambda: self.launch(
-                    (("big-btrfs-snapshot-gtk",),),
-                    _("Restore points are not installed."),
-                ),
-                primary=True,
+    def run_report(
+        self, args: list[str], finished: Callable[[str, str], None]
+    ) -> list[Gio.Subprocess]:
+        """Run big-hardware-info; finished gets its output and "" or what went
+        wrong, exactly once. Returns the running process, for stop_report."""
+        sending = "--upload-report" in args
+        try:
+            process = Gio.Subprocess.new(
+                ["setsid", "--wait", "big-hardware-info", *args],
+                Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE,
             )
-        )
-        children.append(
-            label(
-                _(
-                    "Restore points also appear in the menu shown when the "
-                    "computer starts."
-                ),
-                "tile-text",
-            )
-        )
-        return page(_("Go back to an earlier day"), *children)
+        except GLib.Error as error:
+            finished("", _("The report failed: %s") % error.message)
+            return []
+
+        def communicated(child: Gio.Subprocess, result: Gio.AsyncResult) -> None:
+            try:
+                _ok, output, errors = child.communicate_utf8_finish(result)
+            except GLib.Error as error:
+                finished("", _("The report failed: %s") % error.message)
+                return
+            if child.get_if_signaled():
+                finished(
+                    "",
+                    _(
+                        "Cancelled. If part of the report had been sent, "
+                        "filebin.net deletes it after 6 days."
+                    )
+                    if sending
+                    else _("Cancelled. Nothing was saved."),
+                )
+            elif not child.get_successful():
+                lines = tools.printable(errors).strip().splitlines()
+                finished("", _("The report failed: %s") % (lines or ["?"])[-1])
+            elif sending and not output.strip():
+                finished("", _("The report could not be sent."))
+            else:
+                finished(output, "")
+
+        process.communicate_utf8_async(None, None, communicated)
+        return [process]

@@ -98,6 +98,63 @@ kernel_entry() {
 		}' /boot/grub/grub.cfg
 }
 
+# Adds the main entry again, with nomodeset, to the file GRUB's menu reads for
+# local entries, whose other lines stay. GRUB holds the chosen entry's id in
+# "default" only in the start grub-reboot prepared: no other start shows it.
+safe_graphics=big-recovery-safe-graphics
+add_safe_graphics() {
+	local config=/boot/grub/custom.cfg mark="### $safe_graphics" entry new
+	entry=$(awk -v title="menuentry 'Safe graphics' --id $safe_graphics {" '
+		!copying && /^menuentry / && index($0, "$menuentry_id_option '\''gnulinux-simple-") {
+			copying = 1
+			print title
+			next
+		}
+		!copying { next }
+		$1 ~ /^linux/ { $0 = $0 " nomodeset"; found = 1 }
+		{ print }
+		/^}/ { exit !found }
+		END { exit !found }' /boot/grub/grub.cfg) || {
+		echo "no main entry in GRUB's menu" >&2
+		return 1
+	}
+	grep -q '/custom\.cfg' /boot/grub/grub.cfg || {
+		echo "GRUB's menu does not read custom.cfg" >&2
+		return 1
+	}
+	new=$(mktemp /boot/grub/.custom.XXXXXX) || return 1
+	if {
+		if [[ -e $config ]]; then
+			sed "/^$mark begin\$/,/^$mark end\$/d" "$config"
+		fi &&
+			printf '%s\n' "$mark begin" "if [ \"\${default}\" = $safe_graphics ]; then" \
+				"$entry" "fi" "$mark end"
+	} >"$new" && mv "$new" "$config"; then
+		return 0
+	fi
+	rm -f "$new"
+	return 1
+}
+
+# Chooses a GRUB entry for one start. GRUB forgets the choice by writing its
+# environment block, which it cannot do on LVM, RAID or, without a reserved
+# block, Btrfs: there every start would take the entry.
+choose_next_start() {
+	local block=/boot/grub/grubenv
+	case $(grub-probe --target=abstraction "$block" 2>/dev/null) in
+	*lvm* | *diskfilter*)
+		echo "GRUB cannot choose a single start on this disk (LVM or RAID)" >&2
+		return 1
+		;;
+	esac
+	grub-reboot "$1" || return 1
+	if [[ $(stat -f -c %T "$block") == btrfs ]] && ! grep -q '^env_block=' "$block"; then
+		grub-editenv "$block" unset next_entry
+		echo "GRUB cannot choose a single start on this disk (Btrfs)" >&2
+		return 1
+	fi
+}
+
 case ${1-} in
 finish-update)
 	release_stale_lock
@@ -112,6 +169,29 @@ finish-update)
 			update-grub || status=1
 		fi
 		exit "$status"' || exit 1
+	;;
+install-package)
+	# The programs the recovery screen opens, from the repositories already
+	# set up. A lock means an update working or stopped halfway: that first.
+	case ${2-} in
+	big-hardware-info | biglinux-config | biglinux-driver-manager | nm-connection-editor | \
+		orca | pamac-gtk | thunar | xterm) ;;
+	*)
+		echo "not a program of the recovery screen" >&2
+		exit 2
+		;;
+	esac
+	if [[ -e $lock ]]; then
+		echo "another program is changing the system, or an update stopped halfway" >&2
+		exit 3
+	fi
+	# With updates waiting, the package may bring newer libraries than the
+	# installed programs were built for.
+	if pacman -Qu | grep -qvF '[ignored]'; then
+		echo "the system has updates waiting: update it first" >&2
+		exit 1
+	fi
+	run_detached install pacman -S --needed --noconfirm "$2" || exit 1
 	;;
 next-boot-kernel)
 	release=${2-}
@@ -135,24 +215,24 @@ next-boot-kernel)
 	if grep -qF -- "'$submenu'" /boot/grub/grub.cfg; then
 		entry="$submenu>$entry"
 	fi
-	grub-reboot "$entry" || exit 1
+	choose_next_start "$entry" || exit 1
 	;;
 next-boot-safe-graphics)
-	entry=$(grep -oE "\\\$menuentry_id_option 'safe-graphics-[A-Za-z0-9-]+'" /boot/grub/grub.cfg |
-		head -n1 | cut -d"'" -f2)
-	[[ -n $entry ]] || {
-		echo "no Safe graphics entry" >&2
-		exit 1
-	}
 	command -v grub-reboot >/dev/null || {
 		echo "grub-reboot is not installed" >&2
 		exit 1
 	}
-	grub-reboot "$entry" || exit 1
+	entry=$(grep -oE "\\\$menuentry_id_option 'safe-graphics-[A-Za-z0-9-]+'" /boot/grub/grub.cfg |
+		head -n1 | cut -d"'" -f2)
+	if [[ -z $entry ]]; then
+		add_safe_graphics || exit 1
+		entry=$safe_graphics
+	fi
+	choose_next_start "$entry" || exit 1
 	;;
 *)
-	echo "usage: ${0##*/} finish-update | next-boot-kernel RELEASE |" \
-		"next-boot-safe-graphics" >&2
+	echo "usage: ${0##*/} finish-update | install-package NAME |" \
+		"next-boot-kernel RELEASE | next-boot-safe-graphics" >&2
 	exit 2
 	;;
 esac

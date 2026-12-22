@@ -3,9 +3,10 @@
 System Recovery: a full-screen screen, started from the login screen, for a
 computer whose desktop no longer starts. It finds what is wrong (a full disk,
 no internet, an interrupted update, a video driver that did not start), lists
-it in the order the fixes need, and offers one page per fix. KDE, GNOME and
-BigDesktop are supported; the tools it opens (network settings, files,
-terminal) are those of the desktop the person logged in to last.
+it in the order the fixes need, and offers one page per fix. Big WindowMaker
+(X11 and Wayland), KDE, GNOME and BigDesktop are supported; the tools it opens
+(network settings, files, terminal) are those of the desktop the person logged
+in to last.
 
 ## Layout
 
@@ -14,20 +15,31 @@ terminal) are those of the desktop the person logged in to last.
   desktop's compositor (KWin, Mutter or big-compositor) from a clean
   configuration with big-recovery alone; closing big-recovery ends it. A
   compositor that fails at once is tried again drawn in software, then
-  replaced by labwc drawn in software. Where the compositor offers layer
+  replaced by labwc drawn in software. Big WindowMaker's session is labwc from
+  the start, with the configuration in `usr/share/big-recovery/labwc`: its own
+  compositors are among what may be broken. Where the compositor offers layer
   shell panels (all but Mutter), the bottom bar is one, so maximized windows
   leave it free.
 - `big-recovery/usr/share/big-recovery/big_recovery/`: the GTK 4 and
   libadwaita program. `checks.py` reads what is wrong without changing
-  anything, `desktop.py` finds the last desktop and its tools, `actions.py`
-  does the changes, `window.py` is the interface.
+  anything, `desktop.py` finds the last desktop and its commands, `tools.py`
+  opens a program, says why one failed and plans the installation of a missing
+  one, `actions.py` does the changes, `backups.py` keeps what a repair replaces
+  so the person can undo it, `windows.py` follows the open windows, `window.py`
+  is the interface and `widgets.py` its parts.
 - `big-recovery/usr/lib/big-recovery/root-helper`: the few changes that need
   root, through pkexec (`br.com.biglinux.recovery.policy`). Each action is
-  fixed; the update runs as a system service outside the session, with
-  shutdown blocked, so it finishes even if the session ends.
+  fixed; the update and the installation run as a system service outside the
+  session, with shutdown blocked, so they finish even if the session ends.
+- `openstep.css`: the look shared by the three programs in Big WindowMaker's
+  sessions.
 
 Plasma Login's BigLinux theme opens this session from its Repair button; the
 other login screens list it as "System Recovery".
+
+`docs/recovery` (in Brazilian Portuguese) covers Big WindowMaker's support: the
+causes found, every control with its command and test, how the session is
+chosen, and what the other repositories need for the package to be published.
 
 ## big-btrfs-snapshot
 
@@ -90,9 +102,15 @@ disk check and its tools.
 python3 -m pytest -q tests
 scripts/update-translations.sh   # after changing a string
 shellcheck big-btrfs-snapshot/usr/bin/big-btrfs-snapshot tests/big-btrfs-snapshot-loop-test \
-	big-free-space/usr/bin/big-free-space
+	big-free-space/usr/bin/big-free-space big-recovery/usr/lib/big-recovery/session \
+	big-recovery/usr/lib/big-recovery/root-helper
 sudo tests/big-btrfs-snapshot-loop-test   # as root, on a test machine: a btrfs in a file
+tests/recovery-session-test   # inside a Big WindowMaker Recovery session, on a test machine
 ```
+
+The window's tests need a display; CI gives them GTK's broadway one.
+`recovery-session-test` presses every control of the open System Recovery twice
+where it opens a program, and fails when one shows no window, page or question.
 
 `systemd-exposure.json` pins the highest `systemd-analyze security` exposure
 each system service may reach; raise one only after reviewing why.

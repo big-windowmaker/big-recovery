@@ -46,6 +46,9 @@ class TestRootHelper(unittest.TestCase):
         for name in (
             "pacman",
             "grub-reboot",
+            "grub-editenv",
+            "grub-probe",
+            "stat",
             "journalctl",
             "systemd-run",
             "mkinitcpio",
@@ -84,6 +87,8 @@ class TestRootHelper(unittest.TestCase):
             capture_output=True, encoding="utf-8", check=False,
         )  # fmt: skip
         calls = self.calls.read_text().splitlines() if self.calls.exists() else []
+        # Questions, not changes.
+        calls = [c for c in calls if not c.startswith(("grub-probe ", "stat "))]
         return result.returncode, calls
 
     def test_refusals(self):
@@ -118,6 +123,101 @@ class TestRootHelper(unittest.TestCase):
             (status, calls[-1]),
             (0, f"grub-reboot safe-graphics-gnulinux-simple-{UUID}"),
         )
+
+    def answers(self, name, text):
+        (self.stubs / name).write_text(f"{STUB}printf '%s\\n' '{text}'\n")
+
+    def test_no_single_start_where_grub_cannot_forget_it(self):
+        self.answers("grub-probe", "lvm cryptodisk")
+        for args in (["next-boot-safe-graphics"], ["next-boot-kernel", "6.1.0-1"]):
+            with self.subTest(args=args):
+                status, calls = self.run_helper(*args)
+                self.assertEqual(status, 1)
+                self.assertFalse([c for c in calls if c.startswith("grub-reboot")])
+
+    def test_btrfs_needs_a_reserved_block(self):
+        self.answers("stat", "btrfs")
+        block = self.boot / "grub/grubenv"
+        block.write_text("next_entry=x\n")
+        status, calls = self.run_helper("next-boot-safe-graphics")
+        self.assertEqual(status, 1)
+        self.assertEqual(calls[-1], "grub-editenv /boot/grub/grubenv unset next_entry")
+        block.write_text("env_block=512+1\nnext_entry=x\n")
+        status, calls = self.run_helper("next-boot-safe-graphics")
+        self.assertEqual(status, 0)
+
+    def without_safe_graphics(self):
+        """GRUB's menu as its own scripts write it, with no such entry."""
+        (self.boot / "grub/grub.cfg").write_text(
+            f"menuentry 'Big' --class big $menuentry_id_option 'gnulinux-simple-{UUID}' {{\n"
+            "\tload_video\n\tlinux\t/vmlinuz root=UUID=x quiet\n\tinitrd\t/initrd\n}\n"
+            f"submenu 'More' $menuentry_id_option 'gnulinux-advanced-{UUID}' {{\n}}\n"
+            "if [ -f  ${config_directory}/custom.cfg ]; then\n"
+            "  source ${config_directory}/custom.cfg\nfi\n"
+        )
+
+    @unittest.skipUnless(shutil.which("grub-script-check"), "needs grub")
+    def test_safe_graphics_for_one_start(self):
+        self.without_safe_graphics()
+        custom = self.boot / "grub/custom.cfg"
+        custom.write_text("menuentry 'Mine' {\n\ttrue\n}\n")
+        for _run in range(2):
+            status, calls = self.run_helper("next-boot-safe-graphics")
+            self.assertEqual(
+                (status, calls[-1]), (0, "grub-reboot big-recovery-safe-graphics")
+            )
+        text = custom.read_text()
+        self.assertTrue(text.startswith("menuentry 'Mine' {\n\ttrue\n}\n"))
+        self.assertEqual(text.count("--id big-recovery-safe-graphics"), 1)
+        self.assertIn("\tlinux\t/vmlinuz root=UUID=x quiet nomodeset\n", text)
+        self.assertIn('if [ "${default}" = big-recovery-safe-graphics ]; then', text)
+        subprocess.run(["grub-script-check", custom], check=True)
+
+    def test_safe_graphics_needs_the_main_entry(self):
+        self.without_safe_graphics()
+        cfg = self.boot / "grub/grub.cfg"
+        for old, new in (("gnulinux-simple", "other"), ("custom.cfg", "none.cfg")):
+            with self.subTest(old=old):
+                before = cfg.read_text()
+                cfg.write_text(before.replace(old, new))
+                status, calls = self.run_helper("next-boot-safe-graphics")
+                cfg.write_text(before)
+                self.assertEqual((status, calls), (1, []))
+                self.assertEqual(
+                    [f.name for f in (self.boot / "grub").iterdir()], ["grub.cfg"]
+                )
+
+    def pacman_answers(self, waiting):
+        (self.stubs / "pacman").write_text(
+            f"{STUB}case $1 in -Qu) printf '%s' '{waiting}' ;; esac\n"
+        )
+
+    def test_install_only_the_screens_programs(self):
+        self.pacman_answers("linux 1 -> 2 [ignored]\n")
+        status, calls = self.run_helper("install-package", "xterm")
+        self.assertEqual(status, 0)
+        self.assertTrue(
+            any(
+                c.startswith("systemd-run")
+                and c.endswith("pacman -S --needed --noconfirm xterm")
+                for c in calls
+            ),
+            calls,
+        )
+        for name in ("", "bash", "xterm bash", "-Rns", "../xterm", "thunar\nbash"):
+            with self.subTest(name=name):
+                self.calls.unlink(missing_ok=True)
+                self.assertEqual(self.run_helper("install-package", name), (2, []))
+
+    def test_install_never_upgrades_in_part(self):
+        self.pacman_answers("glibc 1 -> 2\n")
+        status, calls = self.run_helper("install-package", "xterm")
+        self.assertEqual((status, calls), (1, ["pacman -Qu"]))
+        self.pacman_answers("")
+        (self.pacman / "db.lck").touch()
+        self.calls.unlink()
+        self.assertEqual(self.run_helper("install-package", "xterm"), (3, []))
+        self.assertTrue((self.pacman / "db.lck").exists())
 
     def test_kernel_prefix_is_not_another_kernel(self):
         cfg = self.boot / "grub/grub.cfg"

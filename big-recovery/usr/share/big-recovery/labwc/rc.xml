@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The recovery session's compositor: nothing here comes from the user's settings. -->
+<labwc_config>
+  <core>
+    <decoration>server</decoration>
+  </core>
+  <placement>
+    <policy>center</policy>
+  </placement>
+  <theme>
+    <cornerRadius>0</cornerRadius>
+    <dropShadows>no</dropShadows>
+    <titlebar>
+      <layout>icon:iconify,max,close</layout>
+    </titlebar>
+  </theme>
+  <!-- Big WindowMaker's settings take the buttons off GTK's own title bars,
+       since its windows wear the window manager's frame; here too. -->
+  <windowRules>
+    <windowRule identifier="*" serverDecoration="yes" />
+    <windowRule identifier="br.com.biglinux.Recovery" serverDecoration="no" />
+  </windowRules>
+  <keyboard>
+    <keybind key="A-Tab"><action name="NextWindow" /></keybind>
+    <keybind key="A-S-Tab"><action name="PreviousWindow" /></keybind>
+    <keybind key="A-F4"><action name="Close" /></keybind>
+    <keybind key="A-F10"><action name="ToggleMaximize" /></keybind>
+    <!-- The screen reader is heard through these. -->
+    <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+" /></keybind>
+    <keybind key="XF86AudioLowerVolume"><action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-" /></keybind>
+    <keybind key="XF86AudioMute"><action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" /></keybind>
+  </keyboard>
+</labwc_config>

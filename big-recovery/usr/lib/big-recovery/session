@@ -1,7 +1,9 @@
 #!/bin/bash
-# System Recovery as a login session: the compositor of the desktop the person
-# logged in to last, started from a clean configuration, running big-recovery
-# alone. Closing big-recovery ends the session: the login screen returns.
+# System Recovery as a login session: a compositor started from a clean
+# configuration, running big-recovery alone. It is the one of the desktop the
+# person logged in to last; for Big WindowMaker, whose compositors are among
+# what may be broken, labwc. Closing big-recovery ends the session: the login
+# screen returns.
 
 if [[ ${1-} == --inner ]]; then
 	# big-recovery and the tools it opens change the user's own settings, for
@@ -34,10 +36,24 @@ software=(LIBGL_ALWAYS_SOFTWARE=1 __GLX_VENDOR_LIBRARY_NAME=mesa GBM_BACKEND=dri
 	GBM_ALWAYS_SOFTWARE=1 GSK_RENDERER=gl
 	__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json)
 
+# labwc, a small compositor of its own, drawn by the processor alone, that a
+# broken desktop or video driver leaves alone.
+run_labwc() {
+	local keyboard=/usr/lib/big-wm/big-wm-keyboard.sh
+	if [[ -r $keyboard ]]; then
+		# shellcheck source=/dev/null
+		. "$keyboard"
+		big_wm_keyboard
+		export XKB_DEFAULT_LAYOUT=$XKB_LAYOUT XKB_DEFAULT_MODEL=$XKB_MODEL \
+			XKB_DEFAULT_VARIANT=$XKB_VARIANT XKB_DEFAULT_OPTIONS=$XKB_OPTIONS
+	fi
+	env "${software[@]}" GSK_RENDERER=cairo WLR_RENDERER=pixman \
+		labwc -C /usr/share/big-recovery/labwc --session "$0 --inner"
+}
+
 # A compositor failing within seconds is the video driver failing after login,
 # which the boot-time check does not see: once more, drawn in software.
-# Failing that too, or missing, labwc runs the recovery: a small compositor of
-# its own, drawn by the processor alone, that the desktop's breakage leaves alone.
+# Failing that too, or missing, labwc runs the recovery.
 run() {
 	local started=$SECONDS status
 	"$@"
@@ -48,28 +64,28 @@ run() {
 		status=$?
 	fi
 	if ((status != 0 && SECONDS - started < 10)); then
-		env "${software[@]}" WLR_RENDERER=pixman XDG_CURRENT_DESKTOP=labwc \
-			labwc --session "$0 --inner"
+		XDG_CURRENT_DESKTOP=labwc run_labwc
 		status=$?
 	fi
 	return "$status"
 }
 
-desktop=$(/usr/bin/big-recovery --desktop)
+read -r desktop certainty next_login < <(/usr/bin/big-recovery --desktop)
+export BIG_RECOVERY_DESKTOP="$desktop $certainty"
 # The login screen keeps this session for the next login; the desktop that
 # brought the person here is the one to return to. GDM reads it from
 # AccountsService, where an empty value is its default session.
-case $desktop in
-bigdesktop) next_login=biglinux ;;
-gnome) next_login=gnome ;;
-*) next_login=plasma ;;
-esac
-[[ -f /usr/share/wayland-sessions/$next_login.desktop ]] || next_login=
 busctl call org.freedesktop.Accounts "/org/freedesktop/Accounts/User$UID" \
 	org.freedesktop.Accounts.User SetSession s "$next_login" ||
-	echo "big-recovery: the next login keeps System Recovery" >&2
+	echo "big-recovery: AccountsService did not keep $next_login for the next login" >&2
 
 case $desktop in
+big-wm | big-wm-wayland)
+	# The name the edition's default programs and portals go by.
+	export XDG_CURRENT_DESKTOP=wlmaker
+	run_labwc
+	status=$?
+	;;
 bigdesktop)
 	# --greeter: no X11, no lock and nobody's settings.
 	export XDG_CURRENT_DESKTOP=big-compositor
@@ -107,6 +123,10 @@ gnome)
 	rm -rf -- "$BIG_RECOVERY_KWIN_CONFIG"
 	;;
 esac
+# The user's service manager can outlive this session into the next login,
+# which must not find this one's display in it.
+systemctl --user unset-environment DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP \
+	XDG_MENU_PREFIX XDG_SESSION_TYPE
 # Plasma Login shows no login screen again after a session that ended with
 # an error, which leaves a black screen: the failure goes to the session log.
 if ((status != 0)); then
