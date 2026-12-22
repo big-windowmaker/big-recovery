@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-package:
+    runs-on: ubuntu-24.04
+    container:
+      # manjarolinux/base:latest, pinned by digest, as in the other Big WindowMaker repositories.
+      image: docker.io/manjarolinux/base@sha256:a411decb8d219cb4b16b39618e9aa8ce8228acad9cba5b10420f804a20ca5c84
+      # The root helper's tests run it in a bubblewrap sandbox.
+      options: --privileged
+    steps:
+      - name: Prepare the build environment
+        run: |
+          pacman -Syu --noconfirm --needed base-devel git gettext bubblewrap jq shellcheck \
+            desktop-file-utils libxml2 gtk4 libadwaita gtk4-layer-shell python python-gobject \
+            python-pytest python-qrcode namcap
+          id builder >/dev/null 2>&1 || useradd -m builder
+          # Where the root helper's tests mount their kernels; the image has none.
+          mkdir -p /usr/lib/modules
+          # Ubuntu's kernel refuses bubblewrap's user namespaces to an unprivileged account.
+          [[ ! -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]] ||
+            sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Test
+        run: |
+          chown -R builder: "$GITHUB_WORKSPACE"
+          # The window's tests need a display: GTK's broadway backend is one, without a compositor.
+          su builder -c 'gtk4-broadwayd --unixsocket "$HOME/broadway" :9' &
+          sleep 2
+          su builder -c 'GDK_BACKEND=broadway BROADWAY_DISPLAY=:9 python3 -m pytest -q tests'
+          shellcheck --severity=warning big-btrfs-snapshot/usr/bin/big-btrfs-snapshot \
+            tests/big-btrfs-snapshot-loop-test big-free-space/usr/bin/big-free-space \
+            big-recovery/usr/lib/big-recovery/session big-recovery/usr/lib/big-recovery/root-helper
+          desktop-file-validate big-*/usr/share/applications/*.desktop
+          xmllint --noout big-recovery/usr/share/big-recovery/labwc/rc.xml
+
+      - name: Package
+        run: |
+          su builder -c "cd pkgbuild && BIG_RECOVERY_SOURCE='git+file://$GITHUB_WORKSPACE#commit=$GITHUB_SHA' makepkg --nodeps --noconfirm"
+          su builder -c 'cd pkgbuild && env PATH=/usr/bin namcap PKGBUILD *.pkg.tar.zst'
+
+      # Collected by big-windowmaker/repo and build-iso (PACKAGE_SOURCES).
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: big-recovery-packages
+          path: pkgbuild/*.pkg.tar.zst
+          if-no-files-found: error
+          retention-days: 30
