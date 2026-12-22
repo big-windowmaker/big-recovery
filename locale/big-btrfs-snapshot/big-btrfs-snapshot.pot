@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 04:18-0300\n"
+"POT-Creation-Date: 2026-12-22 19:01-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "The password was not given, so nothing was done."
+msgstr ""
 
 #. TRANSLATORS: "BigLinux, on the KIOXIA disk (220.6 GB)".
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -203,6 +207,10 @@ msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "Choose another"
+msgstr ""
+
+#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
+msgid "Close"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
@@ -495,10 +503,6 @@ msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
 msgid "It did not work"
-msgstr ""
-
-#: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py
-msgid "Close"
 msgstr ""
 
 #: big-btrfs-snapshot/usr/share/big-btrfs-snapshot/big_btrfs_snapshot/window.py

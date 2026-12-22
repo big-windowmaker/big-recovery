@@ -13,6 +13,7 @@ from pathlib import Path
 import gi
 
 gi.require_version("GioUnix", "2.0")
+from big_recovery import style
 from gi.repository import Adw, Gio, GioUnix, GLib, GObject, Gtk, Pango
 
 from big_free_space import space
@@ -74,15 +75,11 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
             application=app,
             title=_("Free Up Space"),
             default_width=1000,
-            default_height=780,
+            default_height=600,
             width_request=360,
             height_request=360,
         )
-        provider = Gtk.CssProvider()
-        provider.load_from_path(str(HERE / "style.css"))
-        Gtk.StyleContext.add_provider_for_display(
-            self.get_display(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
-        )
+        style.install(HERE / "style.css")
         self.part_texts = {
             "packages": (
                 _("Program installation copies"),
@@ -161,7 +158,7 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
             (_("See what will be removed"), self.cleanup_page),
             (_("See what takes the disk"), lambda: self.folder_page(space.HOME)),
         ):
-            link = Gtk.Button(label=text, css_classes=["flat"])
+            link = Gtk.Button(label=text)
             link.connect("clicked", lambda _b, r=run: r())
             links.append(link)
         actions = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
@@ -474,12 +471,25 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
 
         def answered(_dialog: Adw.AlertDialog, response: str) -> None:
             if response == "open":
-                Gtk.UriLauncher.new("trash:///").launch(self, None, self.launched)
+                self.open_trash()
             elif response == "empty":
                 self.clean([], lambda: space.empty_trash(folders), folders)
 
         dialog.connect("response", answered)
         dialog.present(self)
+
+    def open_trash(self) -> None:
+        def opened(_source: object, result: Gio.AsyncResult) -> None:
+            try:
+                Gio.AppInfo.launch_default_for_uri_finish(result)
+            except GLib.Error as error:
+                self.fail(error.message)
+
+        # Not every file manager registers the trash scheme, which is all
+        # Gtk.UriLauncher asks for; GIO then takes the one that opens folders.
+        Gio.AppInfo.launch_default_for_uri_async(
+            "trash:///", self.get_display().get_app_launch_context(), None, opened
+        )
 
     def clean(
         self, system: list[str], user: Callable[[], None] | None, paths: list[Path]
@@ -766,7 +776,7 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
         self.nav.push(page)
         return page
 
-    def launched(self, launcher: Gtk.UriLauncher | Gtk.FileLauncher, result) -> None:
+    def launched(self, launcher: Gtk.FileLauncher, result: Gio.AsyncResult) -> None:
         try:
             launcher.launch_finish(result)
         except GLib.Error as error:
