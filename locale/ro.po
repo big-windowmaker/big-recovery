@@ -53,7 +53,7 @@ msgstr "Drivere"
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Computer information"
-msgstr "Informații despre calculator"
+msgstr "Despre calculator"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Program settings"
