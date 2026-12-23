@@ -125,11 +125,11 @@ def opens_page(where, name, text):
     report(where, name, problem, text)
 
 
-def opens_program(where, name):
+def opens_program(where, name, seconds=WINDOW_SECONDS):
     """Pressed twice, as an impatient person does; one window must come."""
     before, running = windows(), processes()
     problem = "" if press(name) and press(name) else "no such button"
-    new = until(lambda: windows() - before, WINDOW_SECONDS) if not problem else None
+    new = until(lambda: windows() - before, seconds) if not problem else None
     if not problem and not new:
         problem = "no window"
     time.sleep(2)
@@ -195,7 +195,8 @@ def pages():
         opens_program(
             _("Ask for help"), f"{_("Open in this computer's browser")}: {site}"
         )
-    opens_program(_("Ask for help"), _("Only show it"))
+    # The report comes before its window, and takes 26 s on a busy machine.
+    opens_program(_("Ask for help"), _("Only show it"), 60)
     opens_program(_("Ask for help"), _("Save the report to a file"))
     home()
 
