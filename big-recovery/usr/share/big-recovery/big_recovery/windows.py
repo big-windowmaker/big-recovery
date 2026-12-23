@@ -13,7 +13,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from gi.repository import Gio, GLib
+from gi.repository import Gio, GLib, GLibUnix
 
 KWIN = "org.kde.KWin"
 MANAGER = "zwlr_foreign_toplevel_manager_v1"
@@ -101,7 +101,7 @@ class OpenWindows:
         path = Path(GLib.get_user_runtime_dir()) / os.environ["WAYLAND_DISPLAY"]
         self.socket.connect(str(path))
         self._send(self.DISPLAY, 1, struct.pack("=I", self.REGISTRY))
-        GLib.unix_fd_add_full(
+        GLibUnix.fd_add_full(
             GLib.PRIORITY_DEFAULT,
             self.socket.fileno(),
             GLib.IOCondition.IN | GLib.IOCondition.HUP,
