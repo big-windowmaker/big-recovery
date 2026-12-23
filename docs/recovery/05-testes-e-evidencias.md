@@ -13,12 +13,17 @@ QEMU/KVM com 4 processadores, disco Btrfs próprio e instantâneo antes dos test
 As três primeiras usam UEFI, 4 GB e desenho por software; a quarta, BIOS e 8 GB.
 Sistema instalado pela ISO da edição. O computador de uso diário não foi alterado.
 
-Pacotes testados: `big-recovery 26.12.23-1511` e `labwc 0.20.3-2.1`, com o
+Pacotes testados: `big-recovery 26.12.23-1533` e `labwc 0.20.3-2.1`, com o
 `wlroots0.20 0.20.2-1` da distribuição. Nas quatro VMs, só um arquivo difere do
 pacote, de propósito: `labwc.desktop`, que o gancho `big-recovery-hide-labwc-session`
 esconde da tela de login. O conteúdo é o do repositório, sem `docs/` nem a árvore de
-código no convidado. As evidências E2 a E16 e E19 são do `26.12.22-2008`: entre os dois só
-mudaram as traduções e o nome lido pelo leitor de tela nos códigos QR.
+código no convidado.
+
+As evidências E2 a E16 e E19 são do `26.12.22-2008`; E18, E20 e E21, do
+`26.12.23-1511`. Depois do primeiro só mudaram as traduções, o nome lido pelo leitor
+de tela nos códigos QR e, no último, a função do GLib que acompanha as janelas
+abertas. Com o último, a barra foi conferida em c: abrir dois programas, trazer um
+para a frente e fechar o outro.
 
 ## Evidências
 
@@ -51,13 +56,13 @@ serviço real, com os dados da VM; o relatório foi apagado do serviço.
 
 ## Varredura das ações (E1)
 
-Três varreduras seguidas em cada VM principal, com os pacotes finais:
+Varreduras seguidas em cada VM principal, sem nenhuma falha:
 
-| VM | 1ª | 2ª | 3ª |
-|---|---|---|---|
-| a (alvo X11) | 27 de 27 | 27 de 27 | 27 de 27 |
-| b (alvo Wayland) | 27 de 27 | 27 de 27 | 27 de 27 |
-| t (BIOS) | 27 de 27 | 27 de 27 | 27 de 27 |
+| VM | `26.12.23-1511` | `26.12.23-1533` |
+|---|---|---|
+| a (alvo X11) | 3 de 3, com 27 ações cada | 2 de 2 |
+| b (alvo Wayland) | 3 de 3 | 2 de 2 |
+| t (BIOS) | 3 de 3 | só instalado |
 
 Antes delas, uma varredura em t reprovou um passo, com o computador sobrecarregado e
 logo após o login: a página de "Grande ou pequena demais" não apareceu em 8 segundos.
