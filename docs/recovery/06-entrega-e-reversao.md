@@ -33,9 +33,10 @@ Os remendos acompanham a entrega. A ordem é esta, porque cada um lê o anterior
 | Ordem | Repositório | Revisão | Arquivo | Mudança |
 |---|---|---|---|---|
 | 1 | `big-recovery` | este branch | todos | O CI em `main` gera o artefato `big-recovery-packages` |
-| 2 | `repo` | `83a227f` | `.github/workflows/publicar.yml` | Publica o pacote em `[big-wm]` e exige a presença dele |
+| 1 | `packages` | branch `fix/labwc-janela-x11` | `labwc/`, `README.md` | O CI em `main` gera o artefato `packages-labwc` |
+| 2 | `repo` | `83a227f` | `.github/workflows/publicar.yml` | Publica os dois pacotes em `[big-wm]` e exige a presença deles |
 | 3 | `iso-profiles` | `7e284b4` | `bigcommunity/wmaker/Packages-Desktop` | Nomeia `big-recovery` na imagem |
-| 4 | `build-iso` | `08ede63` | `.github/workflows/build-iso.yml` | Traz o pacote para a imagem e exige a presença dele |
+| 4 | `build-iso` | `08ede63` | `.github/workflows/build-iso.yml`, `README.md` | Traz os dois pacotes para a imagem e exige a presença do `big-recovery`, que puxa o `labwc` |
 
 `[big-wm]` vem antes do `biglinux-stable` no `pacman.conf` da edição; por isso o
 pacote dele vale. Sem os passos 2 a 4, o usuário continua com o pacote do
@@ -45,15 +46,16 @@ Testes feitos: `actionlint` sem aviso novo; os 98 testes do `iso-profiles`; o
 script do `repo` montou e assinou um repositório local, com chave descartável, e o
 pacote estava nele. Os fluxos em si não foram executados no GitHub.
 
-O **wlroots 0.20.3** resolve a causa 14 e virá do Manjaro. Quem não quiser esperar
-pode aplicar o commit `08a9f9f1` ao 0.20.2; ele entra sem conflito.
+O **wlroots 0.20.3** resolve a causa 14 na origem. Quando o Manjaro o entregar, o
+`labwc` próprio pode sair do `[big-wm]`; até lá, os dois podem conviver, porque a
+correção não faz nada em uma janela que já apareceu.
 
 ## Reverter
 
-Voltar ao pacote do `biglinux-stable`:
+Voltar aos pacotes da distribuição:
 
 ```bash
-sudo pacman -S biglinux-stable/big-recovery
+sudo pacman -S biglinux-stable/big-recovery extra/labwc
 ```
 
 Ou ao arquivo guardado: `sudo pacman -U /var/cache/pacman/pkg/big-recovery-26.12.15-2235-any.pkg.tar.zst`.

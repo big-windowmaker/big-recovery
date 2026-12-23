@@ -7,20 +7,24 @@
 | a | 1920×1080 | Big WindowMaker X11 | sem internet | Todas as telas, 200%, modo live |
 | b | 1366×768 | Big WindowMaker Wayland | sem internet | Todas as telas |
 | c | 800×600 | X11 e Wayland, um de cada vez | com internet | Atualização, instalação e núcleos |
+| t | 1280×800 | X11 e Wayland, um de cada vez | com internet | Jornada completa em BIOS, com login automático |
 
-QEMU/KVM com 4 processadores, 4 GB, UEFI, disco Btrfs próprio, instantâneo antes
-dos testes e desenho por software. Sistema instalado pela ISO da edição. O
-computador de uso diário não foi alterado.
+QEMU/KVM com 4 processadores, disco Btrfs próprio e instantâneo antes dos testes.
+As três primeiras usam UEFI, 4 GB e desenho por software; a quarta, BIOS e 8 GB.
+Sistema instalado pela ISO da edição. O computador de uso diário não foi alterado.
 
-Pacote testado: `big-recovery 26.12.22-2008`. Nas três VMs, 250 arquivos, nenhum
-diferente do pacote; o conteúdo é o do repositório, sem `docs/` nem a árvore de
-código no convidado.
+Pacotes testados: `big-recovery 26.12.23-1511` e `labwc 0.20.3-2.1`, com o
+`wlroots0.20 0.20.2-1` da distribuição. Nas quatro VMs, só um arquivo difere do
+pacote, de propósito: `labwc.desktop`, que o gancho `big-recovery-hide-labwc-session`
+esconde da tela de login. O conteúdo é o do repositório, sem `docs/` nem a árvore de
+código no convidado. As evidências E2 a E16 e E19 são do `26.12.22-2008`: entre os dois só
+mudaram as traduções e o nome lido pelo leitor de tela nos códigos QR.
 
 ## Evidências
 
 | Código | O que foi feito | Onde |
 |---|---|---|
-| E1 | Varredura por acessibilidade: cada um dos 27 botões é pressionado, e a janela, a página ou a pergunta certa tem de aparecer (`tests/recovery-session-test`) | a, b |
+| E1 | Varredura por acessibilidade: cada um dos 27 botões é pressionado, e a janela, a página ou a pergunta certa tem de aparecer (`tests/recovery-session-test`) | a, b, t |
 | E2 | Disco quase cheio, rede desligada, trava antiga, pacman ativo, imagem sem driver e registro do pacman ausente, provocados um a um; a ação de cada aviso | a, b, c |
 | E3 | Tela mudada para 800×600 pela ferramenta da edição; voltar ao recomendado; login; desfazer; login | a, b |
 | E4 | Menu e preferências alterados; restaurar por partes; login; desfazer; login. O perfil da outra sessão ficou igual | a, b |
@@ -39,9 +43,27 @@ código no convidado.
 | E17 | `pytest` da árvore | computador e raiz limpa |
 | E18 | Preferências do Window Maker abertas e fechadas em sequência | a, b |
 | E19 | Rede Wi-Fi com duas placas simuladas pelo kernel (`mac80211_hwsim`) | a, b |
+| E20 | Jornada em BIOS: início sem driver; ponto criado, um programa apagado e o ponto restaurado; Orca removido, atualização do sistema pela tela e Orca instalado de volta; `wmaker` e `wlmaker` quebrados com login automático; envio do relatório com o serviço inacessível | t |
+| E21 | As nove páginas nos 29 idiomas, em 800×600 e 1280×720, com medida de texto cortado e de largura | computador, em sessão escondida |
 
 O envio do relatório foi simulado. Uma tentativa anterior à simulação chegou ao
-serviço real, com os dados da VM: o endereço expira sozinho em 6 dias.
+serviço real, com os dados da VM; o relatório foi apagado do serviço.
+
+## Varredura das ações (E1)
+
+Três varreduras seguidas em cada VM principal, com os pacotes finais:
+
+| VM | 1ª | 2ª | 3ª |
+|---|---|---|---|
+| a (alvo X11) | 27 de 27 | 27 de 27 | 27 de 27 |
+| b (alvo Wayland) | 27 de 27 | 27 de 27 | 27 de 27 |
+| t (BIOS) | 27 de 27 | 27 de 27 | 27 de 27 |
+
+Antes delas, uma varredura em t reprovou um passo, com o computador sobrecarregado e
+logo após o login: a página de "Grande ou pequena demais" não apareceu em 8 segundos.
+A causa não foi encontrada. O passo não falhou de novo em 14 repetições, em 23 rodadas
+de navegação com os processadores ocupados nem em 22 inícios seguidos de clique
+imediato.
 
 ## Automáticos
 
@@ -57,20 +79,19 @@ serviço real, com os dados da VM: o endereço expira sozinho em 6 dias.
 
 ## Preferências do Window Maker (E18)
 
-Com o `wlroots0.20 0.20.2` da distribuição, a janela às vezes não aparece (causa 14 em
-[01-diagnostico.md](01-diagnostico.md)). A mesma sequência foi repetida com a
-correção oficial aplicada à biblioteca, só nas VMs:
+Abertas e fechadas em sequência, com a biblioteca `wlroots0.20 0.20.2-1` da
+distribuição (causa 14 em [01-diagnostico.md](01-diagnostico.md)):
 
-| Biblioteca | a (alvo X11) | b (alvo Wayland) | Total |
+| `labwc` | a (alvo X11) | b (alvo Wayland) | Total |
 |---|---|---|---|
-| 0.20.2 da distribuição | 9 de 10 | 6 de 10 | 15 de 20 |
-| 0.20.2 com a correção oficial | 20 de 20 | 20 de 20 | 40 de 40 |
+| 0.20.3-2 da distribuição | 9 de 10 | 6 de 10 | 15 de 20 |
+| 0.20.3-2.1, corrigido | 20 de 20 | 20 de 20 | 40 de 40 |
 
-Quando a janela não aparece, a Recovery avisa depois de 15 segundos e oferece
-“Tentar de novo”. O defeito vale para qualquer programa X11 aberto ali.
+## Área de trabalho quebrada com login automático (E20)
 
-A varredura E1 mostra a mesma diferença: com a biblioteca da distribuição falhou 1
-clique em 54 (este, na VM a); com a corrigida, nenhum em 54.
+- Só o `wmaker` ausente: o login automático abre a sessão Wayland.
+- `wmaker` e `wlmaker` falhando ao abrir: a tela de login aparece, diz quanto a
+  sessão durou, e a recuperação abre por ela.
 
 ## O que não foi testado
 
@@ -80,8 +101,9 @@ clique em 54 (este, na VM a); com a corrigida, nenhum em 54.
 - KDE, GNOME e BigDesktop em sessão real: só nos testes automáticos.
 - O CI no GitHub e o `buildpkg`, que pede senha de administrador; no lugar deles, a
   suíte e a construção rodaram em uma raiz limpa.
-- Traduções: textos novos estão em inglês e português. Nos outros 28 idiomas eles
-  aparecem em inglês até a redação ser aprovada.
+- Traduções por falantes nativos. Os 28 idiomas além do português foram traduzidos e
+  depois revisados por um segundo revisor, ambos automáticos; islandês, estoniano e
+  hebraico são os que mais pedem um leitor nativo.
 
 ## Repetir
 

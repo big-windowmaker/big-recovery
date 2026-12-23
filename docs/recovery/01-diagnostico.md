@@ -51,7 +51,7 @@ trabalho, a abertura dos programas ou a janela.
 | 12 | Abrir a Lixeira, em Liberar espaço, mostrava um seletor de aplicativos | O Thunar não registra o esquema `trash:` | O endereço abre no programa de pastas padrão |
 | 13 | Início seguro e núcleo anterior podiam ficar presos em LVM, RAID ou Btrfs | O GRUB não consegue apagar `next_entry` nesses discos sem o bloco próprio | A ação recusa nesses casos e explica |
 
-## Falha que depende de uma biblioteca
+## Falha corrigida em outro pacote
 
 **14. Preferências do Window Maker às vezes sem janela.** O programa abre, e a
 janela não aparece. O `WPrefs` usa X11, e o wlroots 0.20.2, que o `labwc` usa, tem
@@ -63,9 +63,13 @@ janela nunca aparece. O registro do protocolo na VM mostra essa ordem.
 - Atinge qualquer programa X11 na recuperação, nas duas sessões alvo.
 - O projeto original corrigiu no commit `08a9f9f1`, lançado no wlroots 0.20.3. O
   Arch já tem essa versão; o Manjaro estável ainda entrega a 0.20.2.
-- Nada neste repositório corrige a causa: o defeito está na biblioteca. A opção
-  `xwaylandPersistence` do `labwc` foi testada, não resolveu e foi descartada.
-- Até a biblioteca chegar, a tela avisa em 15 segundos que nenhuma janela
+- A correção vai no `labwc`, que na edição só a recuperação usa: quando a ligação
+  chega e o desenho já existe, ele mostra a janela. O pacote é o
+  `labwc 0.20.3-2.1`, do repositório `packages`; a biblioteca continua a do Manjaro.
+- Trocar a biblioteca foi descartado: ela serve a todos os compositores, e um
+  pacote próprio dela travaria a atualização do sistema quando o Manjaro mudasse
+  uma dependência. A opção `xwaylandPersistence` do `labwc` não resolveu.
+- Com um `labwc` sem a correção, a tela avisa em 15 segundos que nenhuma janela
   apareceu, e “Ver opções” oferece tentar de novo.
 
 ## O que não foi alterado

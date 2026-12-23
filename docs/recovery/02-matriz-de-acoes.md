@@ -1,7 +1,7 @@
 # Matriz de ações
 
 Cada ponto de entrada da Recovery, das telas às janelas companheiras, testado no
-Big WindowMaker em máquina virtual com o pacote final. As evidências (E1 a E19)
+Big WindowMaker em máquina virtual com o pacote final. As evidências (E1 a E21)
 estão descritas em [05-testes-e-evidencias.md](05-testes-e-evidencias.md); os
 números de causa são os de [01-diagnostico.md](01-diagnostico.md).
 
@@ -13,13 +13,12 @@ no pacote antigo.
 
 | Ambiente | Aprovadas | Reprovadas | Bloqueadas | Não testadas | Não se aplicam | Linhas |
 |---|---|---|---|---|---|---|
-| X11 | 90 | 1 | 0 | 0 | 1 | 92 |
-| Wayland | 89 | 1 | 0 | 0 | 2 | 92 |
+| X11 | 91 | 0 | 0 | 0 | 1 | 92 |
+| Wayland | 90 | 0 | 0 | 0 | 2 | 92 |
 
-A reprovação é a de “Preferências do Window Maker”: com o `wlroots0.20 0.20.2` da
-distribuição a janela abriu em 15 de 20 tentativas. Com a correção oficial da
-biblioteca abriu em 40 de 40. A correção não está neste pacote (causa 14 em
-[01-diagnostico.md](01-diagnostico.md)).
+“Preferências do Window Maker” depende do pacote `labwc 0.20.3-2.1`, do repositório
+`packages`: com ele abriu em 40 de 40 tentativas; com o `labwc` da distribuição, em
+15 de 20 (causa 14 em [01-diagnostico.md](01-diagnostico.md)).
 
 O que ficou fora da matriz (computador físico, outras áreas de trabalho) está em
 [05-testes-e-evidencias.md](05-testes-e-evidencias.md).
@@ -63,7 +62,7 @@ O pré-requisito é o pacote. Quando ele falta, o botão continua na tela e abre
 | Programas | [`open_tool`](../../big-recovery/usr/share/big-recovery/big_recovery/window.py#L903) | Abre o Pamac | `pamac-manager` | `pamac-gtk` (opcional) | nenhum | abria atrás da tela de recuperação | causa 7 | E1, E7 | aprovada | aprovada |
 | Drivers | [`open_tool`](../../big-recovery/usr/share/big-recovery/big_recovery/window.py#L903) | Abre o Big Driver Manager | `big-driver-manager` | `biglinux-driver-manager` (opcional) | nenhum | abria atrás da tela de recuperação | causa 7 | E1 | aprovada | aprovada |
 | Informações do computador | [`open_tool`](../../big-recovery/usr/share/big-recovery/big_recovery/window.py#L903) | Abre o Big Hardware Info | `big-hardware-info` | `big-hardware-info` | nenhum | “não instalado” em perfil sem o pacote | causa 6 | E1 | aprovada | aprovada |
-| Preferências do Window Maker | [`open_tool`](../../big-recovery/usr/share/big-recovery/big_recovery/window.py#L903) | Abre as preferências | `WPrefs` | `windowmaker` | nenhum | “Central de controle: não instalado”; depois, janela que às vezes não aparecia | causas 1 e 14 | E1, E18 | reprovada | reprovada |
+| Preferências do Window Maker | [`open_tool`](../../big-recovery/usr/share/big-recovery/big_recovery/window.py#L903) | Abre as preferências | `WPrefs` | `windowmaker` | nenhum | “Central de controle: não instalado”; depois, janela que às vezes não aparecia | causas 1 e 14 | E1, E18 | aprovada | aprovada |
 | Terminal | [`open_tool`](../../big-recovery/usr/share/big-recovery/big_recovery/window.py#L903) | Abre um terminal | `big-wm-terminal`; `ashyterm`; `xterm` | `big-wm-session`, `ashyterm` | nenhum | “não instalado” | causa 1 | E1 | aprovada | aprovada |
 | Leitor de tela | [`toggle_screen_reader`](../../big-recovery/usr/share/big-recovery/big_recovery/window.py#L1081) | Liga ou desliga o leitor | `orca --replace` | `orca` (opcional) | nenhum | sem o Orca, só um aviso que sumia | causa 9 | E14 | aprovada | aprovada |
 
