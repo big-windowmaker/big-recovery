@@ -37,7 +37,10 @@ def nodes(node, depth=0):
 
 
 def is_recovery(pid):
-    return b"big_recovery\0" in Path(f"/proc/{pid}/cmdline").read_bytes()
+    try:
+        return b"big_recovery\0" in Path(f"/proc/{pid}/cmdline").read_bytes()
+    except (FileNotFoundError, ProcessLookupError):
+        return False  # it ended while being read
 
 
 def shown(recovery=True):
@@ -90,14 +93,19 @@ def windows():
 
 
 def processes():
-    return {
-        int(entry.name)
-        for entry in Path("/proc").iterdir()
-        if entry.name.isdigit()
-        and entry.stat().st_uid == os.getuid()
-        # The compositor's: it starts it for the first X11 program.
-        and (entry / "comm").read_text().strip() != "Xwayland"
-    }
+    found = set()
+    for entry in Path("/proc").iterdir():
+        try:
+            # Xwayland is the compositor's, which starts it for the first X11 program.
+            if (
+                entry.name.isdigit()
+                and entry.stat().st_uid == os.getuid()
+                and (entry / "comm").read_text().strip() != "Xwayland"
+            ):
+                found.add(int(entry.name))
+        except (FileNotFoundError, ProcessLookupError):
+            continue  # it ended while being read
+    return found
 
 
 def report(where, name, problem, seen=""):
