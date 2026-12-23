@@ -19,7 +19,7 @@ msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Network settings"
-msgstr ""
+msgstr "Мрежови настройки"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
@@ -33,7 +33,7 @@ msgstr "Терминал"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Window Maker Preferences"
-msgstr ""
+msgstr "Предпочитания на Window Maker"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Control Center"
@@ -56,11 +56,11 @@ msgstr "Информация за компютъра"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Program settings"
-msgstr ""
+msgstr "Настройки на програмите"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Desktop layouts"
-msgstr ""
+msgstr "Оформления на работния плот"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
@@ -69,60 +69,63 @@ msgstr "Освобождаване на място"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Restore points"
-msgstr ""
+msgstr "Точки за възстановяване"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Screen reader"
-msgstr ""
+msgstr "Екранен четец"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "It needs the password of an administrator of this computer."
-msgstr ""
+msgstr "Нужна е паролата на администратор на този компютър."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid ""
 "One of its own components is missing. Finish the update, or install the "
 "program again."
 msgstr ""
+"Липсва един от собствените компоненти на програмата. Довършете "
+"актуализацията или инсталирайте програмата отново."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "A service it depends on is not running. Restart the computer."
 msgstr ""
+"Услуга, от която програмата зависи, не работи. Рестартирайте компютъра."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "It only works in a graphical mode this screen does not offer."
-msgstr ""
+msgstr "Работи само в графичен режим, който този екран не предлага."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "The installed version is too old for this. Update the system."
-msgstr ""
+msgstr "Инсталираната версия е твърде стара за това. Актуализирайте системата."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #, python-format
 msgid "The program stopped by an error of its own (signal %d)."
-msgstr ""
+msgstr "Програмата спря заради собствена грешка (сигнал %d)."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #, python-format
 msgid "The program closed right away with error %d."
-msgstr ""
+msgstr "Програмата се затвори веднага с грешка %d."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "It ended without saying why."
-msgstr ""
+msgstr "Приключи, без да посочи причина."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Another program is installing or updating. Wait for it to finish."
-msgstr ""
+msgstr "Друга програма инсталира или актуализира. Изчакайте я да приключи."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Finish the interrupted update first."
-msgstr ""
+msgstr "Първо довършете прекъснатата актуализация."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Free up space first."
-msgstr ""
+msgstr "Първо освободете място."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
@@ -132,18 +135,20 @@ msgstr "Първо се свържете с интернет."
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "The system has updates waiting. Update it first; then install this."
 msgstr ""
+"Има чакащи актуализации на системата. Първо я актуализирайте, след това "
+"инсталирайте тази програма."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "The program was not found in this computer's repositories."
-msgstr ""
+msgstr "Програмата не е намерена в хранилищата на този компютър."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/widgets.py
 msgid "Show details"
 msgstr "Показване на подробности"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/widgets.py
-msgid "Square code with the address, for a phone camera"
-msgstr ""
+msgid "QR code with the address, for a phone camera"
+msgstr "QR код с адреса, за камерата на телефон"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
 msgid "Password"
@@ -170,39 +175,40 @@ msgstr "Свързване"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Another program is changing the system. Wait for it to finish."
-msgstr ""
+msgstr "Друга програма променя системата. Изчакайте я да приключи."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space to finish the update"
-msgstr ""
+msgstr "Освободете място, за да довършите актуализацията"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space: the disk is almost full"
-msgstr ""
+msgstr "Освободете място: дискът е почти пълен"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Connect to the internet to finish the update"
-msgstr ""
+msgstr "Свържете се с интернет, за да довършите актуализацията"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Finish the update that stopped halfway"
-msgstr ""
+msgstr "Довършете актуализацията, която спря по средата"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This computer is not connected to the internet"
-msgstr ""
+msgstr "Този компютър не е свързан с интернет"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The video card is not being used"
-msgstr ""
+msgstr "Видеокартата не се използва"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Some checks could not be made"
-msgstr ""
+msgstr "Някои проверки не можаха да бъдат направени"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Started from the install media: the installed system was not checked"
 msgstr ""
+"Стартирано от инсталационния носител: инсталираната система не е проверена"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The check found no problems."
@@ -216,7 +222,7 @@ msgstr "Възстановяване на системата"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "The system services do not answer: %s"
-msgstr ""
+msgstr "Системните услуги не отговарят: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back"
@@ -224,45 +230,46 @@ msgstr "Назад"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Check again"
-msgstr ""
+msgstr "Проверка отново"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Looks for problems in the computer again."
-msgstr ""
+msgstr "Търси отново проблеми в компютъра."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "%s (not confirmed)"
-msgstr ""
+msgstr "%s (непотвърдено)"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Desktop to repair: %s"
-msgstr ""
+msgstr "Работен плот за поправка: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop these repairs are for. Click to choose another."
 msgstr ""
+"Работният плот, за който са тези поправки. Щракнете, за да изберете друг."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Desktop to repair"
-msgstr ""
+msgstr "Работен плот за поправка"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Which desktop is having the problem?"
-msgstr ""
+msgstr "Кой работен плот има проблем?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No record of the last login was found on this computer."
-msgstr ""
+msgstr "На този компютър не е намерен запис за последното влизане."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Continue"
-msgstr ""
+msgstr "Продължаване"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Close"
-msgstr ""
+msgstr "Затваряне"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See options"
@@ -335,7 +342,7 @@ msgstr "Проверка…"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Could not check: %s"
-msgstr ""
+msgstr "Не можа да се провери: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
@@ -343,7 +350,7 @@ msgstr "Първо освободете място."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Not checked: started from the install media"
-msgstr ""
+msgstr "Не е проверено: стартирано от инсталационния носител"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -368,7 +375,7 @@ msgstr "Свързано"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Without its driver in this start, as chosen"
-msgstr ""
+msgstr "Без драйвера ѝ при това стартиране, както е избрано"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -394,7 +401,7 @@ msgstr "Няма връзка"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Another program is installing or updating."
-msgstr ""
+msgstr "Друга програма инсталира или актуализира."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -447,7 +454,7 @@ msgstr "За тези, които използват команди."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Turns the screen reader on or off."
-msgstr ""
+msgstr "Включва или изключва екранния четец."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery"
@@ -455,15 +462,15 @@ msgstr "Възстановяване"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Goes back to the recovery screen."
-msgstr ""
+msgstr "Връща към екрана за възстановяване."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Network"
-msgstr ""
+msgstr "Мрежа"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Opens the network settings."
-msgstr ""
+msgstr "Отваря мрежовите настройки."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to login"
@@ -471,7 +478,7 @@ msgstr "Обратно към входа"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Close Recovery"
-msgstr ""
+msgstr "Затваряне на „Възстановяване“"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to the login screen?"
@@ -516,69 +523,73 @@ msgstr "Компютърът отказа: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The system services do not answer."
-msgstr ""
+msgstr "Системните услуги не отговарят."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Opening: %s…"
-msgstr ""
+msgstr "Отваряне: %s…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "No window appeared yet: %s"
-msgstr ""
+msgstr "Още не се е появил прозорец: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "It showed no window after %d seconds."
-msgstr ""
+msgstr "Не показа прозорец след %d секунди."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "%s did not open"
-msgstr ""
+msgstr "Не се отвори: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Try again"
-msgstr ""
+msgstr "Нов опит"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open another program"
-msgstr ""
+msgstr "Отваряне на друга програма"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install…"
-msgstr ""
+msgstr "Инсталиране…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program for this is not installed. It can be installed now, from this "
 "computer's repositories."
 msgstr ""
+"Програмата за това не е инсталирана. Може да се инсталира сега, от "
+"хранилищата на този компютър."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program for this is not installed. It comes with the system: finish the "
 "update, or go back to an earlier day."
 msgstr ""
+"Програмата за това не е инсталирана. Тя идва със системата: довършете "
+"актуализацията или се върнете към по-ранен ден."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Not installed: %s"
-msgstr ""
+msgstr "Не е инсталирано: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Checking what the installation needs…"
-msgstr ""
+msgstr "Проверява се какво е нужно за инсталирането…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Installing: %s"
-msgstr ""
+msgstr "Инсталиране: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Installed. It is ready to open."
-msgstr ""
+msgstr "Инсталирано. Готово е за отваряне."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open"
@@ -586,16 +597,16 @@ msgstr "Отваряне"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "It cannot be installed now"
-msgstr ""
+msgstr "Сега не може да се инсталира"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Update the system"
-msgstr ""
+msgstr "Актуализиране на системата"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Install %s?"
-msgstr ""
+msgstr "Да се инсталира ли %s?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -604,11 +615,13 @@ msgid ""
 msgid_plural ""
 "%(count)d packages from %(source)s, %(size)s to download. Nothing is removed."
 msgstr[0] ""
+"%(count)d пакет от %(source)s, %(size)s за изтегляне. Нищо не се премахва."
 msgstr[1] ""
+"%(count)d пакета от %(source)s, %(size)s за изтегляне. Нищо не се премахва."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install"
-msgstr ""
+msgstr "Инсталиране"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -625,7 +638,7 @@ msgstr "Не изключвайте компютъра."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancelled. Nothing was changed."
-msgstr ""
+msgstr "Отказано. Нищо не е променено."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to start"
@@ -641,15 +654,15 @@ msgstr "Не се получи"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "What the system answered"
-msgstr ""
+msgstr "Какво отговори системата"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Show this screen to someone who can help"
-msgstr ""
+msgstr "Покажете този екран на някого, който може да помогне"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The details below say what was tried."
-msgstr ""
+msgstr "Подробностите по-долу показват какво е опитано."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This needs the password of an administrator of this computer."
@@ -657,7 +670,7 @@ msgstr "Нужна е паролата на администратор на то
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart now?"
-msgstr ""
+msgstr "Да се рестартира ли сега?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart now"
@@ -697,33 +710,35 @@ msgstr "Довършване на актуализацията"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Checking space and connection…"
-msgstr ""
+msgstr "Проверка на мястото и връзката…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This is the live system"
-msgstr ""
+msgstr "Това е Live системата"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "It runs from the installation media and is not updated. Start the installed "
 "system to finish its update."
 msgstr ""
+"Тя работи от инсталационния носител и не се актуализира. Стартирайте "
+"инсталираната система, за да довършите нейната актуализация."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Another program is changing the system"
-msgstr ""
+msgstr "Друга програма променя системата"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Wait for it to finish, then try again."
-msgstr ""
+msgstr "Изчакайте я да приключи и опитайте отново."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space first"
-msgstr ""
+msgstr "Първо освободете място"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Without free space, the update cannot finish."
-msgstr ""
+msgstr "Без свободно място актуализацията не може да завърши."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Connect to the internet first"
@@ -735,7 +750,7 @@ msgstr "Wi-Fi, мрежов кабел или телефон през USB."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The computer could not be checked"
-msgstr ""
+msgstr "Компютърът не можа да бъде проверен"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Finishing the update"
@@ -751,6 +766,9 @@ msgid ""
 "When the screen goes black, the program that makes the video card show the "
 "image may have failed. Try these in order."
 msgstr ""
+"Когато екранът стане черен, може да е отказала програмата, чрез която "
+"видеокартата показва изображението. Опитайте тези възможности една след "
+"друга."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install the video card program again"
@@ -804,14 +822,18 @@ msgid ""
 "Only one system core is installed. Going back to an earlier day also brings "
 "the earlier core."
 msgstr ""
+"Инсталирано е само едно ядро на системата. Връщането към по-ранен ден връща "
+"и по-ранното ядро."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This is the live system: choose it in the menu of its next start."
 msgstr ""
+"Това е Live системата: изберете тази възможност в менюто при следващото ѝ "
+"стартиране."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This computer does not start through GRUB."
-msgstr ""
+msgstr "Този компютър не се стартира чрез GRUB."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -840,24 +862,24 @@ msgstr "По-ранни версии на системата"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "There was nothing to change: the settings are the original ones."
-msgstr ""
+msgstr "Нямаше какво да се променя: настройките са първоначалните."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Undo the last change"
-msgstr ""
+msgstr "Отмяна на последната промяна"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Puts back the settings saved on %s."
-msgstr ""
+msgstr "Връща настройките, запазени на %s."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Undo"
-msgstr ""
+msgstr "Отмяна"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The saved settings are back at the next login."
-msgstr ""
+msgstr "Запазените настройки се връщат при следващото влизане."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -865,15 +887,18 @@ msgid ""
 "Removes the saved resolution, scale, rotation and zoom of %s. The rest of "
 "the desktop stays."
 msgstr ""
+"Премахва запазените резолюция, мащаб, завъртане и увеличение на %s. "
+"Останалата част от работния плот не се променя."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "A copy is kept, and this page can undo it."
-msgstr ""
+msgstr "Пази се копие и промяната може да се отмени от тази страница."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "%s has no saved screen settings: it already uses the recommended size."
 msgstr ""
+"%s няма запазени настройки на екрана: вече използва препоръчания размер."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The image is too big, too small or turned"
@@ -913,41 +938,45 @@ msgstr "Работният плот замръзва или изглежда р�
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Dock, Clip, drawers and workspaces"
-msgstr ""
+msgstr "Dock, Clip, чекмеджета и работни места"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Desktop menu"
-msgstr ""
+msgstr "Меню на работния плот"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Preferences and keyboard shortcuts"
-msgstr ""
+msgstr "Предпочитания и клавишни комбинации"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Window rules and their icons"
-msgstr ""
+msgstr "Правила за прозорците и техните икони"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return the desktop to the original"
-msgstr ""
+msgstr "Връщане на работния плот в първоначалния вид"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "Log out and open System Recovery from the login screen: a desktop in use "
 "writes its settings again when it closes."
 msgstr ""
+"Излезте от сесията и отворете „Възстановяване на системата“ от екрана за "
+"вход: работен плот, който се използва, записва настройките си отново при "
+"затваряне."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only what you choose changes, at the next login."
-msgstr ""
+msgstr "Променя се само това, което изберете, при следващото влизане."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore"
-msgstr ""
+msgstr "Възстановяване"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The chosen parts are the original ones at the next login."
 msgstr ""
+"Избраните части ще бъдат в първоначалния си вид при следващото влизане."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen looks wrong"
@@ -1048,7 +1077,7 @@ msgstr "Отваряне в браузъра на този компютър"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "The browser did not open: %s"
-msgstr ""
+msgstr "Браузърът не се отвори: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Computer report"
@@ -1076,11 +1105,11 @@ msgstr "Запазване във файл"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report was sent. This is its address:"
-msgstr ""
+msgstr "Отчетът е изпратен. Това е адресът му:"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Preparing the report…"
-msgstr ""
+msgstr "Подготовка на отчета…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send the report to filebin.net?"
@@ -1100,27 +1129,29 @@ msgstr "Изпращане"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Sending the report…"
-msgstr ""
+msgstr "Изпращане на отчета…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Report saved: %s"
-msgstr ""
+msgstr "Отчетът е запазен: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "The report failed: %s"
-msgstr ""
+msgstr "Грешка в отчета: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "Cancelled. If part of the report had been sent, filebin.net deletes it after "
 "6 days."
 msgstr ""
+"Отказано. Ако част от отчета е била изпратена, filebin.net я изтрива след 6 "
+"дни."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancelled. Nothing was saved."
-msgstr ""
+msgstr "Отказано. Нищо не е запазено."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be sent."

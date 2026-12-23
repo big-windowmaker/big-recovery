@@ -20,7 +20,7 @@ msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Network settings"
-msgstr ""
+msgstr "Setări de rețea"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
@@ -34,7 +34,7 @@ msgstr "Terminal"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Window Maker Preferences"
-msgstr ""
+msgstr "Preferințe Window Maker"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Control Center"
@@ -57,11 +57,11 @@ msgstr "Informații despre calculator"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Program settings"
-msgstr ""
+msgstr "Setările programelor"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Desktop layouts"
-msgstr ""
+msgstr "Aspecte ale desktopului"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
@@ -70,60 +70,63 @@ msgstr "Eliberează spațiu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Restore points"
-msgstr ""
+msgstr "Puncte de restaurare"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Screen reader"
-msgstr ""
+msgstr "Cititor de ecran"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "It needs the password of an administrator of this computer."
-msgstr ""
+msgstr "Are nevoie de parola unui administrator al acestui calculator."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid ""
 "One of its own components is missing. Finish the update, or install the "
 "program again."
 msgstr ""
+"Lipsește o componentă proprie a programului. Finalizați actualizarea sau "
+"instalați din nou programul."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "A service it depends on is not running. Restart the computer."
-msgstr ""
+msgstr "Un serviciu de care depinde nu rulează. Reporniți calculatorul."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "It only works in a graphical mode this screen does not offer."
-msgstr ""
+msgstr "Funcționează doar într-un mod grafic pe care acest ecran nu îl oferă."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "The installed version is too old for this. Update the system."
 msgstr ""
+"Versiunea instalată este prea veche pentru aceasta. Actualizați sistemul."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #, python-format
 msgid "The program stopped by an error of its own (signal %d)."
-msgstr ""
+msgstr "Programul s-a oprit din cauza unei erori proprii (semnal %d)."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #, python-format
 msgid "The program closed right away with error %d."
-msgstr ""
+msgstr "Programul s-a închis imediat cu eroarea %d."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "It ended without saying why."
-msgstr ""
+msgstr "S-a încheiat fără să spună de ce."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Another program is installing or updating. Wait for it to finish."
-msgstr ""
+msgstr "Un alt program instalează sau actualizează. Așteptați să termine."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Finish the interrupted update first."
-msgstr ""
+msgstr "Finalizați mai întâi actualizarea întreruptă."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Free up space first."
-msgstr ""
+msgstr "Eliberați mai întâi spațiu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
@@ -133,18 +136,21 @@ msgstr "Conectați-vă mai întâi la internet."
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "The system has updates waiting. Update it first; then install this."
 msgstr ""
+"Sistemul are actualizări în așteptare. Actualizați-l mai întâi, apoi "
+"instalați acest program."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "The program was not found in this computer's repositories."
 msgstr ""
+"Programul nu a fost găsit în depozitele de programe ale acestui calculator."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/widgets.py
 msgid "Show details"
 msgstr "Arată detaliile"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/widgets.py
-msgid "Square code with the address, for a phone camera"
-msgstr ""
+msgid "QR code with the address, for a phone camera"
+msgstr "Cod QR cu adresa, pentru camera telefonului"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
 msgid "Password"
@@ -171,39 +177,40 @@ msgstr "Conectează"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Another program is changing the system. Wait for it to finish."
-msgstr ""
+msgstr "Un alt program modifică sistemul. Așteptați să termine."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space to finish the update"
-msgstr ""
+msgstr "Eliberați spațiu pentru a finaliza actualizarea"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space: the disk is almost full"
-msgstr ""
+msgstr "Eliberați spațiu: discul este aproape plin"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Connect to the internet to finish the update"
-msgstr ""
+msgstr "Conectați-vă la internet pentru a finaliza actualizarea"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Finish the update that stopped halfway"
-msgstr ""
+msgstr "Finalizați actualizarea oprită la jumătate"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This computer is not connected to the internet"
-msgstr ""
+msgstr "Acest calculator nu este conectat la internet"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The video card is not being used"
-msgstr ""
+msgstr "Placa video nu este folosită"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Some checks could not be made"
-msgstr ""
+msgstr "Unele verificări nu au putut fi făcute"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Started from the install media: the installed system was not checked"
 msgstr ""
+"Pornit de pe mediul de instalare: sistemul instalat nu a fost verificat"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The check found no problems."
@@ -217,7 +224,7 @@ msgstr "Recuperarea sistemului"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "The system services do not answer: %s"
-msgstr ""
+msgstr "Serviciile sistemului nu răspund: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back"
@@ -225,45 +232,48 @@ msgstr "Înapoi"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Check again"
-msgstr ""
+msgstr "Verifică din nou"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Looks for problems in the computer again."
-msgstr ""
+msgstr "Caută din nou probleme în calculator."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "%s (not confirmed)"
-msgstr ""
+msgstr "%s (neconfirmat)"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Desktop to repair: %s"
-msgstr ""
+msgstr "Desktopul de reparat: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop these repairs are for. Click to choose another."
 msgstr ""
+"Desktopul căruia i se aplică aceste reparații. Faceți clic pentru a alege "
+"altul."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Desktop to repair"
-msgstr ""
+msgstr "Desktopul de reparat"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Which desktop is having the problem?"
-msgstr ""
+msgstr "Ce desktop are problema?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No record of the last login was found on this computer."
 msgstr ""
+"Pe acest calculator nu s-a găsit nicio înregistrare a ultimei autentificări."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Continue"
-msgstr ""
+msgstr "Continuă"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Close"
-msgstr ""
+msgstr "Închide"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See options"
@@ -338,7 +348,7 @@ msgstr "Se verifică…"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Could not check: %s"
-msgstr ""
+msgstr "Nu s-a putut verifica: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
@@ -346,7 +356,7 @@ msgstr "Eliberați spațiu înainte de a continua."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Not checked: started from the install media"
-msgstr ""
+msgstr "Neverificat: pornit de pe mediul de instalare"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -371,7 +381,7 @@ msgstr "Conectat"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Without its driver in this start, as chosen"
-msgstr ""
+msgstr "Fără driverul ei la această pornire, așa cum ați ales"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -397,7 +407,7 @@ msgstr "Fără conexiune"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Another program is installing or updating."
-msgstr ""
+msgstr "Un alt program instalează sau actualizează."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -450,7 +460,7 @@ msgstr "Pentru cei care folosesc comenzi."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Turns the screen reader on or off."
-msgstr ""
+msgstr "Pornește sau oprește cititorul de ecran."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery"
@@ -458,15 +468,15 @@ msgstr "Recuperare"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Goes back to the recovery screen."
-msgstr ""
+msgstr "Revine la ecranul de recuperare."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Network"
-msgstr ""
+msgstr "Rețea"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Opens the network settings."
-msgstr ""
+msgstr "Deschide setările de rețea."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to login"
@@ -474,7 +484,7 @@ msgstr "Înapoi la autentificare"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Close Recovery"
-msgstr ""
+msgstr "Închide Recuperarea"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to the login screen?"
@@ -519,69 +529,73 @@ msgstr "Calculatorul a refuzat: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The system services do not answer."
-msgstr ""
+msgstr "Serviciile sistemului nu răspund."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Opening: %s…"
-msgstr ""
+msgstr "Se deschide: %s…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "No window appeared yet: %s"
-msgstr ""
+msgstr "Nu a apărut încă nicio fereastră: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "It showed no window after %d seconds."
-msgstr ""
+msgstr "Nu a apărut nicio fereastră după %d secunde."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "%s did not open"
-msgstr ""
+msgstr "Nu s-a putut deschide: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Try again"
-msgstr ""
+msgstr "Încearcă din nou"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open another program"
-msgstr ""
+msgstr "Deschide alt program"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install…"
-msgstr ""
+msgstr "Instalează…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program for this is not installed. It can be installed now, from this "
 "computer's repositories."
 msgstr ""
+"Programul pentru aceasta nu este instalat. Poate fi instalat acum, din "
+"depozitele de programe ale acestui calculator."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program for this is not installed. It comes with the system: finish the "
 "update, or go back to an earlier day."
 msgstr ""
+"Programul pentru aceasta nu este instalat. Face parte din sistem: finalizați "
+"actualizarea sau reveniți la o zi anterioară."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Not installed: %s"
-msgstr ""
+msgstr "Neinstalat: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Checking what the installation needs…"
-msgstr ""
+msgstr "Se verifică ce este necesar pentru instalare…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Installing: %s"
-msgstr ""
+msgstr "Se instalează: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Installed. It is ready to open."
-msgstr ""
+msgstr "Instalat. Programul poate fi deschis."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open"
@@ -589,16 +603,16 @@ msgstr "Deschide"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "It cannot be installed now"
-msgstr ""
+msgstr "Nu se poate instala acum"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Update the system"
-msgstr ""
+msgstr "Actualizează sistemul"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Install %s?"
-msgstr ""
+msgstr "Instalați %s?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -607,12 +621,16 @@ msgid ""
 msgid_plural ""
 "%(count)d packages from %(source)s, %(size)s to download. Nothing is removed."
 msgstr[0] ""
+"%(count)d pachet din %(source)s, %(size)s de descărcat. Nu se elimină nimic."
 msgstr[1] ""
+"%(count)d pachete din %(source)s, %(size)s de descărcat. Nu se elimină nimic."
 msgstr[2] ""
+"%(count)d de pachete din %(source)s, %(size)s de descărcat. Nu se elimină "
+"nimic."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install"
-msgstr ""
+msgstr "Instalează"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -629,7 +647,7 @@ msgstr "Nu opriți calculatorul."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancelled. Nothing was changed."
-msgstr ""
+msgstr "Anulat. Nu s-a modificat nimic."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to start"
@@ -645,15 +663,15 @@ msgstr "Nu a funcționat"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "What the system answered"
-msgstr ""
+msgstr "Ce a răspuns sistemul"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Show this screen to someone who can help"
-msgstr ""
+msgstr "Arătați acest ecran cuiva care vă poate ajuta"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The details below say what was tried."
-msgstr ""
+msgstr "Detaliile de mai jos arată ce s-a încercat."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This needs the password of an administrator of this computer."
@@ -663,7 +681,7 @@ msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart now?"
-msgstr ""
+msgstr "Reporniți acum?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart now"
@@ -703,33 +721,35 @@ msgstr "Finalizează actualizarea"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Checking space and connection…"
-msgstr ""
+msgstr "Se verifică spațiul și conexiunea…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This is the live system"
-msgstr ""
+msgstr "Acesta este sistemul live"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "It runs from the installation media and is not updated. Start the installed "
 "system to finish its update."
 msgstr ""
+"Rulează de pe mediul de instalare și nu se actualizează. Porniți sistemul "
+"instalat pentru a-i finaliza actualizarea."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Another program is changing the system"
-msgstr ""
+msgstr "Un alt program modifică sistemul"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Wait for it to finish, then try again."
-msgstr ""
+msgstr "Așteptați să termine, apoi încercați din nou."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space first"
-msgstr ""
+msgstr "Eliberați mai întâi spațiu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Without free space, the update cannot finish."
-msgstr ""
+msgstr "Fără spațiu liber, actualizarea nu se poate finaliza."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Connect to the internet first"
@@ -741,7 +761,7 @@ msgstr "Wi-Fi, un cablu de rețea sau un telefon prin USB."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The computer could not be checked"
-msgstr ""
+msgstr "Calculatorul nu a putut fi verificat"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Finishing the update"
@@ -756,6 +776,9 @@ msgid ""
 "When the screen goes black, the program that makes the video card show the "
 "image may have failed. Try these in order."
 msgstr ""
+"Când ecranul devine negru, este posibil ca programul care face placa video "
+"să afișeze imaginea să nu mai funcționeze. Încercați aceste opțiuni în "
+"ordine."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install the video card program again"
@@ -808,14 +831,18 @@ msgid ""
 "Only one system core is installed. Going back to an earlier day also brings "
 "the earlier core."
 msgstr ""
+"Este instalat un singur nucleu al sistemului. Revenirea la o zi anterioară "
+"aduce înapoi și nucleul anterior."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This is the live system: choose it in the menu of its next start."
 msgstr ""
+"Acesta este sistemul live: alegeți opțiunea în meniul lui la următoarea "
+"pornire."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This computer does not start through GRUB."
-msgstr ""
+msgstr "Acest calculator nu pornește prin GRUB."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -844,24 +871,24 @@ msgstr "Versiuni anterioare ale sistemului"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "There was nothing to change: the settings are the original ones."
-msgstr ""
+msgstr "Nu era nimic de modificat: setările sunt cele originale."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Undo the last change"
-msgstr ""
+msgstr "Anulează ultima modificare"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Puts back the settings saved on %s."
-msgstr ""
+msgstr "Pune la loc setările salvate pe %s."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Undo"
-msgstr ""
+msgstr "Anulează"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The saved settings are back at the next login."
-msgstr ""
+msgstr "Setările salvate revin la următoarea autentificare."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -869,15 +896,19 @@ msgid ""
 "Removes the saved resolution, scale, rotation and zoom of %s. The rest of "
 "the desktop stays."
 msgstr ""
+"Elimină rezoluția, scalarea, rotația și mărirea salvate pentru %s. Restul "
+"desktopului rămâne așa cum este."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "A copy is kept, and this page can undo it."
 msgstr ""
+"Se păstrează o copie, iar modificarea poate fi anulată din această pagină."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "%s has no saved screen settings: it already uses the recommended size."
 msgstr ""
+"%s nu are setări de ecran salvate: folosește deja dimensiunea recomandată."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The image is too big, too small or turned"
@@ -917,41 +948,43 @@ msgstr "Desktopul se blochează sau arată dezordonat"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Dock, Clip, drawers and workspaces"
-msgstr ""
+msgstr "Dock, Clip, sertare și spații de lucru"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Desktop menu"
-msgstr ""
+msgstr "Meniul desktopului"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Preferences and keyboard shortcuts"
-msgstr ""
+msgstr "Preferințe și scurtături de tastatură"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Window rules and their icons"
-msgstr ""
+msgstr "Regulile ferestrelor și pictogramele lor"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return the desktop to the original"
-msgstr ""
+msgstr "Readuce desktopul la original"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "Log out and open System Recovery from the login screen: a desktop in use "
 "writes its settings again when it closes."
 msgstr ""
+"Deconectați-vă și deschideți Recuperarea sistemului din ecranul de "
+"autentificare: un desktop în uz își scrie din nou setările când se închide."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only what you choose changes, at the next login."
-msgstr ""
+msgstr "Se modifică doar ce alegeți, la următoarea autentificare."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore"
-msgstr ""
+msgstr "Restaurează"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The chosen parts are the original ones at the next login."
-msgstr ""
+msgstr "Părțile alese revin la original la următoarea autentificare."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen looks wrong"
@@ -1054,7 +1087,7 @@ msgstr "Deschide în browserul acestui calculator"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "The browser did not open: %s"
-msgstr ""
+msgstr "Browserul nu s-a deschis: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Computer report"
@@ -1082,11 +1115,11 @@ msgstr "Salvează într-un fișier"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report was sent. This is its address:"
-msgstr ""
+msgstr "Raportul a fost trimis. Aceasta este adresa lui:"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Preparing the report…"
-msgstr ""
+msgstr "Se pregătește raportul…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send the report to filebin.net?"
@@ -1106,27 +1139,29 @@ msgstr "Trimite"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Sending the report…"
-msgstr ""
+msgstr "Se trimite raportul…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Report saved: %s"
-msgstr ""
+msgstr "Raport salvat: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "The report failed: %s"
-msgstr ""
+msgstr "Raportul a eșuat: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "Cancelled. If part of the report had been sent, filebin.net deletes it after "
 "6 days."
 msgstr ""
+"Anulat. Dacă o parte din raport a fost deja trimisă, filebin.net o șterge "
+"după 6 zile."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancelled. Nothing was saved."
-msgstr ""
+msgstr "Anulat. Nu s-a salvat nimic."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be sent."

@@ -19,7 +19,7 @@ msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Network settings"
-msgstr ""
+msgstr "Netstillingar"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
@@ -33,7 +33,7 @@ msgstr "Útstöð"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Window Maker Preferences"
-msgstr ""
+msgstr "Stillingar Window Maker"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Control Center"
@@ -56,11 +56,11 @@ msgstr "Upplýsingar um tölvuna"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Program settings"
-msgstr ""
+msgstr "Forritastillingar"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Desktop layouts"
-msgstr ""
+msgstr "Útlit skjáborðs"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
@@ -69,60 +69,62 @@ msgstr "Losa pláss"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Restore points"
-msgstr ""
+msgstr "Endurheimtarpunktar"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Screen reader"
-msgstr ""
+msgstr "Skjálesari"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "It needs the password of an administrator of this computer."
-msgstr ""
+msgstr "Til þess þarf lykilorð kerfisstjóra þessarar tölvu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid ""
 "One of its own components is missing. Finish the update, or install the "
 "program again."
 msgstr ""
+"Einn af eigin hlutum forritsins vantar. Ljúktu uppfærslunni eða settu "
+"forritið upp aftur."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "A service it depends on is not running. Restart the computer."
-msgstr ""
+msgstr "Þjónusta sem það þarf á að halda er ekki í gangi. Endurræstu tölvuna."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "It only works in a graphical mode this screen does not offer."
-msgstr ""
+msgstr "Það virkar aðeins í myndrænum ham sem þessi skjár býður ekki upp á."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "The installed version is too old for this. Update the system."
-msgstr ""
+msgstr "Uppsetta útgáfan er of gömul fyrir þetta. Uppfærðu kerfið."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #, python-format
 msgid "The program stopped by an error of its own (signal %d)."
-msgstr ""
+msgstr "Forritið stöðvaðist vegna eigin villu (merki %d)."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #, python-format
 msgid "The program closed right away with error %d."
-msgstr ""
+msgstr "Forritið lokaðist strax með villu %d."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "It ended without saying why."
-msgstr ""
+msgstr "Því lauk án þess að ástæða væri gefin upp."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Another program is installing or updating. Wait for it to finish."
-msgstr ""
+msgstr "Annað forrit er að setja upp eða uppfæra. Bíddu þar til því er lokið."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Finish the interrupted update first."
-msgstr ""
+msgstr "Ljúktu fyrst uppfærslunni sem var rofin."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Free up space first."
-msgstr ""
+msgstr "Losaðu fyrst pláss."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
@@ -132,18 +134,20 @@ msgstr "Tengstu fyrst við internetið."
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "The system has updates waiting. Update it first; then install this."
 msgstr ""
+"Uppfærslur fyrir kerfið bíða. Uppfærðu það fyrst og settu síðan þetta forrit "
+"upp."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "The program was not found in this computer's repositories."
-msgstr ""
+msgstr "Forritið fannst ekki í hugbúnaðarsöfnum þessarar tölvu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/widgets.py
 msgid "Show details"
 msgstr "Sýna nánar"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/widgets.py
-msgid "Square code with the address, for a phone camera"
-msgstr ""
+msgid "QR code with the address, for a phone camera"
+msgstr "QR-kóði með vistfanginu, fyrir myndavél símans"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
 msgid "Password"
@@ -170,39 +174,39 @@ msgstr "Tengjast"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Another program is changing the system. Wait for it to finish."
-msgstr ""
+msgstr "Annað forrit er að breyta kerfinu. Bíddu þar til því er lokið."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space to finish the update"
-msgstr ""
+msgstr "Losaðu pláss til að ljúka uppfærslunni"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space: the disk is almost full"
-msgstr ""
+msgstr "Losaðu pláss: diskurinn er næstum fullur"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Connect to the internet to finish the update"
-msgstr ""
+msgstr "Tengstu við internetið til að ljúka uppfærslunni"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Finish the update that stopped halfway"
-msgstr ""
+msgstr "Ljúktu uppfærslunni sem stöðvaðist í miðjum klíðum"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This computer is not connected to the internet"
-msgstr ""
+msgstr "Þessi tölva er ekki tengd við internetið"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The video card is not being used"
-msgstr ""
+msgstr "Skjákortið er ekki í notkun"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Some checks could not be made"
-msgstr ""
+msgstr "Ekki var hægt að athuga allt"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Started from the install media: the installed system was not checked"
-msgstr ""
+msgstr "Ræst af uppsetningarmiðlinum: uppsetta kerfið var ekki athugað"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The check found no problems."
@@ -216,7 +220,7 @@ msgstr "Kerfisendurheimt"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "The system services do not answer: %s"
-msgstr ""
+msgstr "Kerfisþjónusturnar svara ekki: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back"
@@ -224,45 +228,45 @@ msgstr "Til baka"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Check again"
-msgstr ""
+msgstr "Athuga aftur"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Looks for problems in the computer again."
-msgstr ""
+msgstr "Leitar aftur að vandamálum í tölvunni."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "%s (not confirmed)"
-msgstr ""
+msgstr "%s (óstaðfest)"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Desktop to repair: %s"
-msgstr ""
+msgstr "Skjáborð sem á að gera við: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop these repairs are for. Click to choose another."
-msgstr ""
+msgstr "Skjáborðið sem þessar viðgerðir eiga við. Smelltu til að velja annað."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Desktop to repair"
-msgstr ""
+msgstr "Skjáborð sem á að gera við"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Which desktop is having the problem?"
-msgstr ""
+msgstr "Á hvaða skjáborði er vandamálið?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No record of the last login was found on this computer."
-msgstr ""
+msgstr "Engar upplýsingar um síðustu innskráningu fundust á þessari tölvu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Continue"
-msgstr ""
+msgstr "Halda áfram"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Close"
-msgstr ""
+msgstr "Loka"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See options"
@@ -336,7 +340,7 @@ msgstr "Athugar…"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Could not check: %s"
-msgstr ""
+msgstr "Ekki tókst að athuga: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
@@ -344,7 +348,7 @@ msgstr "Losaðu pláss áður en þú heldur áfram."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Not checked: started from the install media"
-msgstr ""
+msgstr "Ekki athugað: ræst af uppsetningarmiðlinum"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -369,7 +373,7 @@ msgstr "Tengt"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Without its driver in this start, as chosen"
-msgstr ""
+msgstr "Án rekilsins í þessari ræsingu, eins og valið var"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -395,7 +399,7 @@ msgstr "Engin tenging"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Another program is installing or updating."
-msgstr ""
+msgstr "Annað forrit er að setja upp eða uppfæra."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -448,7 +452,7 @@ msgstr "Fyrir þá sem nota skipanir."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Turns the screen reader on or off."
-msgstr ""
+msgstr "Kveikir eða slekkur á skjálesaranum."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery"
@@ -456,15 +460,15 @@ msgstr "Endurheimt"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Goes back to the recovery screen."
-msgstr ""
+msgstr "Fer aftur á endurheimtarskjáinn."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Network"
-msgstr ""
+msgstr "Net"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Opens the network settings."
-msgstr ""
+msgstr "Opnar netstillingarnar."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to login"
@@ -472,7 +476,7 @@ msgstr "Aftur í innskráningu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Close Recovery"
-msgstr ""
+msgstr "Loka Endurheimt"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to the login screen?"
@@ -517,69 +521,73 @@ msgstr "Tölvan hafnaði: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The system services do not answer."
-msgstr ""
+msgstr "Kerfisþjónusturnar svara ekki."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Opening: %s…"
-msgstr ""
+msgstr "Opnar: %s…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "No window appeared yet: %s"
-msgstr ""
+msgstr "Enginn gluggi hefur birst ennþá: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "It showed no window after %d seconds."
-msgstr ""
+msgstr "Enginn gluggi birtist eftir %d sekúndur."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "%s did not open"
-msgstr ""
+msgstr "Ekki tókst að opna: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Try again"
-msgstr ""
+msgstr "Reyna aftur"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open another program"
-msgstr ""
+msgstr "Opna annað forrit"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install…"
-msgstr ""
+msgstr "Setja upp…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program for this is not installed. It can be installed now, from this "
 "computer's repositories."
 msgstr ""
+"Forritið fyrir þetta er ekki uppsett. Hægt er að setja það upp núna úr "
+"hugbúnaðarsöfnum þessarar tölvu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program for this is not installed. It comes with the system: finish the "
 "update, or go back to an earlier day."
 msgstr ""
+"Forritið fyrir þetta er ekki uppsett. Það fylgir kerfinu: ljúktu "
+"uppfærslunni eða farðu aftur til fyrri dags."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Not installed: %s"
-msgstr ""
+msgstr "Ekki uppsett: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Checking what the installation needs…"
-msgstr ""
+msgstr "Athugar hvað þarf fyrir uppsetninguna…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Installing: %s"
-msgstr ""
+msgstr "Setur upp: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Installed. It is ready to open."
-msgstr ""
+msgstr "Uppsett. Nú er hægt að opna forritið."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open"
@@ -587,16 +595,16 @@ msgstr "Opna"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "It cannot be installed now"
-msgstr ""
+msgstr "Ekki er hægt að setja það upp núna"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Update the system"
-msgstr ""
+msgstr "Uppfæra kerfið"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Install %s?"
-msgstr ""
+msgstr "Setja upp %s?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -605,11 +613,13 @@ msgid ""
 msgid_plural ""
 "%(count)d packages from %(source)s, %(size)s to download. Nothing is removed."
 msgstr[0] ""
+"%(count)d pakki úr %(source)s, %(size)s til niðurhals. Ekkert er fjarlægt."
 msgstr[1] ""
+"%(count)d pakkar úr %(source)s, %(size)s til niðurhals. Ekkert er fjarlægt."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install"
-msgstr ""
+msgstr "Setja upp"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -626,7 +636,7 @@ msgstr "Ekki slökkva á tölvunni."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancelled. Nothing was changed."
-msgstr ""
+msgstr "Hætt við. Engu var breytt."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to start"
@@ -642,15 +652,15 @@ msgstr "Það tókst ekki"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "What the system answered"
-msgstr ""
+msgstr "Svar kerfisins"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Show this screen to someone who can help"
-msgstr ""
+msgstr "Sýndu þennan skjá einhverjum sem getur hjálpað"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The details below say what was tried."
-msgstr ""
+msgstr "Hér fyrir neðan sést hvað var reynt."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This needs the password of an administrator of this computer."
@@ -658,7 +668,7 @@ msgstr "Til þess þarf lykilorð kerfisstjóra á þessari tölvu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart now?"
-msgstr ""
+msgstr "Endurræsa núna?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart now"
@@ -697,33 +707,35 @@ msgstr "Ljúka uppfærslu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Checking space and connection…"
-msgstr ""
+msgstr "Athugar pláss og tengingu…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This is the live system"
-msgstr ""
+msgstr "Þetta er live-kerfið"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "It runs from the installation media and is not updated. Start the installed "
 "system to finish its update."
 msgstr ""
+"Það keyrir af uppsetningarmiðlinum og er ekki uppfært. Ræstu uppsetta kerfið "
+"til að ljúka uppfærslu þess."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Another program is changing the system"
-msgstr ""
+msgstr "Annað forrit er að breyta kerfinu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Wait for it to finish, then try again."
-msgstr ""
+msgstr "Bíddu þar til því er lokið og reyndu svo aftur."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space first"
-msgstr ""
+msgstr "Losaðu fyrst pláss"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Without free space, the update cannot finish."
-msgstr ""
+msgstr "Án lauss pláss er ekki hægt að ljúka uppfærslunni."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Connect to the internet first"
@@ -735,7 +747,7 @@ msgstr "Wi-Fi, netsnúra eða sími um USB."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The computer could not be checked"
-msgstr ""
+msgstr "Ekki tókst að athuga tölvuna"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Finishing the update"
@@ -750,6 +762,8 @@ msgid ""
 "When the screen goes black, the program that makes the video card show the "
 "image may have failed. Try these in order."
 msgstr ""
+"Þegar skjárinn verður svartur getur verið að forritið sem lætur skjákortið "
+"birta myndina hafi bilað. Prófaðu þessa valkosti í röð."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install the video card program again"
@@ -798,14 +812,18 @@ msgid ""
 "Only one system core is installed. Going back to an earlier day also brings "
 "the earlier core."
 msgstr ""
+"Aðeins einn kerfiskjarni er uppsettur. Ef þú ferð aftur til fyrri dags kemur "
+"eldri kjarninn líka til baka."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This is the live system: choose it in the menu of its next start."
 msgstr ""
+"Þetta er live-kerfið: veldu þennan valkost í valmyndinni næst þegar það "
+"ræsist."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This computer does not start through GRUB."
-msgstr ""
+msgstr "Þessi tölva ræsist ekki með GRUB."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -834,24 +852,24 @@ msgstr "Eldri útgáfur kerfisins"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "There was nothing to change: the settings are the original ones."
-msgstr ""
+msgstr "Engu þurfti að breyta: stillingarnar eru þær upprunalegu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Undo the last change"
-msgstr ""
+msgstr "Afturkalla síðustu breytingu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Puts back the settings saved on %s."
-msgstr ""
+msgstr "Setur aftur inn stillingarnar sem voru vistaðar %s."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Undo"
-msgstr ""
+msgstr "Afturkalla"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The saved settings are back at the next login."
-msgstr ""
+msgstr "Vistuðu stillingarnar taka aftur gildi við næstu innskráningu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -859,15 +877,19 @@ msgid ""
 "Removes the saved resolution, scale, rotation and zoom of %s. The rest of "
 "the desktop stays."
 msgstr ""
+"Fjarlægir vistaða upplausn, kvörðun, snúning og aðdrátt fyrir %s. Annað á "
+"skjáborðinu helst óbreytt."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "A copy is kept, and this page can undo it."
-msgstr ""
+msgstr "Afrit er geymt og hægt er að afturkalla breytinguna á þessari síðu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "%s has no saved screen settings: it already uses the recommended size."
 msgstr ""
+"%s er ekki með neinar vistaðar skjástillingar: ráðlögð stærð er þegar í "
+"notkun."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The image is too big, too small or turned"
@@ -907,41 +929,43 @@ msgstr "Skjáborðið frýs eða lítur út fyrir að vera í óreiðu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Dock, Clip, drawers and workspaces"
-msgstr ""
+msgstr "Dock, Clip, skúffur og vinnusvæði"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Desktop menu"
-msgstr ""
+msgstr "Valmynd skjáborðs"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Preferences and keyboard shortcuts"
-msgstr ""
+msgstr "Kjörstillingar og flýtilyklar"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Window rules and their icons"
-msgstr ""
+msgstr "Gluggareglur og táknmyndir þeirra"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return the desktop to the original"
-msgstr ""
+msgstr "Færa skjáborðið aftur í upprunalegt horf"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "Log out and open System Recovery from the login screen: a desktop in use "
 "writes its settings again when it closes."
 msgstr ""
+"Skráðu þig út og opnaðu Kerfisendurheimt af innskráningarskjánum: skjáborð "
+"sem er í notkun skrifar stillingar sínar aftur þegar því er lokað."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only what you choose changes, at the next login."
-msgstr ""
+msgstr "Aðeins það sem þú velur breytist, við næstu innskráningu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore"
-msgstr ""
+msgstr "Endurheimta"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The chosen parts are the original ones at the next login."
-msgstr ""
+msgstr "Valdir hlutar verða aftur í upprunalegu horfi við næstu innskráningu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen looks wrong"
@@ -1041,7 +1065,7 @@ msgstr "Opna í vafra þessarar tölvu"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "The browser did not open: %s"
-msgstr ""
+msgstr "Vafrinn opnaðist ekki: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Computer report"
@@ -1069,11 +1093,11 @@ msgstr "Vista í skrá"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report was sent. This is its address:"
-msgstr ""
+msgstr "Skýrslan var send. Þetta er vistfang hennar:"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Preparing the report…"
-msgstr ""
+msgstr "Undirbýr skýrsluna…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send the report to filebin.net?"
@@ -1093,27 +1117,29 @@ msgstr "Senda"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Sending the report…"
-msgstr ""
+msgstr "Sendir skýrsluna…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Report saved: %s"
-msgstr ""
+msgstr "Skýrsla vistuð: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "The report failed: %s"
-msgstr ""
+msgstr "Skýrslan mistókst: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "Cancelled. If part of the report had been sent, filebin.net deletes it after "
 "6 days."
 msgstr ""
+"Hætt við. Ef hluti skýrslunnar náði að sendast eyðir filebin.net honum eftir "
+"6 daga."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancelled. Nothing was saved."
-msgstr ""
+msgstr "Hætt við. Ekkert var vistað."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be sent."

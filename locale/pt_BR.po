@@ -148,8 +148,8 @@ msgid "Show details"
 msgstr "Mostrar detalhes"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/widgets.py
-msgid "Square code with the address, for a phone camera"
-msgstr "Código quadrado com o endereço, para a câmera do celular"
+msgid "QR code with the address, for a phone camera"
+msgstr "Código QR com o endereço, para a câmera do celular"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
 msgid "Password"

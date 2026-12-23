@@ -20,7 +20,7 @@ msgstr ""
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Network settings"
-msgstr ""
+msgstr "Mrežne postavke"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
@@ -34,7 +34,7 @@ msgstr "Terminal"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Window Maker Preferences"
-msgstr ""
+msgstr "Postavke za Window Maker"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Control Center"
@@ -57,11 +57,11 @@ msgstr "Podaci o računalu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Program settings"
-msgstr ""
+msgstr "Postavke programa"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Desktop layouts"
-msgstr ""
+msgstr "Izgledi radne površine"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
@@ -70,60 +70,62 @@ msgstr "Oslobodi prostor"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Restore points"
-msgstr ""
+msgstr "Točke vraćanja"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Screen reader"
-msgstr ""
+msgstr "Čitač zaslona"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "It needs the password of an administrator of this computer."
-msgstr ""
+msgstr "Potrebna je lozinka administratora ovog računala."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid ""
 "One of its own components is missing. Finish the update, or install the "
 "program again."
 msgstr ""
+"Nedostaje jedan od dijelova samog programa. Dovršite ažuriranje ili ponovno "
+"instalirajte program."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "A service it depends on is not running. Restart the computer."
-msgstr ""
+msgstr "Usluga o kojoj program ovisi ne radi. Ponovno pokrenite računalo."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "It only works in a graphical mode this screen does not offer."
-msgstr ""
+msgstr "Radi samo u grafičkom načinu koji ovaj zaslon ne nudi."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "The installed version is too old for this. Update the system."
-msgstr ""
+msgstr "Instalirana verzija prestara je za ovo. Ažurirajte sustav."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #, python-format
 msgid "The program stopped by an error of its own (signal %d)."
-msgstr ""
+msgstr "Program se zaustavio zbog vlastite pogreške (signal %d)."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #, python-format
 msgid "The program closed right away with error %d."
-msgstr ""
+msgstr "Program se odmah zatvorio s pogreškom %d."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "It ended without saying why."
-msgstr ""
+msgstr "Završilo je bez navedenog razloga."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Another program is installing or updating. Wait for it to finish."
-msgstr ""
+msgstr "Drugi program upravo instalira ili ažurira. Pričekajte da završi."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Finish the interrupted update first."
-msgstr ""
+msgstr "Najprije dovršite prekinuto ažuriranje."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "Free up space first."
-msgstr ""
+msgstr "Najprije oslobodite prostor."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
@@ -133,18 +135,20 @@ msgstr "Najprije se povežite na internet."
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "The system has updates waiting. Update it first; then install this."
 msgstr ""
+"Sustav ima ažuriranja na čekanju. Najprije ga ažurirajte, a zatim "
+"instalirajte ovaj program."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/tools.py
 msgid "The program was not found in this computer's repositories."
-msgstr ""
+msgstr "Program nije pronađen u repozitorijima ovog računala."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/widgets.py
 msgid "Show details"
 msgstr "Prikaži pojedinosti"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/widgets.py
-msgid "Square code with the address, for a phone camera"
-msgstr ""
+msgid "QR code with the address, for a phone camera"
+msgstr "QR kôd s adresom, za kameru telefona"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
 msgid "Password"
@@ -171,39 +175,39 @@ msgstr "Poveži"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Another program is changing the system. Wait for it to finish."
-msgstr ""
+msgstr "Drugi program upravo mijenja sustav. Pričekajte da završi."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space to finish the update"
-msgstr ""
+msgstr "Oslobodite prostor da biste dovršili ažuriranje"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space: the disk is almost full"
-msgstr ""
+msgstr "Oslobodite prostor: disk je gotovo pun"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Connect to the internet to finish the update"
-msgstr ""
+msgstr "Povežite se na internet da biste dovršili ažuriranje"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Finish the update that stopped halfway"
-msgstr ""
+msgstr "Dovršite ažuriranje koje je stalo na pola puta"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This computer is not connected to the internet"
-msgstr ""
+msgstr "Ovo računalo nije povezano na internet"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The video card is not being used"
-msgstr ""
+msgstr "Grafička kartica se ne koristi"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Some checks could not be made"
-msgstr ""
+msgstr "Neke provjere nije bilo moguće obaviti"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Started from the install media: the installed system was not checked"
-msgstr ""
+msgstr "Pokrenuto s instalacijskog medija: instalirani sustav nije provjeren"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The check found no problems."
@@ -217,7 +221,7 @@ msgstr "Oporavak sustava"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "The system services do not answer: %s"
-msgstr ""
+msgstr "Usluge sustava ne odgovaraju: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back"
@@ -225,45 +229,46 @@ msgstr "Natrag"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Check again"
-msgstr ""
+msgstr "Provjeri ponovno"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Looks for problems in the computer again."
-msgstr ""
+msgstr "Ponovno traži probleme na računalu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "%s (not confirmed)"
-msgstr ""
+msgstr "%s (nije potvrđeno)"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Desktop to repair: %s"
-msgstr ""
+msgstr "Radna površina za popravak: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop these repairs are for. Click to choose another."
 msgstr ""
+"Radna površina na koju se odnose ovi popravci. Kliknite za odabir druge."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Desktop to repair"
-msgstr ""
+msgstr "Radna površina za popravak"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Which desktop is having the problem?"
-msgstr ""
+msgstr "S kojom radnom površinom imate problem?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No record of the last login was found on this computer."
-msgstr ""
+msgstr "Na ovom računalu nije pronađen zapis o posljednjoj prijavi."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Continue"
-msgstr ""
+msgstr "Nastavi"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Close"
-msgstr ""
+msgstr "Zatvori"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See options"
@@ -336,7 +341,7 @@ msgstr "Provjera…"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Could not check: %s"
-msgstr ""
+msgstr "Nije moguće provjeriti: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
@@ -344,7 +349,7 @@ msgstr "Najprije oslobodite prostor."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Not checked: started from the install media"
-msgstr ""
+msgstr "Nije provjereno: pokrenuto s instalacijskog medija"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -369,7 +374,7 @@ msgstr "Povezano"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Without its driver in this start, as chosen"
-msgstr ""
+msgstr "Pri ovom pokretanju bez upravljačkog programa, kako je odabrano"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -395,7 +400,7 @@ msgstr "Nema veze"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Another program is installing or updating."
-msgstr ""
+msgstr "Drugi program upravo instalira ili ažurira."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -448,7 +453,7 @@ msgstr "Za one koji koriste naredbe."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Turns the screen reader on or off."
-msgstr ""
+msgstr "Uključuje ili isključuje čitač zaslona."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery"
@@ -456,15 +461,15 @@ msgstr "Oporavak"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Goes back to the recovery screen."
-msgstr ""
+msgstr "Vraća se na zaslon oporavka."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Network"
-msgstr ""
+msgstr "Mreža"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Opens the network settings."
-msgstr ""
+msgstr "Otvara mrežne postavke."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to login"
@@ -472,7 +477,7 @@ msgstr "Natrag na prijavu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Close Recovery"
-msgstr ""
+msgstr "Zatvori Oporavak"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to the login screen?"
@@ -517,69 +522,73 @@ msgstr "Računalo je odbilo: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The system services do not answer."
-msgstr ""
+msgstr "Usluge sustava ne odgovaraju."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Opening: %s…"
-msgstr ""
+msgstr "Otvaranje: %s…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "No window appeared yet: %s"
-msgstr ""
+msgstr "Još se nije pojavio nijedan prozor: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "It showed no window after %d seconds."
-msgstr ""
+msgstr "Ni nakon %d sekundi nije se pojavio nijedan prozor."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "%s did not open"
-msgstr ""
+msgstr "Nije se otvorilo: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Try again"
-msgstr ""
+msgstr "Pokušaj ponovno"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open another program"
-msgstr ""
+msgstr "Otvori drugi program"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install…"
-msgstr ""
+msgstr "Instaliraj…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program for this is not installed. It can be installed now, from this "
 "computer's repositories."
 msgstr ""
+"Program potreban za ovo nije instaliran. Možete ga instalirati sada, iz "
+"repozitorija ovog računala."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "The program for this is not installed. It comes with the system: finish the "
 "update, or go back to an earlier day."
 msgstr ""
+"Program potreban za ovo nije instaliran. Dolazi sa sustavom: dovršite "
+"ažuriranje ili se vratite na raniji dan."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Not installed: %s"
-msgstr ""
+msgstr "Nije instalirano: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Checking what the installation needs…"
-msgstr ""
+msgstr "Provjerava se što je potrebno za instalaciju…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Installing: %s"
-msgstr ""
+msgstr "Instaliranje: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Installed. It is ready to open."
-msgstr ""
+msgstr "Instalirano. Spremno je za otvaranje."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Open"
@@ -587,16 +596,16 @@ msgstr "Otvori"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "It cannot be installed now"
-msgstr ""
+msgstr "Sada se ne može instalirati"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Update the system"
-msgstr ""
+msgstr "Ažuriraj sustav"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Install %s?"
-msgstr ""
+msgstr "Instalirati %s?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -605,12 +614,15 @@ msgid ""
 msgid_plural ""
 "%(count)d packages from %(source)s, %(size)s to download. Nothing is removed."
 msgstr[0] ""
+"%(count)d paket iz %(source)s, za preuzimanje %(size)s. Ništa se ne uklanja."
 msgstr[1] ""
+"%(count)d paketa iz %(source)s, za preuzimanje %(size)s. Ništa se ne uklanja."
 msgstr[2] ""
+"%(count)d paketa iz %(source)s, za preuzimanje %(size)s. Ništa se ne uklanja."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install"
-msgstr ""
+msgstr "Instaliraj"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -627,7 +639,7 @@ msgstr "Ne isključujte računalo."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancelled. Nothing was changed."
-msgstr ""
+msgstr "Otkazano. Ništa nije promijenjeno."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to start"
@@ -643,15 +655,15 @@ msgstr "Nije uspjelo"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "What the system answered"
-msgstr ""
+msgstr "Što je sustav odgovorio"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Show this screen to someone who can help"
-msgstr ""
+msgstr "Pokažite ovaj zaslon nekome tko može pomoći"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The details below say what was tried."
-msgstr ""
+msgstr "Pojedinosti u nastavku govore što je pokušano."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This needs the password of an administrator of this computer."
@@ -659,7 +671,7 @@ msgstr "Za ovo je potrebna lozinka administratora ovog računala."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart now?"
-msgstr ""
+msgstr "Ponovno pokrenuti sada?"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restart now"
@@ -699,33 +711,35 @@ msgstr "Dovrši ažuriranje"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Checking space and connection…"
-msgstr ""
+msgstr "Provjera prostora i veze…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This is the live system"
-msgstr ""
+msgstr "Ovo je live sustav"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "It runs from the installation media and is not updated. Start the installed "
 "system to finish its update."
 msgstr ""
+"Radi s instalacijskog medija i ne ažurira se. Pokrenite instalirani sustav "
+"da biste dovršili njegovo ažuriranje."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Another program is changing the system"
-msgstr ""
+msgstr "Drugi program upravo mijenja sustav"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Wait for it to finish, then try again."
-msgstr ""
+msgstr "Pričekajte da završi, a zatim pokušajte ponovno."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free up space first"
-msgstr ""
+msgstr "Najprije oslobodite prostor"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Without free space, the update cannot finish."
-msgstr ""
+msgstr "Bez slobodnog prostora ažuriranje se ne može dovršiti."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Connect to the internet first"
@@ -737,7 +751,7 @@ msgstr "Wi-Fi, mrežni kabel ili telefon preko USB-a."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The computer could not be checked"
-msgstr ""
+msgstr "Računalo nije bilo moguće provjeriti"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Finishing the update"
@@ -753,6 +767,8 @@ msgid ""
 "When the screen goes black, the program that makes the video card show the "
 "image may have failed. Try these in order."
 msgstr ""
+"Kada zaslon postane crn, možda je zakazao program zahvaljujući kojem "
+"grafička kartica prikazuje sliku. Isprobajte ovo redom."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install the video card program again"
@@ -804,14 +820,18 @@ msgid ""
 "Only one system core is installed. Going back to an earlier day also brings "
 "the earlier core."
 msgstr ""
+"Instalirana je samo jedna jezgra sustava. Povratak na raniji dan vraća i "
+"raniju jezgru."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This is the live system: choose it in the menu of its next start."
 msgstr ""
+"Ovo je live sustav: odaberite to u izborniku pri njegovu sljedećem "
+"pokretanju."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This computer does not start through GRUB."
-msgstr ""
+msgstr "Ovo se računalo ne pokreće putem GRUB-a."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -840,24 +860,24 @@ msgstr "Ranije verzije sustava"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "There was nothing to change: the settings are the original ones."
-msgstr ""
+msgstr "Nije bilo ničega za promijeniti: postavke su izvorne."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Undo the last change"
-msgstr ""
+msgstr "Poništi posljednju promjenu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Puts back the settings saved on %s."
-msgstr ""
+msgstr "Vraća postavke spremljene %s."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Undo"
-msgstr ""
+msgstr "Poništi"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The saved settings are back at the next login."
-msgstr ""
+msgstr "Spremljene postavke vraćaju se pri sljedećoj prijavi."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -865,15 +885,18 @@ msgid ""
 "Removes the saved resolution, scale, rotation and zoom of %s. The rest of "
 "the desktop stays."
 msgstr ""
+"Uklanja spremljenu razlučivost, skaliranje, rotaciju i zumiranje za %s. "
+"Ostatak radne površine ostaje."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "A copy is kept, and this page can undo it."
-msgstr ""
+msgstr "Čuva se kopija i na ovoj se stranici to može poništiti."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "%s has no saved screen settings: it already uses the recommended size."
 msgstr ""
+"%s nema spremljenih postavki zaslona: već koristi preporučenu veličinu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The image is too big, too small or turned"
@@ -913,41 +936,43 @@ msgstr "Radna površina se zamrzava ili izgleda neuredno"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Dock, Clip, drawers and workspaces"
-msgstr ""
+msgstr "Dock, Clip, ladice i radni prostori"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Desktop menu"
-msgstr ""
+msgstr "Izbornik radne površine"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Preferences and keyboard shortcuts"
-msgstr ""
+msgstr "Postavke i tipkovnički prečaci"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Window rules and their icons"
-msgstr ""
+msgstr "Pravila prozora i njihove ikone"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return the desktop to the original"
-msgstr ""
+msgstr "Vrati radnu površinu na izvorno stanje"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "Log out and open System Recovery from the login screen: a desktop in use "
 "writes its settings again when it closes."
 msgstr ""
+"Odjavite se i otvorite Oporavak sustava sa zaslona za prijavu: radna "
+"površina u uporabi pri zatvaranju ponovno zapisuje svoje postavke."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Only what you choose changes, at the next login."
-msgstr ""
+msgstr "Mijenja se samo ono što odaberete, pri sljedećoj prijavi."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore"
-msgstr ""
+msgstr "Vrati"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The chosen parts are the original ones at the next login."
-msgstr ""
+msgstr "Odabrani dijelovi vraćaju se u izvorno stanje pri sljedećoj prijavi."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen looks wrong"
@@ -1048,7 +1073,7 @@ msgstr "Otvori u pregledniku ovog računala"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "The browser did not open: %s"
-msgstr ""
+msgstr "Preglednik se nije otvorio: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Computer report"
@@ -1076,11 +1101,11 @@ msgstr "Spremi u datoteku"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report was sent. This is its address:"
-msgstr ""
+msgstr "Izvještaj je poslan. Ovo je njegova adresa:"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Preparing the report…"
-msgstr ""
+msgstr "Priprema izvještaja…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Send the report to filebin.net?"
@@ -1100,27 +1125,28 @@ msgstr "Pošalji"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Sending the report…"
-msgstr ""
+msgstr "Slanje izvještaja…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Report saved: %s"
-msgstr ""
+msgstr "Izvještaj je spremljen: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "The report failed: %s"
-msgstr ""
+msgstr "Izvještaj nije uspio: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "Cancelled. If part of the report had been sent, filebin.net deletes it after "
 "6 days."
 msgstr ""
+"Otkazano. Ako je dio izvještaja poslan, filebin.net ga briše nakon 6 dana."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Cancelled. Nothing was saved."
-msgstr ""
+msgstr "Otkazano. Ništa nije spremljeno."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The report could not be sent."

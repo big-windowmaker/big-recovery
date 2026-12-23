@@ -207,7 +207,7 @@ def qr_code(text: str) -> Gtk.Widget | None:
     area.set_draw_func(draw)
     area.update_property(
         [Gtk.AccessibleProperty.LABEL],
-        [_("Square code with the address, for a phone camera")],
+        [_("QR code with the address, for a phone camera")],
     )
     return area
 
