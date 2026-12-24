@@ -151,7 +151,7 @@ class TestRootHelper(unittest.TestCase):
     def without_safe_graphics(self):
         """GRUB's menu as its own scripts write it, with no such entry."""
         (self.boot / "grub/grub.cfg").write_text(
-            f"menuentry 'Big' --class big --unrestricted $menuentry_id_option 'gnulinux-simple-{UUID}' {{\n"
+            f"menuentry 'Big' --class big --users '' --unrestricted $menuentry_id_option 'gnulinux-simple-{UUID}' {{\n"
             "\tload_video\n\tlinux\t/vmlinuz root=UUID=x quiet\n\tinitrd\t/initrd\n}\n"
             f"submenu 'More' $menuentry_id_option 'gnulinux-advanced-{UUID}' {{\n}}\n"
             "if [ -f  ${config_directory}/custom.cfg ]; then\n"

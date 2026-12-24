@@ -1665,7 +1665,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 primary=not children,
             )
         )
-        children += self.undo_choice("desktop")
+        # A desktop in use would write over what the undo brings back.
+        if desktop.in_recovery_session():
+            children += self.undo_choice("desktop")
         return page(_("The desktop freezes or looks messy"), *children)
 
     def desktop_parts(self) -> Gtk.Box:

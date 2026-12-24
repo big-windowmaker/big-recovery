@@ -107,9 +107,14 @@ add_safe_graphics() {
 	entry=$(awk -v title="menuentry 'Safe graphics' --id $safe_graphics" '
 		!copying && /^menuentry / && (at = index($0, "$menuentry_id_option '\''gnulinux-simple-")) {
 			copying = 1
-			options = substr($0, 1, at - 1)
-			sub(/.*'\''/, "", options)
-			print title options "{"
+			count = split(substr($0, 1, at - 1), word)
+			for (i = 1; i <= count; i++) {
+				if (word[i] == "--unrestricted")
+					title = title " --unrestricted"
+				else if (word[i] == "--class" && word[i + 1] ~ /^[A-Za-z0-9._+-]+$/)
+					title = title " --class " word[++i]
+			}
+			print title " {"
 			next
 		}
 		!copying { next }

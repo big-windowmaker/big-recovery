@@ -67,7 +67,7 @@ com os processadores ocupados nem em 22 inícios seguidos de clique imediato.
 
 | Verificação | Resultado |
 |---|---|
-| `pytest` no computador | 107 aprovados, 115 subtestes |
+| `pytest` no computador | 109 aprovados, 117 subtestes |
 | Correções desfeitas de propósito (6) | os testes acusaram as 6 |
 | `big-btrfs-snapshot-loop-test`, na VM | 124 aprovados, 0 falhas |
 | `ruff`, `shellcheck`, `desktop-file-validate`, `xmllint`, `git diff --check` | sem aviso |

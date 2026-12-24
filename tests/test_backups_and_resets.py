@@ -72,7 +72,7 @@ class Backups(Home):
         rename = Path.rename
 
         def second_fails(path, target):
-            if target == paths[1]:
+            if path.name == "new" and target == paths[1]:
                 raise PermissionError
             return rename(path, target)
 
@@ -85,10 +85,24 @@ class Backups(Home):
             [path.read_text(encoding="utf-8") for path in paths], ["new a", "new b"]
         )
         self.assertEqual(backups.saved("desktop", "big-wm", self.root), [saved])
+        self.assertEqual(
+            sorted(p.name for p in self.home.iterdir()), ["a", "b", "backups"]
+        )
         backups.restore(saved)
         self.assertEqual(
             [path.read_text(encoding="utf-8") for path in paths], ["old a", "old b"]
         )
+
+    def test_undo_over_a_folder_that_cannot_be_removed(self):
+        folder = self.write("d/kept/inside", "old").parent.parent
+        saved = backups.save("desktop", "big-wm", [folder], self.root)
+        (folder / "kept/inside").write_text("new", encoding="utf-8")
+        (folder / "kept").chmod(0o555)
+        self.addCleanup(
+            lambda: [p.chmod(0o755) for p in self.home.glob("**/kept") if p.is_dir()]
+        )
+        backups.restore(saved)
+        self.assertEqual((folder / "kept/inside").read_text(encoding="utf-8"), "old")
 
     def test_later_changes_leave_the_first_copy_in_reach(self):
         path = self.write("a", "mine")

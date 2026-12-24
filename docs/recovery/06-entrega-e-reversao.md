@@ -47,7 +47,7 @@ script do `repo` montou e assinou um repositório local, com chave descartável,
 pacote estava nele. Os fluxos em si não foram executados no GitHub.
 
 O **wlroots 0.20.3** resolve a causa 14 na origem. Quando o Manjaro o entregar, o
-`labwc` próprio pode sair do `[big-wm]`; até lá, os dois podem conviver, porque a
+`labwc` próprio pode sair do `[big-wm]`, junto com a versão mínima que o `PKGBUILD` pede; até lá, os dois podem conviver, porque a
 correção não faz nada em uma janela que já apareceu.
 
 ## Reverter

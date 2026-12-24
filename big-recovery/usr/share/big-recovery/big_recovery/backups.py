@@ -7,6 +7,7 @@ and a manifest naming where each came from.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import tempfile
 import time
@@ -82,32 +83,38 @@ def remove(path: Path) -> None:
 
 def restore(backup: Backup) -> None:
     """Put the files back. What is in their place now becomes the newest backup,
-    so restoring that one returns to it. The copies all exist beside their places
-    before the first one changes; a failure leaves the files and the backups as
-    they were."""
-    ready = [path.with_name(f".{path.name}.big-recovery") for path in backup.paths]
+    so restoring that one returns to it. Only renames happen between the first
+    file changed and the last; a failure renames them back."""
+    beside: list[Path] = []
+    swapped = []
     present = None
-    changed = []
     try:
-        for number, new in enumerate(ready):
-            new.parent.mkdir(parents=True, exist_ok=True)
-            remove(new)
-            _copy(backup.folder / str(number), new)
-        there = [p for p in backup.paths if p.exists() or p.is_symlink()]
+        for number, path in enumerate(backup.paths):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            folder = tempfile.mkdtemp(prefix=f".{path.name}.", dir=path.parent)
+            beside.append(Path(folder))
+            _copy(backup.folder / str(number), beside[-1] / "new")
+        there = [path for path in backup.paths if os.path.lexists(path)]
         if there:
             present = save(backup.kind, backup.desktop, there, backup.folder.parent)
-        for path, new in zip(backup.paths, ready, strict=True):
-            changed.append(path)
-            remove(path)
-            new.rename(path)
+        for path, folder in zip(backup.paths, beside, strict=True):
+            if path in there:
+                path.rename(folder / "old")
+            swapped.append((path, folder))
+            (folder / "new").rename(path)
     except OSError:
-        for new in ready:
-            remove(new)
-        for path in changed:
-            remove(path)
-            if present and path in present.paths:
-                _copy(present.folder / str(present.paths.index(path)), path)
+        for path, folder in swapped:
+            if os.path.lexists(path):
+                path.rename(folder / "new")
+            if os.path.lexists(folder / "old"):
+                (folder / "old").rename(path)
         if present:
             shutil.rmtree(present.folder)
+        for folder in beside:
+            shutil.rmtree(folder)
         raise
     shutil.rmtree(backup.folder)
+    for folder in beside:
+        # The files are back: what cannot be removed, such as a folder of
+        # root's, does not make this a failure.
+        shutil.rmtree(folder, ignore_errors=True)

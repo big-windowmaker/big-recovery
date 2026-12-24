@@ -1,9 +1,9 @@
 # Matriz de ações
 
 Cada ponto de entrada da Recovery, das telas às janelas companheiras, testado no
-Big WindowMaker em máquina virtual com o pacote final. As evidências (E1 a E23)
-estão descritas em [05-testes-e-evidencias.md](05-testes-e-evidencias.md); os
-números de causa são os de [01-diagnostico.md](01-diagnostico.md).
+Big WindowMaker em máquina virtual, parte com a versão final e parte com
+anteriores. As evidências (E1 a E23) e a versão de cada uma estão em
+[05-testes-e-evidencias.md](05-testes-e-evidencias.md); os números de causa são os de [01-diagnostico.md](01-diagnostico.md).
 
 “X11” e “Wayland” são a área de trabalho em reparo. A tela de recuperação roda
 sempre no `labwc`. “Funcionava” quer dizer que o clique já cumpria o que prometia

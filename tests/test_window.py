@@ -24,7 +24,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 Gtk.init_check()
 DISPLAY = Gdk.Display.get_default() is not None
 if DISPLAY:
-    from big_recovery import actions, checks, desktop, tools, window, windows
+    from big_recovery import actions, backups, checks, desktop, tools, window, windows
 
     app = Adw.Application(
         application_id="br.com.biglinux.Recovery.Test",
@@ -149,6 +149,20 @@ class UnknownDesktop(WindowTest):
         self.assertIsNotNone(self.window.dialog)
         self.assertEqual(self.window.nav.get_visible_page().get_tag(), "home")
         self.window.dialog.force_close()
+
+    def test_undo_waits_for_the_recovery_session(self):
+        self.window.target = desktop.Target(desktop.BIG_WM_X11, True)
+        path = actions.DESKTOP_PARTS[desktop.BIG_WM_X11]["menu"][0]
+        copy = backups.Backup(Path("/none"), "desktop", "big-wm", 0.0, [path])
+        for recovery in (False, True):
+            with (
+                self.subTest(recovery=recovery),
+                mock.patch.object(desktop, "in_recovery_session", lambda r=recovery: r),
+                mock.patch.object(backups, "saved", lambda *_args: [copy]),
+            ):
+                self.window.nav.push(self.window.desktop_page())
+                self.assertEqual(self.says("Undo the last change"), recovery)
+                self.window.nav.pop_to_tag("home")
 
     def test_a_reset_that_fails_says_why(self):
         def broken():
