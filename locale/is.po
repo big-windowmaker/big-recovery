@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 18:41-0300\n"
+"POT-Creation-Date: 2026-12-23 23:59-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -211,6 +211,22 @@ msgstr "Ræst af uppsetningarmiðlinum: uppsetta kerfið var ekki athugað"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The check found no problems."
 msgstr "Athugunin fann engin vandamál."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Dock, Clip, drawers and workspaces"
+msgstr "Dock, Clip, skúffur og vinnusvæði"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Desktop menu"
+msgstr "Valmynd skjáborðs"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Preferences and keyboard shortcuts"
+msgstr "Kjörstillingar og flýtilyklar"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Window rules and their icons"
+msgstr "Gluggareglur og táknmyndir þeirra"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #: locale/big-recovery.desktop.in
@@ -784,6 +800,11 @@ msgid "The image is slower, for this one start only. Restarts the computer."
 msgstr "Myndin er hægari, aðeins í þessari einu ræsingu. Endurræsir tölvuna."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "If the start menu has no such entry, one is added to %s."
+msgstr "Ef ræsivalmyndin hefur ekki slíka færslu er henni bætt við í %s."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Prepare"
 msgstr "Undirbúa"
 
@@ -855,13 +876,17 @@ msgid "There was nothing to change: the settings are the original ones."
 msgstr "Engu þurfti að breyta: stillingarnar eru þær upprunalegu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Undo the last change"
-msgstr "Afturkalla síðustu breytingu"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Puts back the settings saved on %s."
 msgstr "Setur aftur inn stillingarnar sem voru vistaðar %s."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo an earlier change"
+msgstr "Afturkalla eldri breytingu"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo the last change"
+msgstr "Afturkalla síðustu breytingu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Undo"
@@ -926,22 +951,6 @@ msgstr "Færir stillingar forritanna sem þú velur aftur í upprunalegt horf."
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop freezes or looks messy"
 msgstr "Skjáborðið frýs eða lítur út fyrir að vera í óreiðu"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Dock, Clip, drawers and workspaces"
-msgstr "Dock, Clip, skúffur og vinnusvæði"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Desktop menu"
-msgstr "Valmynd skjáborðs"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Preferences and keyboard shortcuts"
-msgstr "Kjörstillingar og flýtilyklar"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Window rules and their icons"
-msgstr "Gluggareglur og táknmyndir þeirra"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return the desktop to the original"

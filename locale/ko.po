@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 18:41-0300\n"
+"POT-Creation-Date: 2026-12-23 23:59-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -215,6 +215,22 @@ msgstr "설치 미디어에서 시작함: 설치된 시스템은 확인하지 �
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The check found no problems."
 msgstr "확인 결과 문제를 찾지 못했습니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Dock, Clip, drawers and workspaces"
+msgstr "Dock, Clip, 서랍, 작업 공간"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Desktop menu"
+msgstr "데스크톱 메뉴"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Preferences and keyboard shortcuts"
+msgstr "기본 설정과 키보드 단축키"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Window rules and their icons"
+msgstr "창 규칙과 창 아이콘"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #: locale/big-recovery.desktop.in
@@ -788,6 +804,11 @@ msgid "The image is slower, for this one start only. Restarts the computer."
 msgstr "이번 한 번의 시작에만 화면이 느려집니다. 컴퓨터를 다시 시작합니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "If the start menu has no such entry, one is added to %s."
+msgstr "시작 메뉴에 이 항목이 없으면 %s에 추가합니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Prepare"
 msgstr "준비"
 
@@ -857,13 +878,17 @@ msgid "There was nothing to change: the settings are the original ones."
 msgstr "변경할 것이 없었습니다. 설정이 이미 원래 상태입니다."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Undo the last change"
-msgstr "마지막 변경 취소"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Puts back the settings saved on %s."
 msgstr "%s에 저장한 설정으로 되돌립니다."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo an earlier change"
+msgstr "이전 변경 취소"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo the last change"
+msgstr "마지막 변경 취소"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Undo"
@@ -927,22 +952,6 @@ msgstr "고른 프로그램의 설정을 원래대로 되돌립니다."
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop freezes or looks messy"
 msgstr "데스크톱이 멈추거나 엉망으로 보입니다"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Dock, Clip, drawers and workspaces"
-msgstr "Dock, Clip, 서랍, 작업 공간"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Desktop menu"
-msgstr "데스크톱 메뉴"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Preferences and keyboard shortcuts"
-msgstr "기본 설정과 키보드 단축키"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Window rules and their icons"
-msgstr "창 규칙과 창 아이콘"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return the desktop to the original"

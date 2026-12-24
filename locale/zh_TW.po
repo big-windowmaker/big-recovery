@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 18:41-0300\n"
+"POT-Creation-Date: 2026-12-23 23:59-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -208,6 +208,22 @@ msgstr "從安裝媒體開機：未檢查已安裝的系統"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The check found no problems."
 msgstr "檢查沒有發現問題。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Dock, Clip, drawers and workspaces"
+msgstr "Dock、Clip、抽屜和工作區"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Desktop menu"
+msgstr "桌面選單"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Preferences and keyboard shortcuts"
+msgstr "偏好設定和鍵盤快速鍵"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Window rules and their icons"
+msgstr "視窗規則及其圖示"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #: locale/big-recovery.desktop.in
@@ -767,6 +783,11 @@ msgid "The image is slower, for this one start only. Restarts the computer."
 msgstr "只有這次開機時畫面會較慢。將重新開機。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "If the start menu has no such entry, one is added to %s."
+msgstr "如果開機選單中沒有此項目，會將其加入 %s。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Prepare"
 msgstr "準備"
 
@@ -834,13 +855,17 @@ msgid "There was nothing to change: the settings are the original ones."
 msgstr "沒有需要變更的內容：設定已是原始狀態。"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Undo the last change"
-msgstr "撤銷上次變更"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Puts back the settings saved on %s."
 msgstr "恢復於 %s 儲存的設定。"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo an earlier change"
+msgstr "撤銷更早的變更"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo the last change"
+msgstr "撤銷上次變更"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Undo"
@@ -902,22 +927,6 @@ msgstr "將您選擇的程式設定恢復為原始狀態。"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop freezes or looks messy"
 msgstr "桌面卡住或顯示混亂"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Dock, Clip, drawers and workspaces"
-msgstr "Dock、Clip、抽屜和工作區"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Desktop menu"
-msgstr "桌面選單"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Preferences and keyboard shortcuts"
-msgstr "偏好設定和鍵盤快速鍵"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Window rules and their icons"
-msgstr "視窗規則及其圖示"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return the desktop to the original"

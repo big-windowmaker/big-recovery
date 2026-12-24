@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 18:41-0300\n"
+"POT-Creation-Date: 2026-12-23 23:59-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -210,6 +210,22 @@ msgstr "Käivitatud paigaldusmeediumilt: paigaldatud süsteemi ei kontrollitud"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The check found no problems."
 msgstr "Kontroll ei leidnud probleeme."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Dock, Clip, drawers and workspaces"
+msgstr "Dock, Clip, sahtlid ja tööalad"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Desktop menu"
+msgstr "Töölaua menüü"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Preferences and keyboard shortcuts"
+msgstr "Eelistused ja kiirklahvid"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Window rules and their icons"
+msgstr "Aknareeglid ja akende ikoonid"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #: locale/big-recovery.desktop.in
@@ -786,6 +802,11 @@ msgstr ""
 "Pilt on aeglasem, ainult selle ühe käivituse ajal. Taaskäivitab arvuti."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "If the start menu has no such entry, one is added to %s."
+msgstr "Kui käivitusmenüüs sellist kirjet pole, lisatakse see faili %s."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Prepare"
 msgstr "Valmista ette"
 
@@ -857,13 +878,17 @@ msgid "There was nothing to change: the settings are the original ones."
 msgstr "Midagi polnud muuta: seaded on algsed."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Undo the last change"
-msgstr "Võta viimane muudatus tagasi"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Puts back the settings saved on %s."
 msgstr "Paneb tagasi seaded, mis salvestati %s."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo an earlier change"
+msgstr "Võta varasem muudatus tagasi"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo the last change"
+msgstr "Võta viimane muudatus tagasi"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Undo"
@@ -928,22 +953,6 @@ msgstr "Taastab valitud programmide algsed seaded."
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop freezes or looks messy"
 msgstr "Töölaud hangub või näeb segane välja"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Dock, Clip, drawers and workspaces"
-msgstr "Dock, Clip, sahtlid ja tööalad"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Desktop menu"
-msgstr "Töölaua menüü"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Preferences and keyboard shortcuts"
-msgstr "Eelistused ja kiirklahvid"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Window rules and their icons"
-msgstr "Aknareeglid ja akende ikoonid"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return the desktop to the original"

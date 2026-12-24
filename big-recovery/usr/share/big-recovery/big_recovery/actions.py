@@ -174,10 +174,10 @@ def _display_profiles(session: str) -> list[Path]:
     ):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-            mine = any(p["session"] == session for p in data["profiles"])
+            mine = any(p.get("session") == session for p in data["profiles"])
         except FileNotFoundError:
             continue
-        except (OSError, ValueError, KeyError, TypeError):
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
             # Damaged: its owner ignores it, and so may go. One that cannot
             # be read fails in the reset, which says why.
             mine = True
@@ -190,7 +190,7 @@ def _forget_profiles(path: Path, session: str) -> None:
     """Drop one session's profiles; the other session's stay."""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-        data["profiles"] = [p for p in data["profiles"] if p["session"] != session]
+        data["profiles"] = [p for p in data["profiles"] if p.get("session") != session]
         data["last_applied"] = {
             key: value
             for key, value in data.get("last_applied", {}).items()

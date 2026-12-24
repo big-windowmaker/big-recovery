@@ -36,11 +36,11 @@ class Backups(Home):
         setting.write_text("new", encoding="utf-8")
         backups.remove(folder)
 
-        backups.restore(backups.last("desktop", "big-wm", self.root))
+        backups.restore(backups.saved("desktop", "big-wm", self.root)[0])
         self.assertEqual(setting.read_text(encoding="utf-8"), "old")
         self.assertEqual((folder / "inside").read_text(encoding="utf-8"), "old")
 
-        backups.restore(backups.last("desktop", "big-wm", self.root))
+        backups.restore(backups.saved("desktop", "big-wm", self.root)[0])
         self.assertEqual(setting.read_text(encoding="utf-8"), "new")
 
     def test_undo_that_fails_halfway_can_be_repeated(self):
@@ -53,7 +53,7 @@ class Backups(Home):
         with self.assertRaises(OSError):
             backups.restore(saved)
         self.assertEqual(paths[0].read_text(encoding="utf-8"), "new a")
-        self.assertEqual(backups.last("desktop", "big-wm", self.root), saved)
+        self.assertEqual(backups.saved("desktop", "big-wm", self.root)[0], saved)
 
         (self.home / "closed").unlink()
         backups.restore(saved)
@@ -67,6 +67,8 @@ class Backups(Home):
     def test_undo_interrupted_between_files_loses_none(self):
         paths = [self.write("a", "old a"), self.write("b", "old b")]
         saved = backups.save("desktop", "big-wm", paths, self.root)
+        for path in paths:
+            path.write_text(f"new {path.name}", encoding="utf-8")
         rename = Path.rename
 
         def second_fails(path, target):
@@ -79,17 +81,31 @@ class Backups(Home):
             self.assertRaises(PermissionError),
         ):
             backups.restore(saved)
+        self.assertEqual(
+            [path.read_text(encoding="utf-8") for path in paths], ["new a", "new b"]
+        )
+        self.assertEqual(backups.saved("desktop", "big-wm", self.root), [saved])
         backups.restore(saved)
         self.assertEqual(
             [path.read_text(encoding="utf-8") for path in paths], ["old a", "old b"]
         )
 
+    def test_later_changes_leave_the_first_copy_in_reach(self):
+        path = self.write("a", "mine")
+        for text in ("default", "other"):
+            backups.save("desktop", "big-wm", [path], self.root)
+            path.write_text(text, encoding="utf-8")
+        for _undo in range(2):
+            backups.restore(backups.saved("desktop", "big-wm", self.root)[0])
+        backups.restore(backups.saved("desktop", "big-wm", self.root)[-1])
+        self.assertEqual(path.read_text(encoding="utf-8"), "mine")
+
     def test_each_desktop_and_kind_has_its_own(self):
         path = self.write("a", "x")
         saved = backups.save("display", "big-wm", [path], self.root)
-        self.assertEqual(backups.last("display", "big-wm", self.root), saved)
-        self.assertIsNone(backups.last("display", "big-wm-wayland", self.root))
-        self.assertIsNone(backups.last("desktop", "big-wm", self.root))
+        self.assertEqual(backups.saved("display", "big-wm", self.root)[0], saved)
+        self.assertEqual(backups.saved("display", "big-wm-wayland", self.root), [])
+        self.assertEqual(backups.saved("desktop", "big-wm", self.root), [])
 
     def test_failed_save_leaves_nothing(self):
         with self.assertRaises(OSError):
@@ -100,7 +116,7 @@ class Backups(Home):
         saved = backups.save("display", "big-wm", [self.write("a", "x")], self.root)
         for name, text in (("zz1", ""), ("zz2", "{}")):
             self.write(f"backups/{name}/{backups.MANIFEST}", text)
-        self.assertEqual(backups.last("display", "big-wm", self.root), saved)
+        self.assertEqual(backups.saved("display", "big-wm", self.root)[0], saved)
 
 
 PROFILES = {
@@ -159,6 +175,13 @@ class ResetDisplay(Home):
                 self.assertFalse(self.profiles.exists())
                 backups.restore(backup)
                 self.assertEqual(self.profiles.read_text(encoding="utf-8"), text)
+
+    def test_a_profile_without_a_session_is_no_damage(self):
+        data = {**PROFILES, "profiles": [*PROFILES["profiles"], {"name": "c"}]}
+        self.profiles.write_text(json.dumps(data), encoding="utf-8")
+        actions.reset_display(BIG_WM_X11)
+        kept = json.loads(self.profiles.read_text(encoding="utf-8"))["profiles"]
+        self.assertEqual([p["name"] for p in kept], ["b", "c"])
 
     def test_unreadable_profiles_fail_in_the_reset(self):
         self.profiles.unlink()

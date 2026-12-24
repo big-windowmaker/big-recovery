@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 18:41-0300\n"
+"POT-Creation-Date: 2026-12-23 23:59-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -211,6 +211,22 @@ msgstr "Spuštěno z instalačního média: nainstalovaný systém nebyl zkontro
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The check found no problems."
 msgstr "Kontrola nenašla žádné problémy."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Dock, Clip, drawers and workspaces"
+msgstr "Dock, Clip, zásuvky a virtuální plochy"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Desktop menu"
+msgstr "Nabídka pracovní plochy"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Preferences and keyboard shortcuts"
+msgstr "Předvolby a klávesové zkratky"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Window rules and their icons"
+msgstr "Pravidla oken a jejich ikony"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #: locale/big-recovery.desktop.in
@@ -789,6 +805,11 @@ msgid "The image is slower, for this one start only. Restarts the computer."
 msgstr "Obraz je pomalejší, jen při tomto jednom spuštění. Restartuje počítač."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "If the start menu has no such entry, one is added to %s."
+msgstr "Pokud nabídka spouštění takovou položku nemá, přidá se do %s."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Prepare"
 msgstr "Připravit"
 
@@ -858,13 +879,17 @@ msgid "There was nothing to change: the settings are the original ones."
 msgstr "Nebylo co měnit: nastavení je původní."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Undo the last change"
-msgstr "Vrátit zpět poslední změnu"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Puts back the settings saved on %s."
 msgstr "Vrátí nastavení uložené %s."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo an earlier change"
+msgstr "Vrátit zpět dřívější změnu"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo the last change"
+msgstr "Vrátit zpět poslední změnu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Undo"
@@ -928,22 +953,6 @@ msgstr "Vrátí nastavení vybraných programů do původního stavu."
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop freezes or looks messy"
 msgstr "Pracovní plocha zamrzá nebo vypadá rozházeně"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Dock, Clip, drawers and workspaces"
-msgstr "Dock, Clip, zásuvky a virtuální plochy"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Desktop menu"
-msgstr "Nabídka pracovní plochy"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Preferences and keyboard shortcuts"
-msgstr "Předvolby a klávesové zkratky"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Window rules and their icons"
-msgstr "Pravidla oken a jejich ikony"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return the desktop to the original"

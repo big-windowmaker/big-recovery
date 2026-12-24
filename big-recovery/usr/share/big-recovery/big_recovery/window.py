@@ -102,6 +102,16 @@ def reason(error: Exception) -> str:
     return tools.printable(text)[:160]
 
 
+def part_names() -> dict[str, str]:
+    """What the person calls each of actions.DESKTOP_PARTS."""
+    return {
+        "dock": _("Dock, Clip, drawers and workspaces"),
+        "menu": _("Desktop menu"),
+        "preferences": _("Preferences and keyboard shortcuts"),
+        "windows": _("Window rules and their icons"),
+    }
+
+
 @dataclass(eq=False)
 class Click:
     """One click whose window has not appeared yet."""
@@ -1042,7 +1052,10 @@ class RecoveryWindow(Adw.ApplicationWindow):
             self.notice.set_revealed(False)
             if error is not None:
                 dialog = Adw.AlertDialog(
-                    heading=_("It cannot be installed now"), body=str(error)
+                    heading=_("It cannot be installed now"),
+                    body=str(error)
+                    if isinstance(error, tools.InstallBlocked)
+                    else reason(error),
                 )
                 dialog.add_response("close", _("Close"))
                 dialog.add_response("again", _("Check again"))
@@ -1461,7 +1474,10 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     safe,
                     _(
                         "The image is slower, for this one start only. Restarts the computer."
-                    ),
+                    )
+                    + " "
+                    + _("If the start menu has no such entry, one is added to %s.")
+                    % "/boot/grub/custom.cfg",
                     _("Prepare"),
                     lambda: self.run_steps(
                         _("Preparing the next start"),
@@ -1553,28 +1569,39 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.show_result(success)
 
     def undo_choice(self, kind: str) -> list[Gtk.Widget]:
-        """The way back from the last change of this kind, when there is one."""
+        """The ways back from the changes of this kind, the last one first."""
         target = self.target.desktop
-        backup = backups.last(kind, target.name)
-        if backup is None:
-            return []
+        names = part_names()
 
-        def undo() -> backups.Backup:
+        def undo(backup: backups.Backup) -> backups.Backup:
             backups.restore(backup)
             return backup
 
-        when = GLib.DateTime.new_from_unix_local(int(backup.when)).format("%x %H:%M")
-        return [
-            choice(
-                _("Undo the last change"),
-                _("Puts back the settings saved on %s.") % when,
-                _("Undo"),
-                lambda: self.change_settings(
-                    undo,
-                    _("The saved settings are back at the next login."),
-                ),
+        choices = []
+        for backup in backups.saved(kind, target.name):
+            when = GLib.DateTime.new_from_unix_local(int(backup.when))
+            effect = _("Puts back the settings saved on %s.") % when.format("%x %H:%M")
+            if kind == "desktop":
+                held = [
+                    names[part]
+                    for part, paths in actions.DESKTOP_PARTS[target].items()
+                    if set(paths) & set(backup.paths)
+                ]
+                effect += "\n" + "\n".join(held)
+            choices.append(
+                choice(
+                    _("Undo an earlier change")
+                    if choices
+                    else _("Undo the last change"),
+                    effect,
+                    _("Undo"),
+                    lambda backup=backup: self.change_settings(
+                        lambda: undo(backup),
+                        _("The saved settings are back at the next login."),
+                    ),
+                )
             )
-        ]
+        return choices
 
     def display_page(self) -> Adw.NavigationPage:
         target = self.target.desktop
@@ -1644,12 +1671,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
     def desktop_parts(self) -> Gtk.Box:
         """Which parts of Big WindowMaker's desktop start over."""
         target = self.target.desktop
-        names = {
-            "dock": _("Dock, Clip, drawers and workspaces"),
-            "menu": _("Desktop menu"),
-            "preferences": _("Preferences and keyboard shortcuts"),
-            "windows": _("Window rules and their icons"),
-        }
+        names = part_names()
         box = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL,
             spacing=6,

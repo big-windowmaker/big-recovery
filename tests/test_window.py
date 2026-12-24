@@ -76,6 +76,8 @@ class WindowTest(unittest.TestCase):
         ]
         path = f"{folder.name}:{os.environ['PATH']}"
         patches.append(mock.patch.dict(os.environ, {"PATH": path}))
+        # It would answer this computer's NetworkManager.
+        patches.append(mock.patch.object(window.wifi_agent, "register"))
         for patch in patches:
             patch.start()
             self.addCleanup(patch.stop)

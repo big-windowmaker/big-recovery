@@ -30,7 +30,7 @@ LOG_BYTES = 4000
 class Tool:
     title: str
     commands: tuple[Command, ...]
-    # The package that brings the first command, one root-helper installs.
+    # The package that brings one of the commands, one root-helper installs.
     package: str = ""
 
 
@@ -48,9 +48,9 @@ def tool(key: str, target: Desktop) -> Tool:
         case "terminal":
             return Tool(_("Terminal"), desktop.tools(target, "terminal"), "xterm")
         case "settings":
-            own = desktop.tools(target, "settings")
             if target in desktop.BIG_WM:
-                return Tool(_("Window Maker Preferences"), own)
+                return Tool(_("Window Maker Preferences"), target.settings)
+            own = desktop.tools(target, "settings")
             return Tool(_("Control Center"), (("bigcontrolcenter",), *own))
         case "programs":
             return Tool(_("Programs"), (("pamac-manager",),), "pamac-gtk")

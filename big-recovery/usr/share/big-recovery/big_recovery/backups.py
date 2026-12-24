@@ -52,7 +52,8 @@ def save(kind: str, desktop: str, paths: list[Path], root: Path = FOLDER) -> Bac
     return Backup(final, kind, desktop, when, paths)
 
 
-def last(kind: str, desktop: str, root: Path = FOLDER) -> Backup | None:
+def saved(kind: str, desktop: str, root: Path = FOLDER) -> list[Backup]:
+    """Every backup of this kind and desktop, the newest first."""
     found = []
     for path in root.glob(f"*/{MANIFEST}"):
         try:
@@ -62,7 +63,7 @@ def last(kind: str, desktop: str, root: Path = FOLDER) -> Backup | None:
                 found.append(Backup(path.parent, kind, desktop, data["when"], paths))
         except (ValueError, KeyError):
             continue  # damaged by a power cut: an older backup still serves
-    return max(found, key=lambda backup: backup.when, default=None)
+    return sorted(found, key=lambda backup: backup.when, reverse=True)
 
 
 def _copy(path: Path, to: Path) -> None:
@@ -80,23 +81,33 @@ def remove(path: Path) -> None:
 
 
 def restore(backup: Backup) -> None:
-    """Put the files back. What is in their place now becomes the last backup,
-    so restoring again returns to it. The copies all exist beside their places
-    before the first one changes, and the backup stays until the last."""
+    """Put the files back. What is in their place now becomes the newest backup,
+    so restoring that one returns to it. The copies all exist beside their places
+    before the first one changes; a failure leaves the files and the backups as
+    they were."""
     ready = [path.with_name(f".{path.name}.big-recovery") for path in backup.paths]
+    present = None
+    changed = []
     try:
         for number, new in enumerate(ready):
             new.parent.mkdir(parents=True, exist_ok=True)
             remove(new)
             _copy(backup.folder / str(number), new)
-        present = [p for p in backup.paths if p.exists() or p.is_symlink()]
-        if present:
-            save(backup.kind, backup.desktop, present, backup.folder.parent)
+        there = [p for p in backup.paths if p.exists() or p.is_symlink()]
+        if there:
+            present = save(backup.kind, backup.desktop, there, backup.folder.parent)
         for path, new in zip(backup.paths, ready, strict=True):
+            changed.append(path)
             remove(path)
             new.rename(path)
     except OSError:
         for new in ready:
             remove(new)
+        for path in changed:
+            remove(path)
+            if present and path in present.paths:
+                _copy(present.folder / str(present.paths.index(path)), path)
+        if present:
+            shutil.rmtree(present.folder)
         raise
     shutil.rmtree(backup.folder)
