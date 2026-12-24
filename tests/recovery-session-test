@@ -83,9 +83,15 @@ def says(text):
 
 def dock():
     """The names in the dock: Recovery, the network, the open windows, leave."""
-    names = [name for role, name, _node in shown() if role == "button"]
     first, last = (_("Recovery"), _("Back to login"))
-    return names[names.index(first) : names.index(last)]
+
+    def whole():
+        names = [name for role, name, _node in shown() if role == "button"]
+        if first in names and last in names:
+            return names[names.index(first) : names.index(last)]
+        return None  # a window came or went while it was being read
+
+    return until(whole) or sys.exit("the dock left the screen")
 
 
 def windows():
@@ -150,11 +156,15 @@ def opens_program(where, name, seconds=WINDOW_SECONDS):
             os.kill(pid, signal.SIGTERM)
         except (ProcessLookupError, PermissionError):
             continue  # it ended by itself, or belongs to its own service
-    # The file dialog belongs to a service the session had already started.
-    for role, text, node in shown(recovery=False):
-        if role == "button" and text in ("Cancel", _("Cancel")):
-            node.do_action(0)
-    if not until(lambda: not windows() - before):
+
+    def closed():
+        # The file dialog belongs to a service the session had already started.
+        for role, text, node in shown(recovery=False):
+            if role == "button" and text in ("Cancel", _("Cancel")):
+                node.do_action(0)
+        return not windows() - before
+
+    if not until(closed):
         report(where, name, "its window stayed open")
 
 
