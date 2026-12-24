@@ -794,7 +794,7 @@ class FreeSpaceWindow(Adw.ApplicationWindow):
             application_icon="big-free-space",
             developer_name="BigLinux",
             website="https://www.biglinux.com.br",
-            issue_url="https://github.com/biglinux/big-recovery/issues",
+            issue_url="https://github.com/big-windowmaker/big-recovery/issues",
             license_type=Gtk.License.GPL_3_0,
             comments=_("See what takes the disk and remove what programs create again"),
         )

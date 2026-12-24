@@ -2225,7 +2225,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             application_icon="big-btrfs-snapshot",
             developer_name="BigLinux",
             website="https://www.biglinux.com.br",
-            issue_url="https://github.com/biglinux/big-recovery/issues",
+            issue_url="https://github.com/big-windowmaker/big-recovery/issues",
             license_type=Gtk.License.GPL_3_0,
             comments=_("Bring the system back to how it was at an earlier moment"),
         )
