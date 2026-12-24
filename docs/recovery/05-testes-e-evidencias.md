@@ -13,17 +13,15 @@ QEMU/KVM com 4 processadores, disco Btrfs próprio e instantâneo antes dos test
 As três primeiras usam UEFI, 4 GB e desenho por software; a quarta, BIOS e 8 GB.
 Sistema instalado pela ISO da edição. O computador de uso diário não foi alterado.
 
-Pacotes testados: `big-recovery 26.12.23-1533` e `labwc 0.20.3-2.1`, com o
-`wlroots0.20 0.20.2-1` da distribuição. Nas quatro VMs, só um arquivo difere do
-pacote, de propósito: `labwc.desktop`, que o gancho `big-recovery-hide-labwc-session`
-esconde da tela de login. O conteúdo é o do repositório, sem `docs/` nem a árvore de
-código no convidado.
+Pacotes testados: `big-recovery` deste repositório e `labwc 0.20.3-2.1`, com o
+`wlroots0.20 0.20.2-1` da distribuição. Só um arquivo instalado difere do pacote, de
+propósito: `labwc.desktop`, que o gancho `big-recovery-hide-labwc-session` esconde da
+tela de login.
 
-As evidências E2 a E16 e E19 são do `26.12.22-2008`; E18, E20 e E21, do
-`26.12.23-1511`. Depois do primeiro só mudaram as traduções, o nome lido pelo leitor
-de tela nos códigos QR e, no último, a função do GLib que acompanha as janelas
-abertas. Com o último, a barra foi conferida em c: abrir dois programas, trazer um
-para a frente e fechar o outro.
+Na versão final foram repetidos E1 e E22, em a e b; o início sem a placa de E9, em a;
+E23, em b; e E17, no computador. As outras evidências são de versões anteriores. Dois
+textos novos, o da entrada no menu do GRUB e o de desfazer uma mudança anterior, não
+passaram pela medida de E21.
 
 ## Evidências
 
@@ -50,32 +48,26 @@ para a frente e fechar o outro.
 | E19 | Rede Wi-Fi com duas placas simuladas pelo kernel (`mac80211_hwsim`) | a, b |
 | E20 | Jornada em BIOS: início sem driver; ponto criado, um programa apagado e o ponto restaurado; Orca removido, atualização do sistema pela tela e Orca instalado de volta; `wmaker` e `wlmaker` quebrados com login automático; envio do relatório com o serviço inacessível | t |
 | E21 | As nove páginas nos 29 idiomas, em 800×600 e 1280×720, com medida de texto cortado e de largura | computador, em sessão escondida |
+| E22 | O menu alterado, redefinido duas vezes seguidas; a página lista as duas cópias, e a mais antiga devolve o arquivo original | a, b |
+| E23 | Janela de recuperação reduzida e clique com o botão direito no fundo: nada abre. Sem o `menu.xml` do pacote, o `labwc` oferece “Sair” | b |
 
-O envio do relatório foi simulado. Uma tentativa anterior à simulação chegou ao
-serviço real, com os dados da VM; o relatório foi apagado do serviço.
+O envio do relatório foi simulado com um servidor local.
 
 ## Varredura das ações (E1)
 
-Varreduras seguidas em cada VM principal, sem nenhuma falha:
+Na versão final, 27 de 27 ações em a e em b. Na anterior, 3 varreduras seguidas em cada
+uma de a, b e t, sem falha.
 
-| VM | `26.12.23-1511` | `26.12.23-1533` |
-|---|---|---|
-| a (alvo X11) | 3 de 3, com 27 ações cada | 2 de 2 |
-| b (alvo Wayland) | 3 de 3 | 2 de 2 |
-| t (BIOS) | 3 de 3 | só instalado |
-
-Antes delas, uma varredura em t reprovou um passo, com o computador sobrecarregado e
-logo após o login: a página de "Grande ou pequena demais" não apareceu em 8 segundos.
-A causa não foi encontrada. O passo não falhou de novo em 14 repetições, em 23 rodadas
-de navegação com os processadores ocupados nem em 22 inícios seguidos de clique
-imediato.
+Em t, uma varredura reprovou um passo, com o computador sobrecarregado e logo após o
+login: a página de "Grande ou pequena demais" não apareceu em 8 segundos. A causa não
+foi encontrada. O passo não falhou de novo em 14 repetições, em 23 rodadas de navegação
+com os processadores ocupados nem em 22 inícios seguidos de clique imediato.
 
 ## Automáticos
 
 | Verificação | Resultado |
 |---|---|
-| `pytest` no computador | 105 aprovados, 115 subtestes |
-| `pytest` em raiz limpa | 104 aprovados, 1 pulado: a raiz não tem o GRUB |
+| `pytest` no computador | 107 aprovados, 115 subtestes |
 | Correções desfeitas de propósito (6) | os testes acusaram as 6 |
 | `big-btrfs-snapshot-loop-test`, na VM | 124 aprovados, 0 falhas |
 | `ruff`, `shellcheck`, `desktop-file-validate`, `xmllint`, `git diff --check` | sem aviso |
@@ -102,12 +94,13 @@ distribuição (causa 14 em [01-diagnostico.md](01-diagnostico.md)):
 
 - Computador físico e placas reais. O início sem driver foi testado com a placa
   virtual.
-- Recusa do início escolhido em LVM e RAID: só nos testes automáticos.
+- Recusa do início escolhido em LVM, RAID e Btrfs sem bloco próprio: só nos testes
+  automáticos.
 - KDE, GNOME e BigDesktop em sessão real: só nos testes automáticos.
 - O CI no GitHub e o `buildpkg`, que pede senha de administrador; no lugar deles, a
   suíte e a construção rodaram em uma raiz limpa.
-- Traduções por falantes nativos. Os 28 idiomas além do português foram traduzidos e
-  depois revisados por um segundo revisor, ambos automáticos; islandês, estoniano e
+- Traduções por falantes nativos. Os 28 idiomas além do português têm só tradução e
+  revisão automáticas; islandês, estoniano e
   hebraico são os que mais pedem um leitor nativo.
 
 ## Repetir

@@ -50,7 +50,8 @@ tela de login.
 | Regras de janelas | `WMWindowAttributes` | não se aplica |
 
 O perfil da outra sessão fica intacto. O reparo guarda uma cópia em
-`~/.local/state/big-recovery/backups`, e a mesma página oferece desfazer. Os padrões da
+`~/.local/state/big-recovery/backups`, e a mesma página oferece
+devolver cada uma. Os padrões da
 edição são refeitos no login seguinte pelo `big-wm-firstrun`.
 
 ## Ferramentas e quem as fornece

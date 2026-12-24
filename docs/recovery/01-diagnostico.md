@@ -8,7 +8,6 @@ Cada botão, com o que fazia, o que faz e a evidência, está em
 
 | Item | Valor |
 |---|---|
-| Repositório | `big-windowmaker/big-recovery`, `main` em `bb829d2` |
 | Pacote antigo reproduzido | `big-recovery 26.12.15-2235`, do repositório `biglinux-stable` |
 | Suíte antes da mudança | 43 testes, todos aprovados |
 | Sessões do Big WindowMaker | `big-wm-session 1.4.0`, `windowmaker 0.96.0 -29`, `wlmaker 0.8 -29`, `wdm 1.28-20` |
@@ -26,12 +25,11 @@ trabalho, a abertura dos programas ou a janela.
 - O repositório `[big-wm]` não publicava o `big-recovery`, e a lista de pacotes da
   ISO não o nomeava. Ele entrava na imagem só como dependência do
   `big-grub-config`, vindo do `biglinux-stable`.
-- Para o usuário receber esta versão são necessárias três mudanças fora deste
-  repositório. Elas estão descritas em [06-entrega-e-reversao.md](06-entrega-e-reversao.md).
+- Para o usuário receber esta versão são necessárias mudanças em outros
+  quatro repositórios. Elas estão descritas em [06-entrega-e-reversao.md](06-entrega-e-reversao.md).
 - A receita junta `big-recovery/usr`, `big-btrfs-snapshot/usr` e
   `big-free-space/usr`. O pacote construído foi comparado arquivo a arquivo com a
-  árvore de trabalho e, depois, com o sistema instalado: 250 arquivos, nenhum
-  diferente. `docs/` não faz parte do pacote.
+  árvore de trabalho e, depois, com o sistema instalado, sem diferença. `docs/` não faz parte do pacote.
 
 ## Causas confirmadas
 
@@ -40,7 +38,7 @@ trabalho, a abertura dos programas ou a janela.
 | 1 | "Não instalado" em Meus arquivos, Terminal e Central de controle | O Big WindowMaker não existia na lista de áreas de trabalho, a detecção respondia KDE e os comandos procurados eram `dolphin`, `konsole` e `systemsettings` | `desktop.py` conhece as duas sessões, X11 e Wayland, com as ferramentas de cada uma |
 | 2 | Rede abria um módulo que não existe | Mesmo motivo: `kcmshell6 kcm_networkmanagement` | `nmtui` no terminal da edição, que lista as redes Wi-Fi ao alcance; `nm-connection-editor` como alternativa |
 | 3 | "Voltar ao recomendado" não mudava nada | O reparo apagava arquivos do KDE | O reparo age nos perfis de tela de cada sessão, com cópia e desfazer |
-| 4 | O reparo da área de trabalho não oferecia nada próprio | Não havia ação para Dock, Clip, menu e preferências | Escolha por partes, com cópia e desfazer |
+| 4 | O reparo da área de trabalho não oferecia nada próprio | Não havia ação para Dock, Clip, menu e preferências | Escolha por partes; cada cópia guardada pode ser devolvida |
 | 5 | "Restaurar as configurações de um programa" não abria | `biglinux-config` não era dependência | Dependência do pacote |
 | 6 | O relatório falhava sem explicação | `big-hardware-info` não era dependência, e a falha do envio não era tratada | Dependência do pacote; cada falha é explicada, e há cancelar, só mostrar e salvar |
 | 7 | Programa aberto atrás da tela de recuperação, sem voltar | Não havia lista de janelas nem ativação | Token de ativação, lista das janelas abertas na barra, segundo clique traz a janela para a frente |

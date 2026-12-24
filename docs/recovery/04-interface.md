@@ -6,8 +6,7 @@
   retangulares, como no tema OneStepBack da edição. Claro, escuro e alto
   contraste seguem a preferência da pessoa.
 - As mesmas regras (`openstep.css`) valem para Recovery, Pontos de restauração e
-  Liberar espaço dentro das sessões do Big WindowMaker e de recuperação. No KDE e
-  no GNOME os dois programas mantêm a aparência da área de trabalho.
+  Liberar espaço, em qualquer área de trabalho.
 - Sem animação, sombra difusa ou transparência: a tela é desenhada pelo
   processador.
 - As janelas têm minimizar, maximizar e fechar. A barra inferior lista as abertas.

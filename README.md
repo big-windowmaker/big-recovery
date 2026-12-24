@@ -31,8 +31,7 @@ in to last.
   root, through pkexec (`br.com.biglinux.recovery.policy`). Each action is
   fixed; the update and the installation run as a system service outside the
   session, with shutdown blocked, so they finish even if the session ends.
-- `openstep.css`: the look shared by the three programs in Big WindowMaker's
-  sessions.
+- `openstep.css`: the look the three programs share, on every desktop.
 
 Plasma Login's BigLinux theme opens this session from its Repair button; the
 other login screens list it as "System Recovery".
