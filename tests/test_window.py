@@ -54,6 +54,15 @@ def wait(condition, seconds: float = 5) -> bool:
     return bool(condition())
 
 
+def running(pid: str) -> bool:
+    """False for a zombie too: a container's first process may never reap it."""
+    try:
+        stat = Path("/proc", pid, "stat").read_text(encoding="utf-8")
+    except (FileNotFoundError, ProcessLookupError):
+        return False
+    return stat.rpartition(")")[2].split()[0] != "Z"
+
+
 @unittest.skipUnless(DISPLAY, "needs a display")
 class WindowTest(unittest.TestCase):
     def setUp(self):
@@ -308,11 +317,12 @@ class Report(WindowTest):
         self._send()
         self.assertFalse(self._usable())
         self.assertTrue(wait(lambda: marker.exists() and marker.read_text()))
-        child = Path("/proc") / marker.read_text().strip()
+        child = marker.read_text().strip()
+        self.assertTrue(running(child))
         self.button("Cancel").emit("clicked")
         self.assertTrue(wait(self._usable))
         self.assertTrue(self.says("Cancelled"))
-        self.assertTrue(wait(lambda: not child.exists()))
+        self.assertTrue(wait(lambda: not running(child)))
 
     def test_a_failure_takes_the_earlier_link_away(self):
         self._program("echo https://example.org/x")
