@@ -12,7 +12,7 @@ makedepends=('git')
 license=('GPL-3.0-or-later')
 url="https://github.com/big-windowmaker/big-recovery"
 depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit' 'polkit-gnome' 'pacman'
-         'python-qrcode' 'btrfs-progs' 'jq' 'gtk4-layer-shell' 'labwc'
+         'python-qrcode' 'btrfs-progs' 'jq' 'gtk4-layer-shell' 'labwc>=0.20.3-2.1'
          'big-hardware-info' # the computer report sent to whoever helps
          'biglinux-config'   # restore a program's settings
 )
