@@ -34,10 +34,9 @@ A pessoa pode trocar o alvo a qualquer momento no botão da barra de título.
   limpas.
 - Ao sair, a tela de login volta e a próxima sessão é a do alvo.
 
-O WDM guarda a sessão "System Recovery" como a última usada. Com o WDM que a
-exclui desse registro, o login seguinte volta sozinho ao Big WindowMaker. Com um
-WDM que não a exclui, a detecção usa o journal, e a pessoa escolhe a sessão na
-tela de login.
+O WDM 1.28-19 ou mais novo não guarda a sessão "System Recovery" como a última
+usada, e o login seguinte volta sozinho ao Big WindowMaker. Um WDM anterior a
+guarda: a detecção usa o journal, e a pessoa escolhe a sessão na tela de login.
 
 ## Reparos por sessão
 
