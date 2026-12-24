@@ -104,10 +104,12 @@ kernel_entry() {
 safe_graphics=big-recovery-safe-graphics
 add_safe_graphics() {
 	local config=/boot/grub/custom.cfg mark="### $safe_graphics" entry new
-	entry=$(awk -v title="menuentry 'Safe graphics' --id $safe_graphics {" '
-		!copying && /^menuentry / && index($0, "$menuentry_id_option '\''gnulinux-simple-") {
+	entry=$(awk -v title="menuentry 'Safe graphics' --id $safe_graphics" '
+		!copying && /^menuentry / && (at = index($0, "$menuentry_id_option '\''gnulinux-simple-")) {
 			copying = 1
-			print title
+			options = substr($0, 1, at - 1)
+			sub(/.*'\''/, "", options)
+			print title options "{"
 			next
 		}
 		!copying { next }
@@ -123,6 +125,9 @@ add_safe_graphics() {
 		return 1
 	}
 	new=$(mktemp /boot/grub/.custom.XXXXXX) || return 1
+	if [[ -e $config ]]; then
+		chmod --reference="$config" "$new"
+	fi
 	if {
 		if [[ -e $config ]]; then
 			sed "/^$mark begin\$/,/^$mark end\$/d" "$config"
@@ -136,17 +141,22 @@ add_safe_graphics() {
 	return 1
 }
 
-# Chooses a GRUB entry for one start. GRUB forgets the choice by writing its
-# environment block, which it cannot do on LVM, RAID or, without a reserved
-# block, Btrfs: there every start would take the entry.
-choose_next_start() {
-	local block=/boot/grub/grubenv
-	case $(grub-probe --target=abstraction "$block" 2>/dev/null) in
+# GRUB forgets the entry chosen for one start by writing its environment
+# block, which it cannot do on LVM, RAID or, without a reserved block, Btrfs:
+# there every start would take the entry.
+refuse_lvm_and_raid() {
+	case $(grub-probe --target=abstraction /boot/grub/grubenv 2>/dev/null) in
 	*lvm* | *diskfilter*)
 		echo "GRUB cannot choose a single start on this disk (LVM or RAID)" >&2
-		return 1
+		exit 1
 		;;
 	esac
+}
+
+# Chooses a GRUB entry for one start. grub-reboot is what creates a missing
+# block, so Btrfs is known only after it.
+choose_next_start() {
+	local block=/boot/grub/grubenv
 	grub-reboot "$1" || return 1
 	if [[ $(stat -f -c %T "$block") == btrfs ]] && ! grep -q '^env_block=' "$block"; then
 		grub-editenv "$block" unset next_entry
@@ -208,6 +218,7 @@ next-boot-kernel)
 		echo "grub-reboot is not installed" >&2
 		exit 1
 	}
+	refuse_lvm_and_raid
 	# Inside the "Advanced options" submenu, grub-reboot takes the submenu's
 	# id, ">", the entry's id; with GRUB_DISABLE_SUBMENU the entry alone. It
 	# takes no "--"; every id starts with "gnulinux-".
@@ -222,6 +233,7 @@ next-boot-safe-graphics)
 		echo "grub-reboot is not installed" >&2
 		exit 1
 	}
+	refuse_lvm_and_raid
 	entry=$(grep -oE "\\\$menuentry_id_option 'safe-graphics-[A-Za-z0-9-]+'" /boot/grub/grub.cfg |
 		head -n1 | cut -d"'" -f2)
 	if [[ -z $entry ]]; then

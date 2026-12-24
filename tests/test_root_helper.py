@@ -129,11 +129,13 @@ class TestRootHelper(unittest.TestCase):
 
     def test_no_single_start_where_grub_cannot_forget_it(self):
         self.answers("grub-probe", "lvm cryptodisk")
+        self.without_safe_graphics()
         for args in (["next-boot-safe-graphics"], ["next-boot-kernel", "6.1.0-1"]):
             with self.subTest(args=args):
                 status, calls = self.run_helper(*args)
                 self.assertEqual(status, 1)
                 self.assertFalse([c for c in calls if c.startswith("grub-reboot")])
+                self.assertFalse((self.boot / "grub/custom.cfg").exists())
 
     def test_btrfs_needs_a_reserved_block(self):
         self.answers("stat", "btrfs")
@@ -149,7 +151,7 @@ class TestRootHelper(unittest.TestCase):
     def without_safe_graphics(self):
         """GRUB's menu as its own scripts write it, with no such entry."""
         (self.boot / "grub/grub.cfg").write_text(
-            f"menuentry 'Big' --class big $menuentry_id_option 'gnulinux-simple-{UUID}' {{\n"
+            f"menuentry 'Big' --class big --unrestricted $menuentry_id_option 'gnulinux-simple-{UUID}' {{\n"
             "\tload_video\n\tlinux\t/vmlinuz root=UUID=x quiet\n\tinitrd\t/initrd\n}\n"
             f"submenu 'More' $menuentry_id_option 'gnulinux-advanced-{UUID}' {{\n}}\n"
             "if [ -f  ${config_directory}/custom.cfg ]; then\n"
@@ -161,6 +163,7 @@ class TestRootHelper(unittest.TestCase):
         self.without_safe_graphics()
         custom = self.boot / "grub/custom.cfg"
         custom.write_text("menuentry 'Mine' {\n\ttrue\n}\n")
+        custom.chmod(0o640)
         for _run in range(2):
             status, calls = self.run_helper("next-boot-safe-graphics")
             self.assertEqual(
@@ -168,7 +171,14 @@ class TestRootHelper(unittest.TestCase):
             )
         text = custom.read_text()
         self.assertTrue(text.startswith("menuentry 'Mine' {\n\ttrue\n}\n"))
-        self.assertEqual(text.count("--id big-recovery-safe-graphics"), 1)
+        self.assertEqual(custom.stat().st_mode & 0o777, 0o640)
+        self.assertEqual(
+            text.count(
+                "menuentry 'Safe graphics' --id big-recovery-safe-graphics"
+                " --class big --unrestricted {"
+            ),
+            1,
+        )
         self.assertIn("\tlinux\t/vmlinuz root=UUID=x quiet nomodeset\n", text)
         self.assertIn('if [ "${default}" = big-recovery-safe-graphics ]; then', text)
         subprocess.run(["grub-script-check", custom], check=True)
