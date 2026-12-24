@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:44-0300\n"
+"POT-Creation-Date: 2026-12-23 23:59-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,6 +17,137 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==2 ? 1 : n>10 && n%10==0 ? "
 "2 : 3);\n"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Network settings"
+msgstr "הגדרות רשת"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "My files"
+msgstr "הקבצים שלי"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Terminal"
+msgstr "מסוף"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Window Maker Preferences"
+msgstr "העדפות Window Maker"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Control Center"
+msgstr "מרכז בקרה"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Programs"
+msgstr "תוכנות"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drivers"
+msgstr "מנהלי התקנים"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer information"
+msgstr "מידע על המחשב"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Program settings"
+msgstr "הגדרות תוכנות"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Desktop layouts"
+msgstr "פריסות שולחן עבודה"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space"
+msgstr "פינוי מקום"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Restore points"
+msgstr "נקודות שחזור"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Screen reader"
+msgstr "קורא מסך"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "It needs the password of an administrator of this computer."
+msgstr "נדרשת הסיסמה של מנהל במחשב הזה."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid ""
+"One of its own components is missing. Finish the update, or install the "
+"program again."
+msgstr ""
+"חסר אחד הרכיבים של התוכנה עצמה. יש להשלים את העדכון, או להתקין את התוכנה "
+"מחדש."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "A service it depends on is not running. Restart the computer."
+msgstr "שירות שהתוכנה תלויה בו אינו פועל. יש להפעיל מחדש את המחשב."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "It only works in a graphical mode this screen does not offer."
+msgstr "זה עובד רק במצב גרפי שהמסך הזה לא מציע."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "The installed version is too old for this. Update the system."
+msgstr "הגרסה המותקנת ישנה מדי בשביל זה. יש לעדכן את המערכת."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#, python-format
+msgid "The program stopped by an error of its own (signal %d)."
+msgstr "התוכנה נעצרה בגלל שגיאה פנימית שלה (אות %d)."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#, python-format
+msgid "The program closed right away with error %d."
+msgstr "התוכנה נסגרה מיד עם שגיאה %d."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "It ended without saying why."
+msgstr "זה הסתיים בלי לציין סיבה."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Another program is installing or updating. Wait for it to finish."
+msgstr "תוכנה אחרת מתקינה או מעדכנת כרגע. יש להמתין עד שתסיים."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Finish the interrupted update first."
+msgstr "יש להשלים קודם את העדכון שנקטע."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Free up space first."
+msgstr "יש לפנות קודם מקום."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first."
+msgstr "יש להתחבר קודם לאינטרנט."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "The system has updates waiting. Update it first; then install this."
+msgstr ""
+"יש עדכונים שממתינים למערכת. יש לעדכן אותה קודם, ואז להתקין את התוכנה הזו."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "The program was not found in this computer's repositories."
+msgstr "התוכנה לא נמצאה במאגרים של המחשב הזה."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/widgets.py
+msgid "Show details"
+msgstr "הצגת פרטים"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/widgets.py
+msgid "QR code with the address, for a phone camera"
+msgstr "קוד QR עם הכתובת, למצלמת הטלפון"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
 msgid "Password"
@@ -42,12 +173,60 @@ msgid "Connect"
 msgstr "התחברות"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Back"
-msgstr "חזרה"
+msgid "Another program is changing the system. Wait for it to finish."
+msgstr "תוכנה אחרת משנה כרגע את המערכת. יש להמתין עד שתסיים."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Square code with the summary, for a phone camera"
-msgstr "קוד ריבועי עם הסיכום, למצלמה של טלפון"
+msgid "Free up space to finish the update"
+msgstr "יש לפנות מקום כדי להשלים את העדכון"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space: the disk is almost full"
+msgstr "יש לפנות מקום: הדיסק כמעט מלא"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet to finish the update"
+msgstr "יש להתחבר לאינטרנט כדי להשלים את העדכון"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finish the update that stopped halfway"
+msgstr "יש להשלים את העדכון שנעצר באמצע"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "This computer is not connected to the internet"
+msgstr "המחשב הזה לא מחובר לאינטרנט"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The video card is not being used"
+msgstr "כרטיס המסך לא נמצא בשימוש"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Some checks could not be made"
+msgstr "לא ניתן היה לבצע חלק מהבדיקות"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Started from the install media: the installed system was not checked"
+msgstr "המחשב הופעל ממדיית ההתקנה: המערכת המותקנת לא נבדקה"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The check found no problems."
+msgstr "הבדיקה לא מצאה בעיות."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Dock, Clip, drawers and workspaces"
+msgstr "Dock, Clip, מגירות וסביבות עבודה"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Desktop menu"
+msgstr "תפריט שולחן העבודה"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Preferences and keyboard shortcuts"
+msgstr "העדפות וקיצורי מקלדת"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Window rules and their icons"
+msgstr "כללי חלונות והסמלים שלהם"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #: locale/big-recovery.desktop.in
@@ -55,24 +234,59 @@ msgid "System Recovery"
 msgstr "שחזור המערכת"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Checking the computer…"
-msgstr "בודק את המחשב…"
+#, python-format
+msgid "The system services do not answer: %s"
+msgstr "שירותי המערכת לא מגיבים: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Disk space"
-msgstr "מקום בדיסק"
+msgid "Back"
+msgstr "חזרה"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Update"
-msgstr "עדכון"
+msgid "Check again"
+msgstr "בדיקה חוזרת"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Internet"
-msgstr "אינטרנט"
+msgid "Looks for problems in the computer again."
+msgstr "מחפש שוב בעיות במחשב."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Video card"
-msgstr "כרטיס מסך"
+#, python-format
+msgid "%s (not confirmed)"
+msgstr "%s (לא מאומת)"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Desktop to repair: %s"
+msgstr "שולחן העבודה לתיקון: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop these repairs are for. Click to choose another."
+msgstr "שולחן העבודה שהתיקונים האלה מיועדים לו. אפשר ללחוץ כדי לבחור אחר."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Desktop to repair"
+msgstr "שולחן העבודה לתיקון"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Which desktop is having the problem?"
+msgstr "באיזה שולחן עבודה יש בעיה?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No record of the last login was found on this computer."
+msgstr "לא נמצא במחשב הזה רישום של הכניסה האחרונה."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Continue"
+msgstr "המשך"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Close"
+msgstr "סגירה"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See options"
+msgstr "הצגת אפשרויות"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "What is happening?"
@@ -115,39 +329,41 @@ msgid "Tools"
 msgstr "כלים"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Checking the computer…"
+msgstr "בודק את המחשב…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Disk space"
+msgstr "מקום בדיסק"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet"
+msgstr "אינטרנט"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Update"
+msgstr "עדכון"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video card"
+msgstr "כרטיס מסך"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Checking…"
 msgstr "בודק…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "%d problem found"
-msgid_plural "%d problems found"
-msgstr[0] "נמצאה %d בעיה"
-msgstr[1] "נמצאו %d בעיות"
-msgstr[2] "נמצאו %d בעיות"
-msgstr[3] "נמצאו %d בעיות"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Fix them in the order of the numbers: without free space, the update cannot "
-"finish."
-msgstr "יש לטפל לפי סדר המספרים: בלי מקום פנוי, העדכון לא יכול להסתיים."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Is something else happening?"
-msgstr "קורה משהו נוסף?"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The check found no problems."
-msgstr "הבדיקה לא מצאה בעיות."
+msgid "Could not check: %s"
+msgstr "לא ניתן לבדוק: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
 msgstr "יש לפנות מקום לפני שממשיכים."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to the internet first."
-msgstr "יש להתחבר קודם לאינטרנט."
+msgid "Not checked: started from the install media"
+msgstr "לא נבדק: המחשב הופעל ממדיית ההתקנה"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -171,6 +387,10 @@ msgid "Connected"
 msgstr "מחובר"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Without its driver in this start, as chosen"
+msgstr "בלי מנהל ההתקן שלו בהפעלה הזו, לפי הבחירה"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Driver in use: %s"
 msgstr "מנהל ההתקן בשימוש: %s"
@@ -189,12 +409,12 @@ msgid "Free space"
 msgstr "פינוי מקום"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free Up Space is not installed."
-msgstr "התוכנה „פינוי מקום” אינה מותקנת."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
 msgstr "אין חיבור"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Another program is installing or updating."
+msgstr "תוכנה אחרת מתקינה או מעדכנת כרגע."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -218,92 +438,60 @@ msgid "The video card driver did not start"
 msgstr "מנהל ההתקן של כרטיס המסך לא הופעל"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "See options"
-msgstr "הצגת אפשרויות"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "My files"
-msgstr "הקבצים שלי"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Copy, view or delete files."
 msgstr "העתקה, הצגה או מחיקה של קבצים."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free up space"
-msgstr "פינוי מקום"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
 msgstr "אפשר לראות מה תופס את הדיסק."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Programs"
-msgstr "תוכנות"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install or remove programs."
 msgstr "התקנה או הסרה של תוכנות."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Pamac is not installed."
-msgstr "Pamac אינו מותקן."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Drivers"
-msgstr "מנהלי התקנים"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Video, Wi-Fi and printer."
 msgstr "מסך, Wi-Fi ומדפסת."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The Driver Manager is not installed."
-msgstr "מנהל ההתקנים אינו מותקן."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Computer information"
-msgstr "מידע על המחשב"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "To show whoever is helping."
 msgstr "כדי להראות למי שעוזר."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Big Hardware Info is not installed."
-msgstr "Big Hardware Info אינו מותקן."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Control Center"
-msgstr "מרכז בקרה"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "All the settings."
 msgstr "כל ההגדרות."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No settings program is installed."
-msgstr "לא מותקנת תוכנת הגדרות."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Terminal"
-msgstr "מסוף"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "For those who use commands."
 msgstr "למי שמשתמש בפקודות."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No terminal is installed."
-msgstr "לא מותקן מסוף."
+msgid "Turns the screen reader on or off."
+msgstr "מפעיל או מכבה את קורא המסך."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery"
 msgstr "שחזור"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Goes back to the recovery screen."
+msgstr "חוזר למסך השחזור."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Network"
+msgstr "רשת"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Opens the network settings."
+msgstr "פותח את הגדרות הרשת."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to login"
 msgstr "חזרה לכניסה"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Close Recovery"
+msgstr "סגירת מסך השחזור"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to the login screen?"
@@ -342,16 +530,110 @@ msgid "The programs opened from this screen will be closed."
 msgstr "התוכנות שנפתחו מהמסך הזה ייסגרו."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No network settings program is installed."
-msgstr "לא מותקנת תוכנה להגדרות רשת."
+#, python-format
+msgid "The computer refused: %s"
+msgstr "המחשב סירב: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No file manager is installed."
-msgstr "לא מותקן מנהל קבצים."
+msgid "The system services do not answer."
+msgstr "שירותי המערכת לא מגיבים."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen reader (Orca) is not installed."
-msgstr "קורא המסך (Orca) אינו מותקן."
+#, python-format
+msgid "Opening: %s…"
+msgstr "פותח: %s…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "No window appeared yet: %s"
+msgstr "עדיין לא הופיע חלון: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "It showed no window after %d seconds."
+msgstr "לא הופיע חלון אחרי %d שניות."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%s did not open"
+msgstr "לא נפתח: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Try again"
+msgstr "ניסיון חוזר"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open another program"
+msgstr "פתיחת תוכנה אחרת"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install…"
+msgstr "התקנה…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"The program for this is not installed. It can be installed now, from this "
+"computer's repositories."
+msgstr ""
+"התוכנה הדרושה לכך לא מותקנת. אפשר להתקין אותה עכשיו, מהמאגרים של המחשב הזה."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"The program for this is not installed. It comes with the system: finish the "
+"update, or go back to an earlier day."
+msgstr ""
+"התוכנה הדרושה לכך לא מותקנת. היא מגיעה עם המערכת: יש להשלים את העדכון, או "
+"לחזור ליום קודם."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Not installed: %s"
+msgstr "לא מותקן: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Checking what the installation needs…"
+msgstr "בודק מה נדרש להתקנה…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Installing: %s"
+msgstr "מתקין: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Installed. It is ready to open."
+msgstr "ההתקנה הסתיימה. אפשר לפתוח."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open"
+msgstr "פתיחה"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "It cannot be installed now"
+msgstr "לא ניתן להתקין את זה עכשיו"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Update the system"
+msgstr "עדכון המערכת"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Install %s?"
+msgstr "להתקין את %s?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid ""
+"%(count)d package from %(source)s, %(size)s to download. Nothing is removed."
+msgid_plural ""
+"%(count)d packages from %(source)s, %(size)s to download. Nothing is removed."
+msgstr[0] "%(count)d חבילה מ־%(source)s, להורדה: %(size)s. שום דבר לא מוסר."
+msgstr[1] "%(count)d חבילות מ־%(source)s, להורדה: %(size)s. שום דבר לא מוסר."
+msgstr[2] "%(count)d חבילות מ־%(source)s, להורדה: %(size)s. שום דבר לא מוסר."
+msgstr[3] "%(count)d חבילות מ־%(source)s, להורדה: %(size)s. שום דבר לא מוסר."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install"
+msgstr "התקנה"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -359,49 +641,60 @@ msgid "The screen reader did not stop: %s"
 msgstr "קורא המסך לא נעצר: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "The computer refused: %s"
-msgstr "המחשב סירב: %s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Starting…"
 msgstr "מתחיל…"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Show details"
-msgstr "הצגת פרטים"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Do not turn off the computer."
 msgstr "אין לכבות את המחשב."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Recovery panel"
-msgstr "לוח השחזור"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Done"
-msgstr "הסתיים"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restart now"
-msgstr "הפעלה מחדש עכשיו"
+msgid "Cancelled. Nothing was changed."
+msgstr "בוטל. שום דבר לא השתנה."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to start"
 msgstr "חזרה להתחלה"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Done"
+msgstr "הסתיים"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "It did not work"
 msgstr "זה לא הצליח"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Show this screen to someone who can help, or try again."
-msgstr "אפשר להראות את המסך הזה למישהו שיכול לעזור, או לנסות שוב."
+msgid "What the system answered"
+msgstr "מה המערכת ענתה"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Show this screen to someone who can help"
+msgstr "כדאי להראות את המסך הזה למי שיכול לעזור"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The details below say what was tried."
+msgstr "הפרטים שלמטה מתארים מה נוסה."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This needs the password of an administrator of this computer."
 msgstr "לשם כך נדרשת הסיסמה של מנהל במחשב הזה."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart now?"
+msgstr "להפעיל מחדש עכשיו?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart now"
+msgstr "הפעלה מחדש עכשיו"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery panel"
+msgstr "לוח השחזור"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "העדכון נעצר באמצע"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -410,14 +703,6 @@ msgid ""
 msgstr ""
 "כשעדכון נעצר באמצע, חלק מהתוכנות נשארות מוחלפות למחצה והמחשב עלול לא להפעיל "
 "את שולחן העבודה."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to the internet first"
-msgstr "יש להתחבר קודם לאינטרנט"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Wi-Fi, a network cable or a phone over USB."
-msgstr "Wi-Fi, כבל רשת או טלפון דרך USB."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Finish the update"
@@ -434,6 +719,50 @@ msgid "Finish update"
 msgstr "השלמת העדכון"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Checking space and connection…"
+msgstr "בודק את המקום הפנוי ואת החיבור…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "This is the live system"
+msgstr "זו מערכת ה־Live"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"It runs from the installation media and is not updated. Start the installed "
+"system to finish its update."
+msgstr ""
+"היא פועלת ממדיית ההתקנה ולא מתעדכנת. יש להפעיל את המערכת המותקנת כדי להשלים "
+"את העדכון שלה."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Another program is changing the system"
+msgstr "תוכנה אחרת משנה כרגע את המערכת"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wait for it to finish, then try again."
+msgstr "יש להמתין עד שתסיים, ואז לנסות שוב."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space first"
+msgstr "יש לפנות קודם מקום"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Without free space, the update cannot finish."
+msgstr "בלי מקום פנוי, העדכון לא יכול להסתיים."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first"
+msgstr "יש להתחבר קודם לאינטרנט"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi, a network cable or a phone over USB."
+msgstr "Wi-Fi, כבל רשת או טלפון דרך USB."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The computer could not be checked"
+msgstr "לא ניתן היה לבדוק את המחשב"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Finishing the update"
 msgstr "משלים את העדכון"
 
@@ -442,16 +771,12 @@ msgid "The update is finished. Restart the computer to use it."
 msgstr "העדכון הסתיים. יש להפעיל מחדש את המחשב כדי להשתמש בו."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The update stopped halfway"
-msgstr "העדכון נעצר באמצע"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"The program that makes the video card show the image did not start. Choose "
-"one way, in this order."
+"When the screen goes black, the program that makes the video card show the "
+"image may have failed. Try these in order."
 msgstr ""
-"התוכנה שגורמת לכרטיס המסך להציג את התמונה לא הופעלה. יש לבחור דרך אחת, לפי "
-"הסדר הזה."
+"כשהמסך נעשה שחור, ייתכן שהתוכנה שגורמת לכרטיס המסך להציג תמונה נכשלה. כדאי "
+"לנסות את האפשרויות האלה לפי הסדר."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install the video card program again"
@@ -464,16 +789,17 @@ msgid ""
 msgstr "פותח את מנהל ההתקנים, שמתקין את מנהל ההתקן המומלץ. נדרש אינטרנט."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Open"
-msgstr "פתיחה"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Start once without the video card"
 msgstr "הפעלה אחת בלי כרטיס המסך"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The image is slower, for this one start only. Restarts the computer."
 msgstr "התמונה איטית יותר, רק בהפעלה הזו. המחשב יופעל מחדש."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "If the start menu has no such entry, one is added to %s."
+msgstr "אם אין רשומה כזו בתפריט ההפעלה, היא מתווספת לקובץ %s."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Prepare"
@@ -498,6 +824,20 @@ msgstr "משתמש בליבת המערכת מלפני העדכון, להפעלה
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Choose"
 msgstr "בחירה"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Only one system core is installed. Going back to an earlier day also brings "
+"the earlier core."
+msgstr "מותקנת רק ליבת מערכת אחת. חזרה ליום קודם מחזירה גם את הליבה הקודמת."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "This is the live system: choose it in the menu of its next start."
+msgstr "זו מערכת ה־Live: יש לבחור בכך בתפריט בהפעלה הבאה שלה."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "This computer does not start through GRUB."
+msgstr "המחשב הזה לא מופעל דרך GRUB."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -525,8 +865,47 @@ msgid "Earlier versions of the system"
 msgstr "גרסאות קודמות של המערכת"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen returns to the recommended size at the next login."
-msgstr "המסך יחזור לגודל המומלץ בכניסה הבאה."
+msgid "There was nothing to change: the settings are the original ones."
+msgstr "לא היה מה לשנות: ההגדרות הן המקוריות."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Puts back the settings saved on %s."
+msgstr "מחזיר את ההגדרות שנשמרו ב־%s."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo an earlier change"
+msgstr "ביטול שינוי קודם"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo the last change"
+msgstr "ביטול השינוי האחרון"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo"
+msgstr "ביטול השינוי"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The saved settings are back at the next login."
+msgstr "ההגדרות שנשמרו יחזרו בכניסה הבאה."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid ""
+"Removes the saved resolution, scale, rotation and zoom of %s. The rest of "
+"the desktop stays."
+msgstr ""
+"מסיר את הרזולוציה, קנה המידה, הסיבוב וההגדלה שנשמרו עבור %s. שאר שולחן "
+"העבודה נשאר כפי שהוא."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "A copy is kept, and this page can undo it."
+msgstr "נשמר עותק, ואפשר לבטל את השינוי בעמוד הזה."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%s has no saved screen settings: it already uses the recommended size."
+msgstr "אין הגדרות מסך שמורות עבור %s: כבר נעשה שימוש בגודל המומלץ."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The image is too big, too small or turned"
@@ -537,13 +916,12 @@ msgid "Return the screen to the recommended size"
 msgstr "החזרת המסך לגודל המומלץ"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Removes the saved resolution, scale, rotation and zoom of your desktop."
-msgstr ""
-"מסיר את הרזולוציה, קנה המידה, הסיבוב וההגדלה השמורים של שולחן העבודה שלך."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return to recommended"
 msgstr "חזרה למומלץ"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen returns to the recommended size at the next login."
+msgstr "המסך יחזור לגודל המומלץ בכניסה הבאה."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Choose a desktop layout"
@@ -554,10 +932,6 @@ msgid "One click puts the panel, the menu and the icons in place."
 msgstr "לחיצה אחת מחזירה את הלוח, התפריט והסמלים למקומם."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The desktop layouts are not installed."
-msgstr "פריסות שולחן העבודה אינן מותקנות."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore a program's settings"
 msgstr "שחזור ההגדרות של תוכנה"
 
@@ -566,12 +940,32 @@ msgid "Returns the settings of the programs you choose to the original."
 msgstr "מחזיר את ההגדרות של התוכנות שבוחרים למצבן המקורי."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "BigLinux Config is not installed."
-msgstr "BigLinux Config אינו מותקן."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop freezes or looks messy"
 msgstr "שולחן העבודה קופא או נראה מבולגן"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Return the desktop to the original"
+msgstr "החזרת שולחן העבודה למצבו המקורי"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Log out and open System Recovery from the login screen: a desktop in use "
+"writes its settings again when it closes."
+msgstr ""
+"יש לצאת מהחשבון ולפתוח את שחזור המערכת ממסך הכניסה: שולחן עבודה שנמצא בשימוש "
+"כותב שוב את ההגדרות שלו כשהוא נסגר."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Only what you choose changes, at the next login."
+msgstr "רק מה שבוחרים משתנה, בכניסה הבאה."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore"
+msgstr "שחזור"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The chosen parts are the original ones at the next login."
+msgstr "החלקים שנבחרו יחזרו למצבם המקורי בכניסה הבאה."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen looks wrong"
@@ -596,6 +990,26 @@ msgstr "גדול מדי, קטן מדי, מסובב או מוגדל"
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Puts resolution, scale, zoom and rotation back to the defaults."
 msgstr "מחזיר את הרזולוציה, קנה המידה, ההגדלה והסיבוב לברירת המחדל."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"A restore point brings the system back to how it was on that day. Programs "
+"and updates installed after it are undone."
+msgstr ""
+"נקודת שחזור מחזירה את המערכת למצב שבו הייתה באותו יום. תוכנות ועדכונים "
+"שהותקנו אחריה מבוטלים."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Choose a restore point"
+msgstr "בחירת נקודת שחזור"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Opens the restore points of this computer."
+msgstr "פותח את נקודות השחזור של המחשב הזה."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore points also appear in the menu shown when the computer starts."
+msgstr "נקודות השחזור מופיעות גם בתפריט שמוצג כשהמחשב מופעל."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "BigLinux forum"
@@ -631,62 +1045,6 @@ msgid "3. The link to the computer's report."
 msgstr "3. הקישור לדוח המחשב."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Computer report"
-msgstr "דוח המחשב"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Without serial numbers, MAC or IP addresses."
-msgstr "בלי מספרים סידוריים, כתובות MAC או IP."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Create the report link"
-msgstr "יצירת קישור לדוח"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save the report to a file"
-msgstr "שמירת הדוח בקובץ"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save to a file"
-msgstr "שמירה בקובץ"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The report could not be sent."
-msgstr "לא ניתן היה לשלוח את הדוח."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The report could not be made."
-msgstr "לא ניתן היה ליצור את הדוח."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Send the report to filebin.net?"
-msgstr "לשלוח את הדוח ל־filebin.net?"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"filebin.net is a public service on the internet: anyone with the link can "
-"open the report, and the service deletes it after 6 days."
-msgstr ""
-"האתר filebin.net הוא שירות ציבורי באינטרנט: כל מי שיש לו את הקישור יכול "
-"לפתוח את הדוח, והשירות מוחק אותו אחרי 6 ימים."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Only show it"
-msgstr "הצגה בלבד"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Send"
-msgstr "שליחה"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Report saved."
-msgstr "הדוח נשמר."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The report could not be saved."
-msgstr "לא ניתן היה לשמור את הדוח."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "Use your phone: it does not depend on this computer and works even if this "
 "one has no internet."
@@ -702,28 +1060,85 @@ msgid "Open in this computer's browser"
 msgstr "פתיחה בדפדפן של המחשב הזה"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "The browser did not open: %s"
+msgstr "הדפדפן לא נפתח: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer report"
+msgstr "דוח המחשב"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Without serial numbers, MAC or IP addresses."
+msgstr "בלי מספרים סידוריים, כתובות MAC או IP."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create the report link"
+msgstr "יצירת קישור לדוח"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Only show it"
+msgstr "הצגה בלבד"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save the report to a file"
+msgstr "שמירת הדוח בקובץ"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save to a file"
+msgstr "שמירה בקובץ"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report was sent. This is its address:"
+msgstr "הדוח נשלח. זו הכתובת שלו:"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Preparing the report…"
+msgstr "מכין את הדוח…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send the report to filebin.net?"
+msgstr "לשלוח את הדוח ל־filebin.net?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"A restore point brings the system back to how it was on that day. Programs "
-"and updates installed after it are undone."
+"filebin.net is a public service on the internet: anyone with the link can "
+"open the report, and the service deletes it after 6 days."
 msgstr ""
-"נקודת שחזור מחזירה את המערכת למצב שבו הייתה באותו יום. תוכנות ועדכונים "
-"שהותקנו אחריה מבוטלים."
+"האתר filebin.net הוא שירות ציבורי באינטרנט: כל מי שיש לו את הקישור יכול "
+"לפתוח את הדוח, והשירות מוחק אותו אחרי 6 ימים."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Choose a restore point"
-msgstr "בחירת נקודת שחזור"
+msgid "Send"
+msgstr "שליחה"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Opens the restore points of this computer."
-msgstr "פותח את נקודות השחזור של המחשב הזה."
+msgid "Sending the report…"
+msgstr "שולח את הדוח…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restore points are not installed."
-msgstr "התוכנה „נקודות שחזור” אינה מותקנת."
+#, python-format
+msgid "Report saved: %s"
+msgstr "הדוח נשמר: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restore points also appear in the menu shown when the computer starts."
-msgstr "נקודות השחזור מופיעות גם בתפריט שמוצג כשהמחשב מופעל."
+#, python-format
+msgid "The report failed: %s"
+msgstr "הדוח נכשל: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Cancelled. If part of the report had been sent, filebin.net deletes it after "
+"6 days."
+msgstr "בוטל. אם חלק מהדוח כבר נשלח, filebin.net מוחק אותו אחרי 6 ימים."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Cancelled. Nothing was saved."
+msgstr "בוטל. שום דבר לא נשמר."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be sent."
+msgstr "לא ניתן היה לשלוח את הדוח."
 
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Repair the system from System Recovery"

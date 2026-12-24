@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: big-recovery\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:44-0300\n"
+"POT-Creation-Date: 2026-12-23 23:59-0300\n"
 "PO-Revision-Date: 2026-11-27 02:19-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,138 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0;\n"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Network settings"
+msgstr "Nastavenia siete"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "My files"
+msgstr "Moje súbory"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Terminal"
+msgstr "Terminál"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Window Maker Preferences"
+msgstr "Predvoľby Window Maker"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Control Center"
+msgstr "Ovládacie centrum"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Programs"
+msgstr "Programy"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Drivers"
+msgstr "Ovládače"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer information"
+msgstr "Informácie o počítači"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Program settings"
+msgstr "Nastavenia programov"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Desktop layouts"
+msgstr "Rozloženia pracovnej plochy"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space"
+msgstr "Uvoľniť miesto"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Restore points"
+msgstr "Body obnovy"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Screen reader"
+msgstr "Čítačka obrazovky"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "It needs the password of an administrator of this computer."
+msgstr "Treba heslo správcu tohto počítača."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid ""
+"One of its own components is missing. Finish the update, or install the "
+"program again."
+msgstr ""
+"Chýba jedna z vlastných súčastí programu. Dokončite aktualizáciu alebo "
+"program nainštalujte znova."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "A service it depends on is not running. Restart the computer."
+msgstr "Služba, od ktorej program závisí, nebeží. Reštartujte počítač."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "It only works in a graphical mode this screen does not offer."
+msgstr "Funguje len v grafickom režime, ktorý táto obrazovka neponúka."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "The installed version is too old for this. Update the system."
+msgstr "Nainštalovaná verzia je na to príliš stará. Aktualizujte systém."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#, python-format
+msgid "The program stopped by an error of its own (signal %d)."
+msgstr "Program sa zastavil pre vlastnú chybu (signál %d)."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#, python-format
+msgid "The program closed right away with error %d."
+msgstr "Program sa hneď zatvoril s chybou %d."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "It ended without saying why."
+msgstr "Skončilo sa to bez udania dôvodu."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Another program is installing or updating. Wait for it to finish."
+msgstr "Iný program práve inštaluje alebo aktualizuje. Počkajte, kým skončí."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Finish the interrupted update first."
+msgstr "Najprv dokončite prerušenú aktualizáciu."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "Free up space first."
+msgstr "Najprv uvoľnite miesto."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first."
+msgstr "Najprv sa pripojte na internet."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "The system has updates waiting. Update it first; then install this."
+msgstr ""
+"Na systém čakajú aktualizácie. Najprv ho aktualizujte, potom nainštalujte "
+"tento program."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/tools.py
+msgid "The program was not found in this computer's repositories."
+msgstr "Program sa nenašiel v repozitároch tohto počítača."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/widgets.py
+msgid "Show details"
+msgstr "Zobraziť podrobnosti"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/widgets.py
+msgid "QR code with the address, for a phone camera"
+msgstr "QR kód s adresou, pre fotoaparát telefónu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/wifi_agent.py
 msgid "Password"
@@ -41,12 +173,60 @@ msgid "Connect"
 msgstr "Pripojiť"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Back"
-msgstr "Späť"
+msgid "Another program is changing the system. Wait for it to finish."
+msgstr "Iný program práve mení systém. Počkajte, kým skončí."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Square code with the summary, for a phone camera"
-msgstr "Štvorcový kód so súhrnom pre fotoaparát telefónu"
+msgid "Free up space to finish the update"
+msgstr "Uvoľnite miesto, aby sa aktualizácia mohla dokončiť"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space: the disk is almost full"
+msgstr "Uvoľnite miesto: disk je takmer plný"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet to finish the update"
+msgstr "Pripojte sa na internet, aby sa aktualizácia mohla dokončiť"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Finish the update that stopped halfway"
+msgstr "Dokončite aktualizáciu, ktorá sa zastavila v polovici"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "This computer is not connected to the internet"
+msgstr "Tento počítač nie je pripojený na internet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The video card is not being used"
+msgstr "Grafická karta sa nepoužíva"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Some checks could not be made"
+msgstr "Niektoré kontroly sa nepodarilo vykonať"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Started from the install media: the installed system was not checked"
+msgstr "Spustené z inštalačného média: nainštalovaný systém sa neskontroloval"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The check found no problems."
+msgstr "Kontrola nenašla žiadne problémy."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Dock, Clip, drawers and workspaces"
+msgstr "Dock, Clip, zásuvky a virtuálne plochy"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Desktop menu"
+msgstr "Ponuka pracovnej plochy"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Preferences and keyboard shortcuts"
+msgstr "Predvoľby a klávesové skratky"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Window rules and their icons"
+msgstr "Pravidlá okien a ich ikony"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #: locale/big-recovery.desktop.in
@@ -54,24 +234,60 @@ msgid "System Recovery"
 msgstr "Obnova systému"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Checking the computer…"
-msgstr "Kontroluje sa počítač…"
+#, python-format
+msgid "The system services do not answer: %s"
+msgstr "Systémové služby neodpovedajú: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Disk space"
-msgstr "Miesto na disku"
+msgid "Back"
+msgstr "Späť"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Update"
-msgstr "Aktualizácia"
+msgid "Check again"
+msgstr "Skontrolovať znova"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Internet"
-msgstr "Internet"
+msgid "Looks for problems in the computer again."
+msgstr "Znova vyhľadá problémy v počítači."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Video card"
-msgstr "Grafická karta"
+#, python-format
+msgid "%s (not confirmed)"
+msgstr "%s (nepotvrdené)"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Desktop to repair: %s"
+msgstr "Pracovná plocha na opravu: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The desktop these repairs are for. Click to choose another."
+msgstr ""
+"Pracovná plocha, ktorej sa tieto opravy týkajú. Kliknutím vyberiete inú."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Desktop to repair"
+msgstr "Pracovná plocha na opravu"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Which desktop is having the problem?"
+msgstr "Ktorá pracovná plocha má problém?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "No record of the last login was found on this computer."
+msgstr "V tomto počítači sa nenašiel záznam o poslednom prihlásení."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Continue"
+msgstr "Pokračovať"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Close"
+msgstr "Zavrieť"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "See options"
+msgstr "Zobraziť možnosti"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "What is happening?"
@@ -114,40 +330,41 @@ msgid "Tools"
 msgstr "Nástroje"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Checking the computer…"
+msgstr "Kontroluje sa počítač…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Disk space"
+msgstr "Miesto na disku"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Internet"
+msgstr "Internet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Update"
+msgstr "Aktualizácia"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Video card"
+msgstr "Grafická karta"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Checking…"
 msgstr "Kontroluje sa…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
-msgid "%d problem found"
-msgid_plural "%d problems found"
-msgstr[0] "Našlo sa %d problémov"
-msgstr[1] "Našiel sa %d problém"
-msgstr[2] "Našli sa %d problémy"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"Fix them in the order of the numbers: without free space, the update cannot "
-"finish."
-msgstr ""
-"Opravte ich v poradí čísel: bez voľného miesta sa aktualizácia nemôže "
-"dokončiť."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Is something else happening?"
-msgstr "Deje sa ešte niečo iné?"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The check found no problems."
-msgstr "Kontrola nenašla žiadne problémy."
+msgid "Could not check: %s"
+msgstr "Nepodarilo sa skontrolovať: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Free space before continuing."
 msgstr "Pred pokračovaním uvoľnite miesto."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to the internet first."
-msgstr "Najprv sa pripojte na internet."
+msgid "Not checked: started from the install media"
+msgstr "Neskontrolované: spustené z inštalačného média"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -171,6 +388,10 @@ msgid "Connected"
 msgstr "Pripojené"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Without its driver in this start, as chosen"
+msgstr "Pri tomto spustení bez ovládača, ako bolo zvolené"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
 msgid "Driver in use: %s"
 msgstr "Používaný ovládač: %s"
@@ -189,12 +410,12 @@ msgid "Free space"
 msgstr "Uvoľniť miesto"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free Up Space is not installed."
-msgstr "Program Uvoľniť miesto nie je nainštalovaný."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "No connection"
 msgstr "Bez pripojenia"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Another program is installing or updating."
+msgstr "Iný program práve inštaluje alebo aktualizuje."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -218,92 +439,60 @@ msgid "The video card driver did not start"
 msgstr "Ovládač grafickej karty sa nespustil"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "See options"
-msgstr "Zobraziť možnosti"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "My files"
-msgstr "Moje súbory"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Copy, view or delete files."
 msgstr "Kopírovať, prezerať alebo mazať súbory."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Free up space"
-msgstr "Uvoľniť miesto"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "See what takes the disk."
 msgstr "Pozrite sa, čo zaberá disk."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Programs"
-msgstr "Programy"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install or remove programs."
 msgstr "Inštalovať alebo odstraňovať programy."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Pamac is not installed."
-msgstr "Pamac nie je nainštalovaný."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Drivers"
-msgstr "Ovládače"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Video, Wi-Fi and printer."
 msgstr "Grafika, Wi-Fi a tlačiareň."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The Driver Manager is not installed."
-msgstr "Správca ovládačov nie je nainštalovaný."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Computer information"
-msgstr "Informácie o počítači"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "To show whoever is helping."
 msgstr "Na ukázanie tomu, kto pomáha."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Big Hardware Info is not installed."
-msgstr "Big Hardware Info nie je nainštalovaný."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Control Center"
-msgstr "Ovládacie centrum"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "All the settings."
 msgstr "Všetky nastavenia."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No settings program is installed."
-msgstr "Nie je nainštalovaný žiadny program nastavení."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Terminal"
-msgstr "Terminál"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "For those who use commands."
 msgstr "Pre tých, ktorí používajú príkazy."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No terminal is installed."
-msgstr "Nie je nainštalovaný žiadny terminál."
+msgid "Turns the screen reader on or off."
+msgstr "Zapne alebo vypne čítačku obrazovky."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Recovery"
 msgstr "Obnova"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Goes back to the recovery screen."
+msgstr "Vráti sa na obrazovku obnovy."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Network"
+msgstr "Sieť"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Opens the network settings."
+msgstr "Otvorí nastavenia siete."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to login"
 msgstr "Späť na prihlásenie"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Close Recovery"
+msgstr "Zavrieť Obnovu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Go back to the login screen?"
@@ -342,16 +531,113 @@ msgid "The programs opened from this screen will be closed."
 msgstr "Programy otvorené z tejto obrazovky sa zatvoria."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No network settings program is installed."
-msgstr "Nie je nainštalovaný žiadny program na nastavenie siete."
+#, python-format
+msgid "The computer refused: %s"
+msgstr "Počítač odmietol: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "No file manager is installed."
-msgstr "Nie je nainštalovaný žiadny správca súborov."
+msgid "The system services do not answer."
+msgstr "Systémové služby neodpovedajú."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen reader (Orca) is not installed."
-msgstr "Čítačka obrazovky (Orca) nie je nainštalovaná."
+#, python-format
+msgid "Opening: %s…"
+msgstr "Otvára sa: %s…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "No window appeared yet: %s"
+msgstr "Zatiaľ sa neobjavilo žiadne okno: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "It showed no window after %d seconds."
+msgstr "Ani po %d sekundách sa neobjavilo žiadne okno."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%s did not open"
+msgstr "Neotvorilo sa: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Try again"
+msgstr "Skúsiť znova"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open another program"
+msgstr "Otvoriť iný program"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install…"
+msgstr "Nainštalovať…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"The program for this is not installed. It can be installed now, from this "
+"computer's repositories."
+msgstr ""
+"Program, ktorý je na to potrebný, nie je nainštalovaný. Dá sa nainštalovať "
+"hneď, z repozitárov tohto počítača."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"The program for this is not installed. It comes with the system: finish the "
+"update, or go back to an earlier day."
+msgstr ""
+"Program, ktorý je na to potrebný, nie je nainštalovaný. Je súčasťou systému: "
+"dokončite aktualizáciu alebo sa vráťte k skoršiemu dňu."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Not installed: %s"
+msgstr "Nie je nainštalované: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Checking what the installation needs…"
+msgstr "Zisťuje sa, čo inštalácia potrebuje…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Installing: %s"
+msgstr "Inštaluje sa: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Installed. It is ready to open."
+msgstr "Nainštalované. Už to môžete otvoriť."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Open"
+msgstr "Otvoriť"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "It cannot be installed now"
+msgstr "Teraz sa to nedá nainštalovať"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Update the system"
+msgstr "Aktualizovať systém"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Install %s?"
+msgstr "Nainštalovať %s?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid ""
+"%(count)d package from %(source)s, %(size)s to download. Nothing is removed."
+msgid_plural ""
+"%(count)d packages from %(source)s, %(size)s to download. Nothing is removed."
+msgstr[0] ""
+"%(count)d balíkov z %(source)s, na stiahnutie %(size)s. Nič sa neodstráni."
+msgstr[1] ""
+"%(count)d balík z %(source)s, na stiahnutie %(size)s. Nič sa neodstráni."
+msgstr[2] ""
+"%(count)d balíky z %(source)s, na stiahnutie %(size)s. Nič sa neodstráni."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Install"
+msgstr "Nainštalovať"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -359,49 +645,60 @@ msgid "The screen reader did not stop: %s"
 msgstr "Čítačka obrazovky sa nezastavila: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-#, python-format
-msgid "The computer refused: %s"
-msgstr "Počítač odmietol: %s"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Starting…"
 msgstr "Spúšťa sa…"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Show details"
-msgstr "Zobraziť podrobnosti"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Do not turn off the computer."
 msgstr "Nevypínajte počítač."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Recovery panel"
-msgstr "Panel obnovy"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Done"
-msgstr "Hotovo"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restart now"
-msgstr "Reštartovať teraz"
+msgid "Cancelled. Nothing was changed."
+msgstr "Zrušené. Nič sa nezmenilo."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Back to start"
 msgstr "Späť na začiatok"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Done"
+msgstr "Hotovo"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "It did not work"
 msgstr "Nepodarilo sa"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Show this screen to someone who can help, or try again."
-msgstr "Ukážte túto obrazovku niekomu, kto vie pomôcť, alebo to skúste znova."
+msgid "What the system answered"
+msgstr "Čo systém odpovedal"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Show this screen to someone who can help"
+msgstr "Ukážte túto obrazovku niekomu, kto môže pomôcť"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The details below say what was tried."
+msgstr "Podrobnosti nižšie hovoria, čo sa skúšalo."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "This needs the password of an administrator of this computer."
 msgstr "Na toto treba heslo správcu tohto počítača."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart now?"
+msgstr "Reštartovať teraz?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restart now"
+msgstr "Reštartovať teraz"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Recovery panel"
+msgstr "Panel obnovy"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The update stopped halfway"
+msgstr "Aktualizácia sa zastavila v polovici"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
@@ -410,14 +707,6 @@ msgid ""
 msgstr ""
 "Keď sa aktualizácia zastaví uprostred, niektoré programy zostanú vymenené "
 "len do polovice a počítač nemusí spustiť pracovnú plochu."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Connect to the internet first"
-msgstr "Najprv sa pripojte na internet"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Wi-Fi, a network cable or a phone over USB."
-msgstr "Wi-Fi, sieťový kábel alebo telefón cez USB."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Finish the update"
@@ -435,6 +724,50 @@ msgid "Finish update"
 msgstr "Dokončiť aktualizáciu"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Checking space and connection…"
+msgstr "Kontroluje sa miesto a pripojenie…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "This is the live system"
+msgstr "Toto je live systém"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"It runs from the installation media and is not updated. Start the installed "
+"system to finish its update."
+msgstr ""
+"Beží z inštalačného média a neaktualizuje sa. Spustite nainštalovaný systém "
+"a dokončite jeho aktualizáciu tam."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Another program is changing the system"
+msgstr "Iný program práve mení systém"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wait for it to finish, then try again."
+msgstr "Počkajte, kým skončí, a potom to skúste znova."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Free up space first"
+msgstr "Najprv uvoľnite miesto"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Without free space, the update cannot finish."
+msgstr "Bez voľného miesta sa aktualizácia nedá dokončiť."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Connect to the internet first"
+msgstr "Najprv sa pripojte na internet"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Wi-Fi, a network cable or a phone over USB."
+msgstr "Wi-Fi, sieťový kábel alebo telefón cez USB."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The computer could not be checked"
+msgstr "Počítač sa nepodarilo skontrolovať"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Finishing the update"
 msgstr "Dokončuje sa aktualizácia"
 
@@ -443,16 +776,12 @@ msgid "The update is finished. Restart the computer to use it."
 msgstr "Aktualizácia sa dokončila. Na jej použitie reštartujte počítač."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The update stopped halfway"
-msgstr "Aktualizácia sa zastavila v polovici"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"The program that makes the video card show the image did not start. Choose "
-"one way, in this order."
+"When the screen goes black, the program that makes the video card show the "
+"image may have failed. Try these in order."
 msgstr ""
-"Program, vďaka ktorému grafická karta zobrazuje obraz, sa nespustil. Vyberte "
-"jeden spôsob, v tomto poradí."
+"Keď obrazovka sčernie, mohol zlyhať program, vďaka ktorému grafická karta "
+"zobrazuje obraz. Vyskúšajte tieto možnosti v poradí."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Install the video card program again"
@@ -467,16 +796,17 @@ msgstr ""
 "internet."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Open"
-msgstr "Otvoriť"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Start once without the video card"
 msgstr "Raz spustiť bez grafickej karty"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The image is slower, for this one start only. Restarts the computer."
 msgstr "Obraz je pomalší, len pri tomto jednom spustení. Reštartuje počítač."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "If the start menu has no such entry, one is added to %s."
+msgstr "Ak ponuka spustenia takú položku nemá, pridá sa do %s."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Prepare"
@@ -501,6 +831,22 @@ msgstr "Použije jadro systému spred aktualizácie, na jedno spustenie."
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Choose"
 msgstr "Vybrať"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Only one system core is installed. Going back to an earlier day also brings "
+"the earlier core."
+msgstr ""
+"Nainštalované je len jedno jadro systému. Návrat k skoršiemu dňu vráti aj "
+"skoršie jadro."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "This is the live system: choose it in the menu of its next start."
+msgstr "Toto je live systém: vyberte to v ponuke pri jeho ďalšom spustení."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "This computer does not start through GRUB."
+msgstr "Tento počítač sa nespúšťa cez GRUB."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 #, python-format
@@ -528,8 +874,48 @@ msgid "Earlier versions of the system"
 msgstr "Skoršie verzie systému"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The screen returns to the recommended size at the next login."
-msgstr "Pri ďalšom prihlásení sa obrazovka vráti na odporúčanú veľkosť."
+msgid "There was nothing to change: the settings are the original ones."
+msgstr "Nebolo čo meniť: nastavenia sú pôvodné."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "Puts back the settings saved on %s."
+msgstr "Vráti nastavenia uložené %s."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo an earlier change"
+msgstr "Vrátiť späť skoršiu zmenu"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo the last change"
+msgstr "Vrátiť späť poslednú zmenu"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Undo"
+msgstr "Vrátiť späť"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The saved settings are back at the next login."
+msgstr "Uložené nastavenia sa vrátia pri ďalšom prihlásení."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid ""
+"Removes the saved resolution, scale, rotation and zoom of %s. The rest of "
+"the desktop stays."
+msgstr ""
+"Odstráni uložené rozlíšenie, mierku, otočenie a priblíženie plochy %s. "
+"Zvyšok pracovnej plochy zostane."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "A copy is kept, and this page can undo it."
+msgstr "Uchová sa kópia a na tejto stránke sa to dá vrátiť späť."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "%s has no saved screen settings: it already uses the recommended size."
+msgstr ""
+"Plocha %s nemá uložené nastavenia obrazovky: už používa odporúčanú veľkosť."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The image is too big, too small or turned"
@@ -540,14 +926,12 @@ msgid "Return the screen to the recommended size"
 msgstr "Vrátiť obrazovku na odporúčanú veľkosť"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Removes the saved resolution, scale, rotation and zoom of your desktop."
-msgstr ""
-"Odstráni uložené rozlíšenie, mierku, otočenie a priblíženie vašej pracovnej "
-"plochy."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Return to recommended"
 msgstr "Vrátiť na odporúčané"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The screen returns to the recommended size at the next login."
+msgstr "Pri ďalšom prihlásení sa obrazovka vráti na odporúčanú veľkosť."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Choose a desktop layout"
@@ -558,10 +942,6 @@ msgid "One click puts the panel, the menu and the icons in place."
 msgstr "Jedným kliknutím dáte panel, ponuku a ikony na svoje miesto."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The desktop layouts are not installed."
-msgstr "Rozloženia pracovnej plochy nie sú nainštalované."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "Restore a program's settings"
 msgstr "Obnoviť nastavenia programu"
 
@@ -570,12 +950,32 @@ msgid "Returns the settings of the programs you choose to the original."
 msgstr "Vráti nastavenia vybraných programov do pôvodného stavu."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "BigLinux Config is not installed."
-msgstr "BigLinux Config nie je nainštalovaný."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The desktop freezes or looks messy"
 msgstr "Pracovná plocha zamŕza alebo vyzerá rozhádzane"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Return the desktop to the original"
+msgstr "Vrátiť pracovnú plochu do pôvodného stavu"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Log out and open System Recovery from the login screen: a desktop in use "
+"writes its settings again when it closes."
+msgstr ""
+"Odhláste sa a otvorte Obnovu systému z prihlasovacej obrazovky: používaná "
+"pracovná plocha pri zatvorení svoje nastavenia znova zapíše."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Only what you choose changes, at the next login."
+msgstr "Zmení sa len to, čo vyberiete, a to pri ďalšom prihlásení."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore"
+msgstr "Obnoviť"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The chosen parts are the original ones at the next login."
+msgstr "Vybrané časti budú pri ďalšom prihlásení v pôvodnom stave."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "The screen looks wrong"
@@ -601,6 +1001,27 @@ msgstr "Príliš veľká, príliš malá, otočená alebo priblížená"
 msgid "Puts resolution, scale, zoom and rotation back to the defaults."
 msgstr ""
 "Vráti rozlíšenie, mierku, priblíženie a otočenie na predvolené hodnoty."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"A restore point brings the system back to how it was on that day. Programs "
+"and updates installed after it are undone."
+msgstr ""
+"Bod obnovy vráti systém do stavu, v akom bol v ten deň. Programy a "
+"aktualizácie nainštalované po ňom sa vrátia späť."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Choose a restore point"
+msgstr "Vybrať bod obnovy"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Opens the restore points of this computer."
+msgstr "Otvorí body obnovy tohto počítača."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Restore points also appear in the menu shown when the computer starts."
+msgstr ""
+"Body obnovy sa zobrazujú aj v ponuke, ktorá sa ukáže pri spustení počítača."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid "BigLinux forum"
@@ -636,62 +1057,6 @@ msgid "3. The link to the computer's report."
 msgstr "3. Odkaz na správu o počítači."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Computer report"
-msgstr "Správa o počítači"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Without serial numbers, MAC or IP addresses."
-msgstr "Bez sériových čísel a adries MAC či IP."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Create the report link"
-msgstr "Vytvoriť odkaz na správu"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save the report to a file"
-msgstr "Uložiť správu do súboru"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Save to a file"
-msgstr "Uložiť do súboru"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The report could not be sent."
-msgstr "Správu sa nepodarilo odoslať."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The report could not be made."
-msgstr "Správu sa nepodarilo vytvoriť."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Send the report to filebin.net?"
-msgstr "Odoslať správu na filebin.net?"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid ""
-"filebin.net is a public service on the internet: anyone with the link can "
-"open the report, and the service deletes it after 6 days."
-msgstr ""
-"filebin.net je verejná služba na internete: správu môže otvoriť ktokoľvek, "
-"kto má odkaz, a služba ju po 6 dňoch vymaže."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Only show it"
-msgstr "Len zobraziť"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Send"
-msgstr "Odoslať"
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Report saved."
-msgstr "Správa sa uložila."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "The report could not be saved."
-msgstr "Správu sa nepodarilo uložiť."
-
-#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
 "Use your phone: it does not depend on this computer and works even if this "
 "one has no internet."
@@ -708,29 +1073,85 @@ msgid "Open in this computer's browser"
 msgstr "Otvoriť v prehliadači tohto počítača"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
+#, python-format
+msgid "The browser did not open: %s"
+msgstr "Prehliadač sa neotvoril: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Computer report"
+msgstr "Správa o počítači"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Without serial numbers, MAC or IP addresses."
+msgstr "Bez sériových čísel a adries MAC či IP."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Create the report link"
+msgstr "Vytvoriť odkaz na správu"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Only show it"
+msgstr "Len zobraziť"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save the report to a file"
+msgstr "Uložiť správu do súboru"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Save to a file"
+msgstr "Uložiť do súboru"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report was sent. This is its address:"
+msgstr "Správa bola odoslaná. Toto je jej adresa:"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Preparing the report…"
+msgstr "Pripravuje sa správa…"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Send the report to filebin.net?"
+msgstr "Odoslať správu na filebin.net?"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
 msgid ""
-"A restore point brings the system back to how it was on that day. Programs "
-"and updates installed after it are undone."
+"filebin.net is a public service on the internet: anyone with the link can "
+"open the report, and the service deletes it after 6 days."
 msgstr ""
-"Bod obnovy vráti systém do stavu, v akom bol v ten deň. Programy a "
-"aktualizácie nainštalované po ňom sa vrátia späť."
+"filebin.net je verejná služba na internete: správu môže otvoriť ktokoľvek, "
+"kto má odkaz, a služba ju po 6 dňoch vymaže."
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Choose a restore point"
-msgstr "Vybrať bod obnovy"
+msgid "Send"
+msgstr "Odoslať"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Opens the restore points of this computer."
-msgstr "Otvorí body obnovy tohto počítača."
+msgid "Sending the report…"
+msgstr "Odosiela sa správa…"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restore points are not installed."
-msgstr "Body obnovy nie sú nainštalované."
+#, python-format
+msgid "Report saved: %s"
+msgstr "Správa uložená: %s"
 
 #: big-recovery/usr/share/big-recovery/big_recovery/window.py
-msgid "Restore points also appear in the menu shown when the computer starts."
-msgstr ""
-"Body obnovy sa zobrazujú aj v ponuke, ktorá sa ukáže pri spustení počítača."
+#, python-format
+msgid "The report failed: %s"
+msgstr "Správa zlyhala: %s"
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid ""
+"Cancelled. If part of the report had been sent, filebin.net deletes it after "
+"6 days."
+msgstr "Zrušené. Ak sa časť správy odoslala, filebin.net ju po 6 dňoch vymaže."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "Cancelled. Nothing was saved."
+msgstr "Zrušené. Nič sa neuložilo."
+
+#: big-recovery/usr/share/big-recovery/big_recovery/window.py
+msgid "The report could not be sent."
+msgstr "Správu sa nepodarilo odoslať."
 
 #: locale/br.com.biglinux.recovery.policy.in
 msgid "Repair the system from System Recovery"

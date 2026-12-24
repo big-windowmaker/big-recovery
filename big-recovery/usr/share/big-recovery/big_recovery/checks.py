@@ -1,8 +1,7 @@
 """What is wrong with this computer, read without changing anything.
 
-Each check returns a Finding when it sees a problem, None when it does not,
-and leaves anything it cannot read as no finding: the person can still pick
-the symptom by hand.
+Each check returns a Finding when it sees a problem and None when it does not.
+One that cannot read what it needs raises: "not checked" is never "no problem".
 """
 
 from __future__ import annotations
@@ -25,6 +24,8 @@ SAFE_VIDEO = Path("/run/big-driver-manager/safe-video.env")
 NVIDIA_FALLBACK = Path("/run/big-driver-manager/nvidia-fallback")
 DRM = Path("/sys/class/drm")
 PROC = Path("/proc")
+# Where the live system mounts the medium it started from.
+LIVE = (Path("/run/miso/bootmnt"), Path("/run/archiso/bootmnt"))
 # Programs that change packages without a process named pacman (libalpm):
 # pamac-broker is Pamac's root service; pamac-daemon is an older Pamac's.
 PACKAGE_MANAGERS = frozenset({"pacman", "pamac-broker", "pamac-daemon", "packagekitd"})
@@ -46,6 +47,8 @@ class Finding:
 
 
 def disk(path: str = "/") -> Finding | None:
+    if live():
+        return None  # the root is this computer's memory
     usage = shutil.disk_usage(path)
     if usage.free >= LOW_SPACE_BYTES and usage.free / usage.total >= LOW_SPACE_FRACTION:
         return None
@@ -54,22 +57,29 @@ def disk(path: str = "/") -> Finding | None:
     )
 
 
-def network() -> Finding | None:
-    try:
-        bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
-        reply = bus.call_sync(
+def live() -> bool:
+    return any(path.exists() for path in LIVE)
+
+
+def _network_manager(name: str):
+    return (
+        Gio.bus_get_sync(Gio.BusType.SYSTEM)
+        .call_sync(
             "org.freedesktop.NetworkManager",
             "/org/freedesktop/NetworkManager",
             "org.freedesktop.DBus.Properties",
             "Get",
-            GLib.Variant("(ss)", ("org.freedesktop.NetworkManager", "State")),
+            GLib.Variant("(ss)", ("org.freedesktop.NetworkManager", name)),
             GLib.VariantType("(v)"),
             Gio.DBusCallFlags.NONE,
             3000,
         )
-    except GLib.Error:
-        return None  # no NetworkManager to ask
-    state = reply.unpack()[0]
+        .unpack()[0]
+    )
+
+
+def network() -> Finding | None:
+    state = _network_manager("State")
     return (
         None if state == NM_CONNECTED_GLOBAL else Finding("network", {"state": state})
     )
@@ -77,26 +87,15 @@ def network() -> Finding | None:
 
 def connection_type() -> str:
     """NetworkManager's type of the connection in use ("802-3-ethernet",
-    "802-11-wireless", ...), or "" when there is none or no NetworkManager."""
-    try:
-        reply = Gio.bus_get_sync(Gio.BusType.SYSTEM).call_sync(
-            "org.freedesktop.NetworkManager",
-            "/org/freedesktop/NetworkManager",
-            "org.freedesktop.DBus.Properties",
-            "Get",
-            GLib.Variant(
-                "(ss)", ("org.freedesktop.NetworkManager", "PrimaryConnectionType")
-            ),
-            GLib.VariantType("(v)"),
-            Gio.DBusCallFlags.NONE,
-            3000,
-        )
-    except GLib.Error:
-        return ""
-    return reply.unpack()[0]
+    "802-11-wireless", ...), "" when there is none."""
+    return _network_manager("PrimaryConnectionType")
 
 
-def _package_manager_running(proc: Path = PROC) -> bool:
+def package_manager_running(proc: Path = PROC, lock: Path = PACMAN_LOCK) -> bool:
+    """A program is changing packages. Pamac's broker stays a minute after its
+    work, and libalpm keeps the lock only while it works."""
+    if not lock.exists() or stale_lock(lock):
+        return False
     for process in proc.iterdir():
         if not process.name.isdigit():
             continue
@@ -141,28 +140,31 @@ def boot_time(stat: Path = PROC / "stat") -> float:
     raise ValueError("no btime in /proc/stat")
 
 
+def stale_lock(lock: Path = PACMAN_LOCK) -> bool:
+    """A lock from before this boot belongs to no running program; a newer one
+    may be pamac's or auto-unlock-pacman's at work."""
+    try:
+        return lock.stat().st_mtime < boot_time()
+    except OSError:
+        return False
+
+
 def update(log: Path = PACMAN_LOG, lock: Path = PACMAN_LOCK) -> Finding | None:
-    if _package_manager_running():
-        return None
-    # A lock from before this boot belongs to no running program; a newer one
-    # may be pamac's or auto-unlock-pacman's at work.
-    try:
-        stale_lock = lock.stat().st_mtime < boot_time()
-    except OSError:
-        stale_lock = False
-    try:
-        with log.open("rb") as handle:
-            handle.seek(max(0, log.stat().st_size - 256 * 1024))
-            tail = handle.read().decode("utf-8", errors="replace")
-    except OSError:
-        tail = ""
+    if package_manager_running():
+        return Finding("update", {"running": True})
+    stale = stale_lock(lock)
+    # From the last start on: one transaction's hooks can fill megabytes.
+    data = log.read_bytes()
+    start = max(data.rfind(b"[ALPM] transaction started"), 0)
+    tail = data[data.rfind(b"\n", 0, start) + 1 :].decode("utf-8", errors="replace")
     interrupted = interrupted_transaction(tail)
-    if not (stale_lock or interrupted):
+    if not (stale or interrupted):
         return None
     return Finding(
         "update",
         {
-            "stale_lock": stale_lock,
+            "running": False,
+            "stale_lock": stale,
             "interrupted": interrupted,
             "started": last_transaction_time(tail),
         },
@@ -188,19 +190,18 @@ def video_driver(drm: Path = DRM) -> str:
     return ""
 
 
+def video_off_by_choice(cmdline: Path = PROC / "cmdline") -> bool:
+    """This start was asked for without the video card's driver."""
+    return "nomodeset" in cmdline.read_text(encoding="utf-8").split()
+
+
 def video() -> Finding | None:
     safe = SAFE_VIDEO.exists()
     fallback = NVIDIA_FALLBACK.exists()
-    firmware = _firmware_only()
+    firmware = _firmware_only() and not video_off_by_choice()
     if not (safe or fallback or firmware):
         return None
     return Finding(
         "video",
         {"safe_video": safe, "nvidia_fallback": fallback, "firmware_only": firmware},
     )
-
-
-def all_findings() -> list[Finding]:
-    """Every problem found, in the order to fix them: space first (an update
-    needs it), then the connection, the update, and the video driver."""
-    return [f for f in (disk(), network(), update(), video()) if f is not None]

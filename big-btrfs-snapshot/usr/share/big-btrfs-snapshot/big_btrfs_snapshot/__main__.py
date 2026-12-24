@@ -1,9 +1,13 @@
 """The restore points window, over big-btrfs-snapshot."""
 
 import gettext
+import os
 import sys
 
 import gi
+
+# GTK_THEME replaces libadwaita's whole stylesheet as GTK loads.
+os.environ.pop("GTK_THEME", None)
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")

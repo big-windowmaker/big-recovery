@@ -1,0 +1,171 @@
+/* Palette of Big WindowMaker's own programs. Relief: light on the top and
+   left edges, dark on the bottom and right; inverted when sunken. */
+:root {
+  --face: #aeaaae;
+  --well: #c9c6c9;
+  --ink: #000000;
+  --edge-light: #ffffff;
+  --edge-dark: #515551;
+  --off: #5f5b5f;
+  --bar: #2b2b30;
+  --bar-ink: #ffffff;
+  --paper: #ffffd2;
+  --paper-ink: #000000;
+  --focus: #000000;
+  --good: #1d5128;
+  --bad: #7d1616;
+  --selected: #3c3c42;
+  --selected-ink: #ffffff;
+
+  --window-bg-color: var(--face);
+  --window-fg-color: var(--ink);
+  --view-bg-color: var(--well);
+  --view-fg-color: var(--ink);
+  --headerbar-bg-color: var(--bar);
+  --headerbar-fg-color: var(--bar-ink);
+  --headerbar-backdrop-color: var(--bar);
+  --card-bg-color: var(--face);
+  --card-fg-color: var(--ink);
+  --dialog-bg-color: var(--face);
+  --dialog-fg-color: var(--ink);
+  --popover-bg-color: var(--face);
+  --popover-fg-color: var(--ink);
+  --accent-bg-color: var(--selected);
+  --accent-fg-color: var(--selected-ink);
+  --accent-color: var(--ink);
+  --success-bg-color: var(--good);
+  --success-fg-color: #ffffff;
+  --success-color: var(--good);
+  --warning-bg-color: var(--paper);
+  --warning-fg-color: var(--paper-ink);
+  --warning-color: var(--ink);
+  --error-bg-color: var(--bad);
+  --error-fg-color: #ffffff;
+  --error-color: var(--bad);
+  --destructive-bg-color: var(--bad);
+  --destructive-fg-color: #ffffff;
+  --destructive-color: var(--bad);
+  --border-opacity: 100%;
+  --dim-opacity: 85%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --face: #3a3a3e;
+    --well: #2a2a2e;
+    --ink: #e8e8e8;
+    --edge-light: #66666c;
+    --edge-dark: #141416;
+    --off: #9a9aa0;
+    --bar: #18181b;
+    --paper: #3b3622;
+    --paper-ink: #f4e9b8;
+    --focus: #f4e9b8;
+    --good: #8fd19a;
+    --bad: #f0a0a0;
+    --selected: #66666c;
+    --success-fg-color: #000000;
+    --error-fg-color: #000000;
+    --destructive-fg-color: #000000;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root { --edge-dark: #000000; --off: var(--ink); --dim-opacity: 100%; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root { --face: #1a1a1c; --well: #000000; --ink: #ffffff;
+    --edge-light: #ffffff; --edge-dark: #ffffff; }
+}
+
+* { border-radius: 0; box-shadow: none; text-shadow: none; transition: none; }
+
+window, .background { background: var(--face); color: var(--ink); }
+
+/* Raised controls */
+button, .raised {
+  background: var(--face); color: var(--ink);
+  border: 1px solid;
+  border-color: var(--edge-light) var(--edge-dark) var(--edge-dark) var(--edge-light);
+  opacity: 1;
+}
+button { padding: 5px 12px; font-weight: 400; }
+button:hover { background: color-mix(in srgb, var(--face) 88%, var(--edge-light)); }
+button:active, button:checked {
+  background: var(--well);
+  border-color: var(--edge-dark) var(--edge-light) var(--edge-light) var(--edge-dark);
+}
+button:disabled { color: var(--off); filter: none; }
+button.flat { border-color: transparent; background: none; }
+button.flat:hover {
+  border-color: var(--edge-light) var(--edge-dark) var(--edge-dark) var(--edge-light);
+}
+button.flat:active, button.flat:checked {
+  border-color: var(--edge-dark) var(--edge-light) var(--edge-light) var(--edge-dark);
+}
+/* The action that goes on: a dark ring, as on a panel's default button. */
+button.suggested-action, button.primary {
+  font-weight: 700; background: var(--face); color: var(--ink);
+  outline: 1px solid var(--ink); outline-offset: 1px; margin: 2px;
+}
+button.suggested-action:disabled, button.primary:disabled {
+  color: var(--off); outline-color: var(--off);
+}
+button.destructive-action { font-weight: 700; background: var(--face); color: var(--bad); }
+button:focus-visible, row:focus-visible, textview:focus-visible,
+expander-widget:focus-visible title, label:focus-visible, checkbutton:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: -4px;
+}
+checkbutton:focus-visible { outline-offset: 0; }
+
+/* Sunken surfaces */
+.sunken, .log, entry, textview, scrolledwindow.log, progressbar trough, levelbar trough,
+list.boxed-list, .boxed-list-separate row, .card {
+  background: var(--well); color: var(--ink);
+  border: 1px solid;
+  border-color: var(--edge-dark) var(--edge-light) var(--edge-light) var(--edge-dark);
+}
+list.boxed-list row { border-bottom: 1px solid color-mix(in srgb, var(--edge-dark) 45%, transparent); }
+list.boxed-list row:last-child { border-bottom: none; }
+progressbar trough, levelbar trough { min-height: 12px; }
+progressbar progress, levelbar block.filled { background: var(--selected); min-height: 12px; }
+checkbutton check, checkbutton radio, check, radio {
+  background: var(--well); color: var(--ink);
+  border: 1px solid;
+  border-color: var(--edge-dark) var(--edge-light) var(--edge-light) var(--edge-dark);
+}
+radio { border-radius: 999px; }
+switch {
+  background: var(--well); border: 1px solid;
+  border-color: var(--edge-dark) var(--edge-light) var(--edge-light) var(--edge-dark);
+}
+switch:checked { background: var(--selected); }
+switch slider {
+  background: var(--face); border: 1px solid;
+  border-color: var(--edge-light) var(--edge-dark) var(--edge-dark) var(--edge-light);
+}
+scrollbar trough { background: color-mix(in srgb, var(--edge-dark) 35%, var(--face)); }
+scrollbar slider {
+  background: var(--face); min-width: 12px; min-height: 28px; margin: 0;
+  border: 1px solid; opacity: 1;
+  border-color: var(--edge-light) var(--edge-dark) var(--edge-dark) var(--edge-light);
+}
+
+/* Bars, popovers and dialogs */
+headerbar, .titlebar-graphite { background: var(--bar); color: var(--bar-ink); border: none; }
+headerbar .title, .titlebar-graphite .title { font-weight: 700; color: var(--bar-ink); }
+headerbar button, .titlebar-graphite button { margin-top: 3px; margin-bottom: 3px; }
+popover > contents, dialog.alert sheet, floating-sheet > sheet {
+  background: var(--face); color: var(--ink);
+  border: 1px solid;
+  border-color: var(--edge-light) var(--edge-dark) var(--edge-dark) var(--edge-light);
+}
+popover modelbutton:hover, popover listview > row:hover { background: var(--selected); color: var(--selected-ink); }
+banner > revealer > widget, .paper {
+  background: var(--paper); color: var(--paper-ink);
+  border: 1px solid;
+  border-color: var(--edge-dark) var(--edge-light) var(--edge-light) var(--edge-dark);
+}
+.dimmed, .dim-label { opacity: var(--dim-opacity); }
+tooltip { background: var(--paper); color: var(--paper-ink); border: 1px solid var(--edge-dark); }
+tooltip label { color: var(--paper-ink); }

@@ -1,0 +1,246 @@
+#!/usr/bin/python3
+"""Press every control of a running System Recovery and check its effect.
+
+Run it on a test machine, as the person logged in to the System Recovery
+session, at its home page. It changes no setting and answers no password; it
+ends the programs it opened. Exit status 1 when something did not answer.
+"""
+
+import gettext
+import os
+import signal
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+
+import gi
+
+gi.require_version("Atspi", "2.0")
+from gi.repository import Atspi, GLib
+
+_ = gettext.translation("big-recovery", fallback=True).gettext
+State = Atspi.StateType
+WINDOW_SECONDS = 25
+failures = 0
+
+
+def nodes(node, depth=0):
+    try:
+        yield node
+        if depth < 45:
+            for index in range(node.get_child_count()):
+                if child := node.get_child_at_index(index):
+                    yield from nodes(child, depth + 1)
+    except GLib.Error:
+        return  # it left the screen while being read
+
+
+def is_recovery(pid):
+    try:
+        return b"big_recovery\0" in Path(f"/proc/{pid}/cmdline").read_bytes()
+    except (FileNotFoundError, ProcessLookupError):
+        return False  # it ended while being read
+
+
+def shown(recovery=True):
+    """(role, name, node) of what System Recovery, or the others, show."""
+    root = Atspi.get_desktop(0)
+    for index in range(root.get_child_count()):
+        app = root.get_child_at_index(index)
+        if app is None or is_recovery(app.get_process_id()) != recovery:
+            continue
+        for node in nodes(app):
+            try:
+                name = node.get_name()
+                if name and node.get_state_set().contains(State.SHOWING):
+                    yield node.get_role_name(), name, node
+            except GLib.Error:
+                continue
+
+
+def until(condition, seconds=8.0):
+    end = time.monotonic() + seconds
+    while not (result := condition()) and time.monotonic() < end:
+        time.sleep(0.2)
+    return result
+
+
+def button(name):
+    return next(
+        (n for role, text, n in shown() if role == "button" and text == name), None
+    )
+
+
+def press(name) -> bool:
+    found = until(lambda: button(name))
+    return bool(found) and found.do_action(0)
+
+
+def says(text):
+    return any(text in name for _role, name, _node in shown())
+
+
+def dock():
+    """The names in the dock: Recovery, the network, the open windows, leave."""
+    first, last = (_("Recovery"), _("Back to login"))
+
+    def whole():
+        names = [name for role, name, _node in shown() if role == "button"]
+        if first in names and last in names:
+            return names[names.index(first) : names.index(last)]
+        return None  # a window came or went while it was being read
+
+    return until(whole) or sys.exit("the dock left the screen")
+
+
+def windows():
+    return Counter(dock()[2:])
+
+
+def processes():
+    found = set()
+    for entry in Path("/proc").iterdir():
+        try:
+            # Xwayland is the compositor's, which starts it for the first X11 program.
+            if (
+                entry.name.isdigit()
+                and entry.stat().st_uid == os.getuid()
+                and (entry / "comm").read_text().strip() != "Xwayland"
+            ):
+                found.add(int(entry.name))
+        except (FileNotFoundError, ProcessLookupError):
+            continue  # it ended while being read
+    return found
+
+
+def report(where, name, problem, seen=""):
+    global failures
+    failures += bool(problem)
+    print(
+        "FAILED" if problem else "ok",
+        where,
+        name,
+        problem or seen,
+        sep="\t",
+        flush=True,
+    )
+
+
+def home():
+    press(_("Recovery"))
+    until(lambda: button(_("Ask for help")))
+
+
+def opens_page(where, name, text):
+    problem = "" if press(name) else "no such button"
+    if not problem and not until(lambda: says(text)):
+        problem = f"did not show: {text}"
+    report(where, name, problem, text)
+
+
+def opens_program(where, name, seconds=WINDOW_SECONDS):
+    """Pressed twice, as an impatient person does; one window must come."""
+    before, running = windows(), processes()
+    problem = "" if press(name) and press(name) else "no such button"
+    new = until(lambda: windows() - before, seconds) if not problem else None
+    if not problem and not new:
+        problem = "no window"
+    time.sleep(2)
+    new = windows() - before
+    if max(new.values(), default=0) > 1:
+        problem = "opened twice"
+    report(where, name, problem, ", ".join(new))
+    for pid in processes() - running - {os.getpid()}:
+        try:
+            os.kill(pid, signal.SIGTERM)
+        except (ProcessLookupError, PermissionError):
+            continue  # it ended by itself, or belongs to its own service
+
+    def closed():
+        # The file dialog belongs to a service the session had already started.
+        for role, text, node in shown(recovery=False):
+            if role == "button" and text in ("Cancel", _("Cancel")):
+                node.do_action(0)
+        return not windows() - before
+
+    if not until(closed):
+        report(where, name, "its window stayed open")
+
+
+def asks_and_cancels(where, name):
+    problem = "" if press(name) else "no such button"
+    if not problem and not until(lambda: button(_("Cancel"))):
+        problem = "no question"
+    report(where, name, problem, _("Cancel"))
+    press(_("Cancel"))
+    until(lambda: not button(_("Cancel")))
+
+
+def pages():
+    start, options = "home", _("See options")
+    black, wrong = _("The screen goes black"), _("The screen looks wrong")
+    size = _("Too big, too small, rotated or zoomed in")
+
+    def screen():
+        home()
+        press(_("Screen problem"))
+        until(lambda: says(wrong))
+
+    home()
+    opens_page(start, _("Screen problem"), wrong)
+    opens_page(wrong, f"{options}: {black}", _("Start once without the video card"))
+    opens_program(black, f"{_('Open')}: {_('Install the video card program again')}")
+    screen()
+    opens_page(
+        wrong, f"{options}: {size}", _("Return the screen to the recommended size")
+    )
+    opens_page(size, _("Back"), black)
+
+    home()
+    messy = _("The desktop freezes or looks messy")
+    opens_page(start, _("Desktop problem"), messy)
+    opens_program(messy, f"{_('Open')}: {_("Restore a program's settings")}")
+    home()
+    opens_page(start, _("Go back to an earlier day"), _("Choose a restore point"))
+    opens_program(
+        _("Go back to an earlier day"), f"{_('Open')}: {_('Choose a restore point')}"
+    )
+    home()
+    opens_page(start, _("Ask for help"), _("What to tell"))
+    asks_and_cancels(_("Ask for help"), _("Create the report link"))
+    for site in (_("BigLinux forum"), _("Telegram group")):
+        opens_program(
+            _("Ask for help"), f"{_("Open in this computer's browser")}: {site}"
+        )
+    # The report comes before its window, and takes 26 s on a busy machine.
+    opens_program(_("Ask for help"), _("Only show it"), 60)
+    opens_program(_("Ask for help"), _("Save the report to a file"))
+    home()
+
+
+def main():
+    if not until(lambda: button(_("Recovery"))):
+        sys.exit("System Recovery is not on the screen")
+    network = dock()[1]
+    pages()
+    for name in (
+        _("My files"),
+        _("Free up space"),
+        _("Programs"),
+        _("Drivers"),
+        _("Computer information"),
+        _("Window Maker Preferences"),
+        _("Terminal"),
+    ):
+        opens_program(_("Tools"), name)
+    opens_program("dock", network)
+    for name in (_("Restart"), _("Shut down"), _("Back to login")):
+        asks_and_cancels("dock", name)
+    opens_page("title bar", _("Check again"), _("Disk space"))
+    print(f"{failures} failed")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

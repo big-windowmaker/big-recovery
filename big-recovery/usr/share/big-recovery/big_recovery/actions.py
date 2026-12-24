@@ -2,21 +2,31 @@
 
 from __future__ import annotations
 
+import json
 import os
-import shutil
+import re
 import subprocess
+import tempfile
 from collections.abc import Callable
 from pathlib import Path
 
 from gi.repository import Gio, GLib
 
-from big_recovery.desktop import BIGDESKTOP, GNOME, KDE, Desktop
+from big_recovery import backups
+from big_recovery.desktop import (
+    BIG_WM_WAYLAND,
+    BIG_WM_X11,
+    BIGDESKTOP,
+    GNOME,
+    KDE,
+    Desktop,
+)
 
 ROOT_HELPER = "/usr/lib/big-recovery/root-helper"
 MODULES = Path("/usr/lib/modules")
-SAFE_GRAPHICS_SCRIPT = Path("/etc/grub.d/11_big-driver-manager-safe-graphics")
+HOME = Path.home()
 CONFIG = Path(GLib.get_user_config_dir())
-
+BIG_WM_DISPLAY = CONFIG / "big-wm" / "display-resolution"
 
 # pkexec's own exit statuses: the person closed the password dialog, or the
 # password was not an administrator's.
@@ -61,6 +71,28 @@ def run_root(
     stream.read_line_async(GLib.PRIORITY_DEFAULT, None, read)
 
 
+class PackageProgress:
+    """How far a pacman run is, from its own lines: "Packages (12)" before the
+    changes, then one line per package changed."""
+
+    def __init__(self) -> None:
+        self.total = 0
+        self.changed = 0
+
+    def feed(self, line: str) -> float | None:
+        """The fraction of the packages changed, None before the changes start."""
+        if match := re.match(r"Packages? \((\d+)\)", line):
+            self.total = int(match[1])
+            self.changed = 0
+        elif re.match(
+            r"(installing|upgrading|reinstalling|downgrading|removing) ", line
+        ):
+            self.changed += 1
+        if not self.total or not self.changed:
+            return None
+        return min(self.changed / self.total, 1.0)
+
+
 def kernels(modules: Path = MODULES) -> list[tuple[str, bool]]:
     """(release, running) of each installed kernel, newest release first; the
     root helper finds its GRUB entry."""
@@ -69,89 +101,141 @@ def kernels(modules: Path = MODULES) -> list[tuple[str, bool]]:
     return [(release, release == running) for release in releases]
 
 
-def safe_graphics_available(script: Path = SAFE_GRAPHICS_SCRIPT) -> bool:
-    """big-driver-manager-cli's GRUB entry without GPU drivers is installed."""
-    return script.exists()
+# Files that hold other settings too: the reset takes its own keys out of them.
+# KDE writes through a link to one, so the real file is what is saved.
+KDE_SHARED = ((CONFIG / "kdeglobals").resolve(), (CONFIG / "kwinrc").resolve())
+# The settings GNOME keeps outside its monitor file, in dconf.
+GNOME_ZOOM = (
+    ("org.gnome.desktop.a11y.applications", "screen-magnifier-enabled"),
+    ("org.gnome.desktop.interface", "text-scaling-factor"),
+)
 
 
-def reset_display(desktop: Desktop) -> list[Path]:
-    """Return the screen to its recommended size: remove the saved monitor
-    layout, scale and zoom of the given desktop. Returns what was removed."""
-    removed = []
+def display_settings(desktop: Desktop) -> list[Path]:
+    """The files that hold the desktop's saved monitor layout, scale and zoom."""
     candidates = {
         KDE: [
             CONFIG / "kwinoutputconfig.json",
             Path(GLib.get_user_data_dir()) / "kscreen",
+            *KDE_SHARED,
         ],
         GNOME: [CONFIG / "monitors.xml"],
         BIGDESKTOP: [CONFIG / "big-screens"],
+        # The old ARandR scripts, and wlmaker's own record, would come back as
+        # profiles at the next login.
+        BIG_WM_X11: [
+            *_display_profiles("x11"),
+            CONFIG / "big-wm" / "monitors",
+            HOME / ".screenlayout",
+        ],
+        BIG_WM_WAYLAND: [
+            *_display_profiles("wayland"),
+            CONFIG / "wlmaker" / "OutputState.plist",
+        ],
     }[desktop]
-    for path in candidates:
-        if path.is_dir() and not path.is_symlink():
-            shutil.rmtree(path)
-            removed.append(path)
-        elif path.exists() or path.is_symlink():
-            path.unlink()
-            removed.append(path)
+    return [path for path in candidates if path.exists() or path.is_symlink()]
+
+
+def reset_display(desktop: Desktop) -> backups.Backup | bool | None:
+    """Return the screen to its recommended size at the next login: remove
+    display_settings, keeping what else those files hold. Returns the backup
+    that undoes it, True when only GNOME's dconf keys were reset, None when
+    nothing was saved."""
+    paths = display_settings(desktop)
+    backup = backups.save("display", desktop.name, paths) if paths else None
+    for path in paths:
+        if path.parent == BIG_WM_DISPLAY:
+            _forget_profiles(path, desktop.sessions[0].split("/")[0])
+        elif path not in KDE_SHARED:
+            backups.remove(path)
     if desktop is KDE:
-        for args in (
-            [
-                "--file",
-                "kdeglobals",
-                "--group",
-                "KScreen",
-                "--key",
-                "ScaleFactor",
-                "--delete",
-            ],
-            [
-                "--file",
-                "kdeglobals",
-                "--group",
-                "KScreen",
-                "--key",
-                "ScreenScaleFactors",
-                "--delete",
-            ],
-            [
-                "--file",
-                "kwinrc",
-                "--group",
-                "Plugins",
-                "--key",
-                "zoomEnabled",
-                "--delete",
-            ],
-            [
-                "--file",
-                "kwinrc",
-                "--group",
-                "Effect-zoom",
-                "--key",
-                "InitialZoom",
-                "--delete",
-            ],
+        for file, group, key in (
+            ("kdeglobals", "KScreen", "ScaleFactor"),
+            ("kdeglobals", "KScreen", "ScreenScaleFactors"),
+            ("kwinrc", "Plugins", "zoomEnabled"),
+            ("kwinrc", "Effect-zoom", "InitialZoom"),
         ):
-            subprocess.run(["kwriteconfig6", *args], check=True, timeout=10)
+            words = ["--file", file, "--group", group, "--key", key, "--delete"]
+            subprocess.run(["kwriteconfig6", *words], check=True, timeout=10)
     elif desktop is GNOME:
-        subprocess.run(
-            [
-                "gsettings",
-                "reset",
-                "org.gnome.desktop.a11y.applications",
-                "screen-magnifier-enabled",
-            ],
-            check=True,
-            timeout=10,
-        )
-        subprocess.run(
-            [
-                "gsettings",
-                "reset",
-                "org.gnome.desktop.interface",
-                "text-scaling-factor",
-            ],
-            check=True,
-            timeout=10,
-        )
-    return removed
+        for name in GNOME_ZOOM:
+            subprocess.run(["gsettings", "reset", *name], check=True, timeout=10)
+        return backup or True
+    return backup
+
+
+def _display_profiles(session: str) -> list[Path]:
+    """The profile files (the second is read when the first is damaged) with
+    something of this session, "x11" or "wayland"."""
+    found = []
+    for path in (
+        BIG_WM_DISPLAY / "profiles.json",
+        BIG_WM_DISPLAY / "profiles.json.bak",
+    ):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            mine = any(p.get("session") == session for p in data["profiles"])
+        except FileNotFoundError:
+            continue
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            # Damaged: its owner ignores it, and so may go. One that cannot
+            # be read fails in the reset, which says why.
+            mine = True
+        if mine:
+            found.append(path)
+    return found
+
+
+def _forget_profiles(path: Path, session: str) -> None:
+    """Drop one session's profiles; the other session's stay."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["profiles"] = [p for p in data["profiles"] if p.get("session") != session]
+        data["last_applied"] = {
+            key: value
+            for key, value in data.get("last_applied", {}).items()
+            if not key.startswith(f"{session}\n")
+        }
+    except (ValueError, KeyError, TypeError, AttributeError):
+        path.unlink()
+        return
+    with tempfile.NamedTemporaryFile(
+        "w", dir=path.parent, prefix=".profiles-", delete=False, encoding="utf-8"
+    ) as new:
+        json.dump(data, new, ensure_ascii=False, indent=2)
+    os.replace(new.name, path)
+
+
+# The parts of Big WindowMaker's desktop that start over from the edition's
+# defaults at the next login once their file is gone (big-wm-firstrun).
+_GNUSTEP = HOME / "GNUstep" / "Defaults"
+_WLMAKER = CONFIG / "wlmaker"
+DESKTOP_PARTS = {
+    BIG_WM_X11: {
+        "dock": (_GNUSTEP / "WMState",),
+        "menu": (_GNUSTEP / "WMRootMenu",),
+        "preferences": (_GNUSTEP / "WindowMaker", _GNUSTEP / "WMGLOBAL"),
+        "windows": (_GNUSTEP / "WMWindowAttributes",),
+    },
+    BIG_WM_WAYLAND: {
+        "dock": (_WLMAKER / "State.plist",),
+        "menu": (_WLMAKER / "RootMenu.plist",),
+        "preferences": (_WLMAKER / "Config.plist",),
+    },
+}
+
+
+def reset_desktop(desktop: Desktop, parts: list[str]) -> backups.Backup | None:
+    """Return the chosen parts of the desktop to the edition's defaults."""
+    paths = [
+        path
+        for part in parts
+        for path in DESKTOP_PARTS[desktop][part]
+        if path.exists() or path.is_symlink()
+    ]
+    if not paths:
+        return None
+    backup = backups.save("desktop", desktop.name, paths)
+    for path in paths:
+        backups.remove(path)
+    return backup

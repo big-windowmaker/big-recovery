@@ -1,5 +1,5 @@
 .hero { padding: 24px; }
-.kind-tile { min-width: 36px; min-height: 36px; border-radius: 9px;
+.kind-tile { min-width: 36px; min-height: 36px; border: 1px solid var(--edge-dark);
   color: var(--accent-fg-color); background: var(--accent-bg-color); }
 .kind-tile.trash { color: var(--warning-fg-color); background: var(--warning-bg-color); }
 .kind-tile.points { color: var(--success-fg-color); background: var(--success-bg-color); }

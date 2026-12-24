@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- labwc's own menu offers Exit, which ends the session without asking. -->
+<openbox_menu>
+  <menu id="root-menu" label="" />
+</openbox_menu>

@@ -9,7 +9,8 @@ import subprocess
 from collections.abc import Callable
 from pathlib import Path
 
-from gi.repository import Adw, Gdk, Gio, GLib, GObject, Gtk
+from big_recovery import style
+from gi.repository import Adw, Gio, GLib, GObject, Gtk
 
 _ = gettext.gettext
 ngettext = gettext.ngettext
@@ -23,6 +24,15 @@ ART = HERE.parent / "art"
 LEVELS = ("boot", "hourly", "daily", "weekly", "monthly")
 # Timeshift's words for the replaced system a restore keeps.
 BEFORE_RESTORING = "Before restoring '"
+
+# pkexec's exit status when the person closed the password dialog.
+PKEXEC_DISMISSED = 126
+
+
+def error_message(process: Gio.Subprocess, err: str) -> str:
+    if process.get_if_exited() and process.get_exit_status() == PKEXEC_DISMISSED:
+        return _("The password was not given, so nothing was done.")
+    return err.strip().removeprefix("big-btrfs-snapshot: ")
 
 
 def run(
@@ -52,8 +62,7 @@ def run(
             # in a message.
             done(False, "", error.message)
             return
-        message = err.strip().removeprefix("big-btrfs-snapshot: ")
-        done(proc.get_successful(), out, message)
+        done(proc.get_successful(), out, error_message(proc, err))
 
     process.communicate_utf8_async(None, None, finished)
 
@@ -77,10 +86,7 @@ def run_steps(
         if pending:
             return
         message = bytes(errors.steal_as_bytes().get_data()).decode(errors="replace")
-        done(
-            process.get_successful(),
-            message.strip().removeprefix("big-btrfs-snapshot: "),
-        )
+        done(process.get_successful(), error_message(process, message))
 
     def spliced(stream: Gio.MemoryOutputStream, result: Gio.AsyncResult) -> None:
         try:
@@ -447,16 +453,9 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             application=app,
             title=_("Restore Points (Snapshots)"),
             default_width=920,
-            default_height=820,
+            default_height=600,
         )
-        provider = Gtk.CssProvider()
-        provider.load_from_path(str(HERE / "style.css"))
-        Gtk.StyleContext.add_provider_for_display(
-            Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
-        )
-        manager = Adw.StyleManager.get_default()
-        manager.connect("notify::dark", lambda *_: self.follow_dark(manager))
-        self.follow_dark(manager)
+        style.install(HERE / "style.css")
         self.points: list[dict] = []
         self.sizes: dict[str, int | None] = {}
         # What removing every restore point frees; None where it was not counted.
@@ -480,7 +479,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.browsed = False
         # The installed system chosen from a live system; None for this one.
         self.system: dict | None = None
-        self.toasts = Adw.ToastOverlay(vexpand=True)
+        self.body = Adw.Bin(vexpand=True)
         # From a live system: whose restore points these are, never this one's.
         # Above the page rather than among the top bars, which a theme may
         # paint as the header bar: this one stays the warning color.
@@ -490,7 +489,13 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         self.system_banner.connect("button-clicked", lambda *_: self.find_systems())
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         page.append(self.system_banner)
-        page.append(self.toasts)
+        # What a finished action could not do, until the person closes it.
+        self.message = Adw.Banner(button_label=_("Close"))
+        self.message.connect(
+            "button-clicked", lambda *_: self.message.set_revealed(False)
+        )
+        page.append(self.message)
+        page.append(self.body)
         self.view = Adw.ToolbarView(content=page)
         header = Adw.HeaderBar()
         menu = Gio.Menu()
@@ -523,12 +528,6 @@ class SnapshotsWindow(Adw.ApplicationWindow):
     def on_first_map(self, *_args) -> None:
         self.disconnect(self.map_handler)
         GLib.idle_add(self.reload)
-
-    def follow_dark(self, manager: Adw.StyleManager) -> None:
-        if manager.get_dark():
-            self.add_css_class("dark")
-        else:
-            self.remove_css_class("dark")
 
     def on_close(self, *_args) -> bool:
         if self.changes:
@@ -570,7 +569,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         return True
 
     def show_loading(self) -> None:
-        self.toasts.set_child(
+        self.body.set_child(
             Adw.StatusPage(child=Adw.Spinner(width_request=32, height_request=32))
         )
 
@@ -593,20 +592,19 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             icon_name="dialog-warning-symbolic",
             title=_("Restore points are not available"),
             description=err,
+            child=self.try_again_button(),
         )
-        if started_live():
-            page.set_child(self.try_again_button())
-        self.toasts.set_child(page)
+        self.body.set_child(page)
 
     def try_again_button(self) -> Gtk.Widget:
-        """Back to the systems on the disks: from the live system a refused
-        password or a disk unlocked since is answered by looking again."""
+        """A refused password, or a disk unlocked since, is answered by looking
+        again."""
         button = Gtk.Button(
             label=_("Look again"),
             css_classes=["pill", "suggested-action"],
             halign=Gtk.Align.CENTER,
         )
-        button.connect("clicked", lambda *_: self.find_systems())
+        button.connect("clicked", lambda *_: self.reload())
         return button
 
     def find_systems(self) -> None:
@@ -622,7 +620,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 return
             systems = json.loads(out)
             if not systems:
-                self.toasts.set_child(
+                self.body.set_child(
                     Adw.StatusPage(
                         icon_name="drive-harddisk-symbolic",
                         title=_("No installed system has restore points"),
@@ -671,7 +669,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         )
         for system in systems:
             column.append(self.system_card(system))
-        self.toasts.set_child(
+        self.body.set_child(
             Gtk.ScrolledWindow(
                 hscrollbar_policy=Gtk.PolicyType.NEVER,
                 child=Adw.Clamp(maximum_size=680, child=column),
@@ -861,7 +859,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             self.counting_note.set_visible(False)
             self.show_free_button()
             self.total_label.set_label(self.count_text())
-        self.toasts.add_toast(Adw.Toast(title=err, timeout=0))
+        self.tell(err)
 
     def show_sizes(self, count: dict) -> None:
         self.sizes = {point["name"]: point["frees"] for point in count["points"]}
@@ -975,7 +973,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
             )
             column.append(self.shared_label)
             column.append(self.timeline())
-        self.toasts.set_child(
+        self.body.set_child(
             Gtk.ScrolledWindow(
                 hscrollbar_policy=Gtk.PolicyType.NEVER,
                 child=Adw.Clamp(maximum_size=920, child=column),
@@ -1345,6 +1343,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         restore = Gtk.Button(
             label=_("Restore"), css_classes=["restore"], valign=Gtk.Align.CENTER
         )
+        restore.update_property([Gtk.AccessibleProperty.DESCRIPTION], [when(moment)])
         restore.connect("clicked", lambda *_: self.restore_dialog(point, moment))
         card.append(restore)
         row = Gtk.Box(spacing=12)
@@ -1398,7 +1397,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         # At its intrinsic 260x118: shrinkable, it would ask the dialog's whole width.
         picture.set_can_shrink(False)
         picture.set_valign(Gtk.Align.START)
-        picture.set_accessible_role(Gtk.AccessibleRole.PRESENTATION)
+        picture.props.accessible_role = Gtk.AccessibleRole.PRESENTATION
         names = Gtk.Box(homogeneous=True, valign=Gtk.Align.START, margin_top=120)
         # The picture is not mirrored for right-to-left languages, so its names stay
         # in the same order under it.
@@ -1911,6 +1910,11 @@ class SnapshotsWindow(Adw.ApplicationWindow):
         dialog.set_child(view)
         dialog.present(self)
 
+    def tell(self, text: str) -> None:
+        self.message.set_title(GLib.markup_escape_text(text))
+        self.message.set_revealed(True)
+        self.announce(text, Gtk.AccessibleAnnouncementPriority.MEDIUM)
+
     def browse(self, point: dict) -> None:
         def opened(ok: bool, out: str, err: str) -> None:
             if not ok:
@@ -1921,9 +1925,7 @@ class SnapshotsWindow(Adw.ApplicationWindow):
                 self, None, None
             )
             if not point["home"]:
-                self.toasts.add_toast(
-                    Adw.Toast(title=_("This restore point does not include /home."))
-                )
+                self.tell(_("This restore point does not include /home."))
 
         run(["browse", point["name"]], opened)
 
