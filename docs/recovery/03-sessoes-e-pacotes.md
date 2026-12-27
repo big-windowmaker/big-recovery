@@ -58,7 +58,7 @@ edição são refeitos no login seguinte pelo `big-wm-firstrun`.
 | Ferramenta | Comando, em ordem | Pacote | Garantia |
 |---|---|---|---|
 | Rede | `big-wm-terminal -- nmtui connect`; `nm-connection-editor` | `big-wm-session` + `networkmanager`; `nm-connection-editor` | edição; opcional |
-| Meus arquivos | `big-wm-open files`; `thunar` | `big-wm-session` + `thunar` | edição |
+| Meus arquivos | `big-wm-open files`; `big-wm-fileviewer` | `big-wm-session` + `big-wm-fileviewer` | edição |
 | Terminal | `big-wm-terminal`; `ashyterm`; `xterm` | `big-wm-session` + terminal | edição |
 | Preferências do Window Maker | `WPrefs` | `windowmaker` | edição |
 | Programas | `pamac-manager` | `pamac-gtk` | opcional |

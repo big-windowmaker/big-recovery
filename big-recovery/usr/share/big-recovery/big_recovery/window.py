@@ -807,7 +807,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 name.set_label(window.title or window.app_id)
                 describe(button, window.title, window.title)
                 continue
-            # Thunar's window says "Thunar" and its entry is thunar.desktop.
+            # A window may write its name in capitals and its entry not.
             wanted = f"{window.app_id}.desktop".casefold()
             info = Gio.AppInfo.get_all()
             entry = next((i for i in info if i.get_id().casefold() == wanted), None)

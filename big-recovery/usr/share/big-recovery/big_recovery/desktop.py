@@ -93,7 +93,7 @@ _BIG_WM_TOOLS = {
         ("big-wm-terminal", "--", "nmtui", "connect"),
         ("nm-connection-editor",),
     ),
-    "files": (("big-wm-open", "files"), ("thunar",)),
+    "files": (("big-wm-open", "files"), ("big-wm-fileviewer",)),
     "terminal": (("big-wm-terminal",), ("ashyterm",), ("xterm",)),
 }
 BIG_WM_X11 = Desktop(
