@@ -66,13 +66,13 @@ class OpenWindows(unittest.TestCase):
         self._send(
             message(MANAGER, 0, struct.pack("=I", WINDOW))
             + message(WINDOW, 0, text("Arquivos: ação"))
-            + message(WINDOW, 1, text("thunar"))
+            + message(WINDOW, 1, text("big-wm-fileviewer"))
             + message(WINDOW, 5)
         )
 
     def test_opens_and_closes(self):
         self._open()
-        self.assertEqual(self.heard, [[("Arquivos: ação", "thunar")]])
+        self.assertEqual(self.heard, [[("Arquivos: ação", "big-wm-fileviewer")]])
         self._send(message(WINDOW, 6))
         self.assertEqual(self.heard[-1], [])
 

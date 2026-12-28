@@ -44,7 +44,9 @@ def tool(key: str, target: Desktop) -> Tool:
                 "nm-connection-editor",
             )
         case "files":
-            return Tool(_("My files"), desktop.tools(target, "files"), "thunar")
+            return Tool(
+                _("My files"), desktop.tools(target, "files"), "big-wm-fileviewer"
+            )
         case "terminal":
             return Tool(_("Terminal"), desktop.tools(target, "terminal"), "xterm")
         case "settings":

@@ -214,7 +214,7 @@ class TestRootHelper(unittest.TestCase):
             ),
             calls,
         )
-        for name in ("", "bash", "xterm bash", "-Rns", "../xterm", "thunar\nbash"):
+        for name in ("", "bash", "xterm bash", "-Rns", "../xterm", "xterm\nbash"):
             with self.subTest(name=name):
                 self.calls.unlink(missing_ok=True)
                 self.assertEqual(self.run_helper("install-package", name), (2, []))

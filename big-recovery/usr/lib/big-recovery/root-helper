@@ -189,8 +189,8 @@ install-package)
 	# The programs the recovery screen opens, from the repositories already
 	# set up. A lock means an update working or stopped halfway: that first.
 	case ${2-} in
-	big-hardware-info | biglinux-config | biglinux-driver-manager | nm-connection-editor | \
-		orca | pamac-gtk | thunar | xterm) ;;
+	big-hardware-info | big-wm-fileviewer | biglinux-config | biglinux-driver-manager | \
+		nm-connection-editor | orca | pamac-gtk | xterm) ;;
 	*)
 		echo "not a program of the recovery screen" >&2
 		exit 2
